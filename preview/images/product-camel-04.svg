@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#F7F2EA"/>
+      <stop offset="1" stop-color="#EDE5D8"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAE1D3"/>
+      <stop offset="1" stop-color="#DDD1C0"/>
+    </linearGradient>
+    <linearGradient id="camel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D4A06C"/>
+      <stop offset="0.45" stop-color="#BC8654"/>
+      <stop offset="1" stop-color="#956439"/>
+    </linearGradient>
+    <linearGradient id="camelSoft" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#DFB584"/>
+      <stop offset="0.6" stop-color="#C28D5B"/>
+      <stop offset="1" stop-color="#A27043"/>
+    </linearGradient>
+    <linearGradient id="camelDeep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A27043"/>
+      <stop offset="1" stop-color="#744D2B"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBC0A0"/>
+      <stop offset="0.55" stop-color="#D9A582"/>
+      <stop offset="1" stop-color="#C18B69"/>
+    </linearGradient>
+    <linearGradient id="skinShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C48F6D" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#C48F6D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A2C22"/>
+      <stop offset="1" stop-color="#1C1511"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E4E36"/>
+      <stop offset="1" stop-color="#3F2C1E"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6D543E" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#6D543E" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#6D543E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurSmall" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="blurTiny" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.32  0 0 0 0 0.25  0 0 0 0 0.17  0 0 0 0.55 0"/>
+    </filter>
+  </defs>
+
+
+    <rect width="1200" height="1500" fill="url(#paper)"/>
+    <path d="M 180 1500 V 520 A 420 420 0 0 1 1020 520 V 1500 Z" fill="url(#arch)" opacity="0.85"/>
+    <path d="M 236 1500 V 528 A 364 364 0 0 1 964 528 V 1500 Z" fill="none" stroke="#CDBFA9" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="610" cy="1340" rx="290" ry="42" fill="url(#floorShadow)"/>
+    <path d="M 0 0 L 560 0 L 260 1500 L 0 1500 Z" fill="#FFFFFF" opacity="0.14"/>
+
+  <g>
+    <!-- floating shadow on floor -->
+    <ellipse cx="660" cy="1230" rx="390" ry="54" fill="#6D543E" opacity="0.22" filter="url(#blurSmall)"/>
+    <ellipse cx="710" cy="1310" rx="280" ry="26" fill="#6D543E" opacity="0.14" filter="url(#blurSmall)"/>
+
+    <!-- billowing skirt swept to the right -->
+    <path d="M 462 656 C 438 760 412 884 356 1008 C 334 1052 310 1074 310 1098 C 314 1118 350 1128 386 1124 C 458 1116 524 1102 602 1118 C 664 1132 740 1116 820 1090 C 892 1066 954 1024 1006 956 C 952 916 898 858 850 792 C 764 692 690 668 626 656 Z" fill="url(#camel)"/>
+    <!-- skirt drape sweeping with wind -->
+    <path d="M 604 666 C 650 792 712 922 842 1012 C 886 1042 928 1030 954 1004 C 880 986 800 900 718 786 C 684 738 654 698 574 674 Z" fill="#865832" opacity="0.32"/>
+    <path d="M 500 664 C 470 798 428 932 356 1068 C 340 1090 324 1106 314 1116 C 340 1120 366 1120 390 1118 C 454 978 506 830 548 666 Z" fill="#F0CEA3" opacity="0.42"/>
+    <path d="M 646 670 C 704 786 788 900 928 1006 C 952 986 974 966 986 948 C 868 872 776 764 676 672 Z" fill="#F2D2A9" opacity="0.42"/>
+    <path d="M 556 668 C 538 800 494 948 420 1102" fill="none" stroke="#F4D6AF" stroke-width="6" opacity="0.32" stroke-linecap="round"/>
+    <path d="M 616 688 C 660 806 730 930 860 1006" fill="none" stroke="#7C5230" stroke-width="2.5" opacity="0.35"/>
+    <path d="M 668 690 C 724 794 810 904 936 974" fill="none" stroke="#7C5230" stroke-width="2.5" opacity="0.3"/>
+    <path d="M 494 690 C 468 806 428 932 372 1064" fill="none" stroke="#7C5230" stroke-width="2.5" opacity="0.3"/>
+    <path d="M 580 678 C 576 820 546 980 500 1116" fill="none" stroke="#7C5230" stroke-width="2" opacity="0.24"/>
+    <path d="M 314 1096 C 314 1114 336 1126 362 1126" fill="none" stroke="#F1CFA6" stroke-width="4" opacity="0.4"/>
+    <!-- hem wave highlight -->
+    <path d="M 330 1122 C 420 1130 516 1100 598 1116 C 672 1130 748 1114 820 1088 C 892 1064 950 1022 1000 960" fill="none" stroke="#F3D4AC" stroke-width="4" opacity="0.42"/>
+
+    <!-- flowing waist ties -->
+    <path d="M 552 636 C 654 610 748 618 854 560 C 894 538 924 546 942 574 C 890 590 838 610 790 638 C 704 686 616 672 546 674 Z" fill="url(#camelDeep)"/>
+    <path d="M 560 674 C 642 700 722 770 820 766 C 866 764 902 782 932 814 C 880 822 828 814 778 820 C 690 830 612 758 548 692 Z" fill="url(#camelSoft)"/>
+    <path d="M 560 648 C 660 624 754 632 848 578" fill="none" stroke="#F1CFA6" stroke-width="3" opacity="0.4" stroke-linecap="round"/>
+    <path d="M 592 696 C 668 736 744 782 834 780" fill="none" stroke="#F1CFA6" stroke-width="3" opacity="0.32" stroke-linecap="round"/>
+
+    <!-- bodice -->
+    <path d="M 447 362 C 462 352 476 352 490 358 C 500 396 520 426 540 434 C 560 426 580 396 590 358 C 604 352 618 352 633 362 C 646 440 641 530 626 606 L 618 664 L 462 664 L 454 606 C 440 530 435 440 447 362 Z" fill="url(#camelSoft)"/>
+    <!-- inner neckline (ghost mannequin) -->
+    <path d="M 490 358 C 506 346 574 346 590 358 C 580 398 560 426 540 434 C 520 426 500 398 490 358 Z" fill="#6B482C"/>
+    <path d="M 498 360 C 516 350 564 350 582 360 C 572 392 556 416 540 424 C 524 416 508 392 498 360 Z" fill="#4E331E" opacity="0.75"/>
+    <path d="M 490 358 C 500 398 520 426 540 434 C 560 426 580 398 590 358" fill="none" stroke="#F4D6AF" stroke-width="4" opacity="0.45" stroke-linejoin="round"/>
+    <!-- wrap seam -->
+    <path d="M 618 366 C 598 446 542 556 474 650" fill="none" stroke="#865833" stroke-width="3" opacity="0.55"/>
+    <path d="M 624 370 C 606 450 552 560 488 652" fill="none" stroke="#F4D6AF" stroke-width="4" opacity="0.34"/>
+    <path d="M 640 390 C 666 470 660 550 640 656 L 618 664 C 630 566 620 470 590 362 Z" fill="#8B5D36" opacity="0.28"/>
+    <path d="M 486 476 C 506 502 518 530 524 562" fill="none" stroke="#8B5D36" stroke-width="2.2" opacity="0.28" stroke-linecap="round"/>
+    <path d="M 592 476 C 574 502 562 530 556 562" fill="none" stroke="#8B5D36" stroke-width="2.2" opacity="0.28" stroke-linecap="round"/>
+
+    <!-- belt band -->
+    <path d="M 454 640 C 504 654 576 654 626 642 L 622 674 C 574 686 502 686 456 672 Z" fill="url(#camelDeep)"/>
+    <path d="M 456 646 C 504 660 576 660 624 648" fill="none" stroke="#F1CFA6" stroke-width="2.5" opacity="0.38"/>
+    <path d="M 512 652 C 524 642 544 644 554 656 C 560 670 548 684 530 684 C 514 682 504 668 512 652 Z" fill="url(#camelDeep)"/>
+    <path d="M 520 658 C 528 652 538 654 544 662" fill="none" stroke="#EFC99C" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>
+
+    <!-- left sleeve relaxed -->
+    <path d="M 449 360 C 412 370 390 408 382 462 C 372 548 372 654 386 744 L 400 812 C 414 820 438 818 450 806 L 460 712 C 464 630 462 540 458 452 C 456 410 452 382 449 360 Z" fill="url(#camelSoft)"/>
+    <path d="M 430 400 C 416 440 410 492 410 548" fill="none" stroke="#8E5F37" stroke-width="2.5" opacity="0.3"/>
+    <path d="M 404 520 C 398 588 398 652 402 720" fill="none" stroke="#F0CDA2" stroke-width="5" opacity="0.4" stroke-linecap="round"/>
+    <path d="M 430 560 C 426 622 426 680 430 738" fill="none" stroke="#8E5F37" stroke-width="2.5" opacity="0.28"/>
+    <path d="M 385 798 C 402 808 438 808 452 796 L 452 812 C 438 824 400 824 386 812 Z" fill="url(#camelDeep)" opacity="0.9"/>
+
+    <!-- right sleeve lifted by breeze -->
+    <path d="M 631 360 C 684 358 738 380 788 422 C 838 464 888 508 934 548 C 950 562 942 594 918 606 C 898 616 872 610 854 596 C 800 552 746 506 690 466 C 652 438 622 400 631 360 Z" fill="url(#camelSoft)"/>
+    <path d="M 662 386 C 706 406 750 438 792 474" fill="none" stroke="#8E5F37" stroke-width="2.5" opacity="0.35"/>
+    <path d="M 720 424 C 780 468 840 518 898 562" fill="none" stroke="#F0CDA2" stroke-width="5" opacity="0.42" stroke-linecap="round"/>
+    <path d="M 684 452 C 738 488 796 534 852 580" fill="none" stroke="#8E5F37" stroke-width="2.5" opacity="0.32"/>
+    <path d="M 914 540 C 936 550 946 574 926 596 C 912 610 890 610 872 598 L 890 578 C 902 586 918 574 914 540 Z" fill="url(#camelDeep)" opacity="0.92"/>
+  </g>
+
+<rect width="1200" height="1500" filter="url(#grain)" opacity="0.5" style="mix-blend-mode:multiply"/>
+</svg>

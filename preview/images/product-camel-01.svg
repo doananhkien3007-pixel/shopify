@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#F7F2EA"/>
+      <stop offset="1" stop-color="#EDE5D8"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAE1D3"/>
+      <stop offset="1" stop-color="#DDD1C0"/>
+    </linearGradient>
+    <linearGradient id="camel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D4A06C"/>
+      <stop offset="0.45" stop-color="#BC8654"/>
+      <stop offset="1" stop-color="#956439"/>
+    </linearGradient>
+    <linearGradient id="camelSoft" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#DFB584"/>
+      <stop offset="0.6" stop-color="#C28D5B"/>
+      <stop offset="1" stop-color="#A27043"/>
+    </linearGradient>
+    <linearGradient id="camelDeep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A27043"/>
+      <stop offset="1" stop-color="#744D2B"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBC0A0"/>
+      <stop offset="0.55" stop-color="#D9A582"/>
+      <stop offset="1" stop-color="#C18B69"/>
+    </linearGradient>
+    <linearGradient id="skinShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C48F6D" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#C48F6D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A2C22"/>
+      <stop offset="1" stop-color="#1C1511"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E4E36"/>
+      <stop offset="1" stop-color="#3F2C1E"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6D543E" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#6D543E" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#6D543E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurSmall" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="blurTiny" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.32  0 0 0 0 0.25  0 0 0 0 0.17  0 0 0 0.55 0"/>
+    </filter>
+  </defs>
+
+
+    <rect width="1200" height="1500" fill="url(#paper)"/>
+    <path d="M 258 1500 V 1500 V 472 A 342 342 0 0 1 942 472 V 1500 Z" fill="url(#arch)"/>
+    <path d="M 312 1500 V 484 A 288 288 0 0 1 888 484 V 1500 Z" fill="none" stroke="#CEC0AB" stroke-width="2" opacity="0.65"/>
+    <ellipse cx="600" cy="1340" rx="280" ry="40" fill="url(#floorShadow)"/>
+    <path d="M 0 0 L 520 0 L 220 1500 L 0 1500 Z" fill="#FFFFFF" opacity="0.13"/>
+
+  <g>
+    <!-- legs & feet -->
+    <g>
+      <path d="M 492 1090 C 502 1170 512 1236 520 1296 L 548 1296 C 550 1234 544 1162 542 1090 Z" fill="url(#skin)"/>
+      <path d="M 660 1090 C 660 1162 656 1234 654 1296 L 682 1296 C 690 1236 702 1170 712 1090 Z" fill="url(#skin)"/>
+      <path d="M 492 1090 C 502 1170 512 1236 520 1296 L 530 1296 C 522 1232 514 1168 508 1090 Z" fill="#B7825F" opacity="0.35"/>
+      <path d="M 696 1090 C 690 1168 680 1232 672 1296 L 682 1296 C 690 1236 702 1170 712 1090 Z" fill="#B7825F" opacity="0.35"/>
+      <!-- pointed slipper flats -->
+      <path d="M 520 1290 L 548 1290 C 550 1310 548 1330 536 1342 C 512 1354 482 1360 458 1350 C 468 1334 492 1322 512 1318 C 517 1310 518 1300 520 1290 Z" fill="url(#shoe)"/>
+      <path d="M 680 1290 L 652 1290 C 650 1310 652 1330 664 1342 C 688 1354 718 1360 742 1350 C 732 1334 708 1322 688 1318 C 683 1310 682 1300 680 1290 Z" fill="url(#shoe)"/>
+      <path d="M 516 1300 C 520 1316 512 1328 486 1340" fill="none" stroke="#9A7453" stroke-width="2.5" opacity="0.5" stroke-linecap="round"/>
+      <path d="M 684 1300 C 680 1316 688 1328 714 1340" fill="none" stroke="#9A7453" stroke-width="2.5" opacity="0.5" stroke-linecap="round"/>
+      <ellipse cx="498" cy="1352" rx="62" ry="9" fill="#5C4532" opacity="0.28" filter="url(#blurTiny)"/>
+      <ellipse cx="702" cy="1352" rx="62" ry="9" fill="#5C4532" opacity="0.28" filter="url(#blurTiny)"/>
+    </g>
+
+    <!-- hands under cuffs -->
+    <g>
+      <path d="M 452 786 C 449 820 452 852 462 880 C 468 894 480 894 484 880 C 489 852 490 818 489 786 Z" fill="url(#skin)"/>
+      <path d="M 463 864 C 464 876 468 884 472 888" fill="none" stroke="#B07B59" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      <path d="M 748 786 C 751 820 748 852 738 880 C 732 894 720 894 716 880 C 711 852 710 818 711 786 Z" fill="url(#skin)"/>
+      <path d="M 737 864 C 736 876 732 884 728 888" fill="none" stroke="#B07B59" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    </g>
+
+    <!-- sleeves -->
+    <g>
+      <path d="M 512 350 C 474 356 449 392 441 444 C 430 524 427 620 436 706 L 446 794 C 460 803 482 802 496 791 L 508 700 C 512 640 519 566 526 498 C 528 438 524 386 512 350 Z" fill="url(#camelSoft)"/>
+      <path d="M 512 350 C 474 356 449 392 441 444 C 430 524 427 620 436 706 L 446 794 C 460 803 482 802 496 791 L 508 700 C 512 640 519 566 526 498 C 528 438 524 386 512 350 Z" fill="url(#camelSoft)" transform="translate(1200,0) scale(-1,1)"/>
+      <!-- sleeve folds & shading -->
+      <path d="M 500 386 C 480 400 468 420 462 448 C 455 500 452 560 454 618" fill="none" stroke="#8E5F37" stroke-width="2.5" opacity="0.34"/>
+      <path d="M 470 480 C 460 540 458 610 462 684" fill="none" stroke="#F0CDA2" stroke-width="5" opacity="0.4" stroke-linecap="round"/>
+      <path d="M 486 508 C 480 570 478 632 482 700" fill="none" stroke="#8E5F37" stroke-width="2.5" opacity="0.3"/>
+      <path d="M 700 386 C 720 400 732 420 738 448 C 745 500 748 560 746 618" fill="none" stroke="#8E5F37" stroke-width="2.5" opacity="0.34"/>
+      <path d="M 730 480 C 740 540 742 610 738 684" fill="none" stroke="#F0CDA2" stroke-width="5" opacity="0.35" stroke-linecap="round"/>
+      <path d="M 714 508 C 720 570 722 632 718 700" fill="none" stroke="#8E5F37" stroke-width="2.5" opacity="0.3"/>
+      <!-- cuffs -->
+      <path d="M 443 782 C 460 792 483 792 498 781 L 498 795 C 483 806 460 806 445 796 Z" fill="url(#camelDeep)" opacity="0.9"/>
+      <path d="M 757 782 C 740 792 717 792 702 781 L 702 795 C 717 806 740 806 755 796 Z" fill="url(#camelDeep)" opacity="0.9"/>
+    </g>
+
+    <!-- chest & neck skin -->
+    <g>
+      <path d="M 580 282 C 583 312 584 332 566 344 C 584 358 616 358 634 344 C 616 332 617 312 620 282 Z" fill="url(#skin)"/>
+      <path d="M 562 348 L 638 348 L 600 448 Z" fill="url(#skin)"/>
+      <path d="M 580 292 C 584 316 584 334 572 346 C 584 352 596 352 600 352 C 604 352 616 352 628 346 C 616 334 616 316 620 292 Z" fill="url(#skinShadow)" opacity="0.55"/>
+      <path d="M 574 356 C 584 362 596 364 600 364 C 604 364 616 362 626 356" fill="none" stroke="#B98362" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+      <path d="M 600 364 V 412" stroke="#B98362" stroke-width="1.6" opacity="0.3"/>
+    </g>
+
+    <!-- skirt -->
+    <g>
+      <path d="M 522 646 C 512 720 494 804 470 902 C 450 984 428 1070 406 1152 C 480 1174 560 1180 606 1178 C 672 1176 742 1168 796 1152 C 776 1070 752 982 730 902 C 706 804 688 720 678 646 Z" fill="url(#camel)"/>
+      <!-- bias drape shading -->
+      <path d="M 606 664 C 580 760 540 900 486 1158 C 510 1164 538 1168 560 1170 C 594 990 624 820 646 668 Z" fill="#8D5E37" opacity="0.28"/>
+      <path d="M 646 668 C 664 800 700 960 742 1158 C 762 1154 780 1150 796 1152 C 768 1030 738 880 690 662 Z" fill="#7E5330" opacity="0.3"/>
+      <path d="M 566 668 C 548 760 512 930 454 1156 C 474 1160 492 1162 508 1164 C 542 992 580 812 606 670 Z" fill="#F0CEA3" opacity="0.36"/>
+      <path d="M 656 670 C 674 790 702 940 730 1120" fill="none" stroke="#F0CEA3" stroke-width="8" opacity="0.28" stroke-linecap="round"/>
+      <!-- fold lines -->
+      <path d="M 596 692 C 566 828 508 1004 456 1152" fill="none" stroke="#7C5230" stroke-width="2.5" opacity="0.34"/>
+      <path d="M 634 692 C 652 806 692 986 752 1150" fill="none" stroke="#7C5230" stroke-width="2.5" opacity="0.34"/>
+      <path d="M 556 686 C 534 780 492 944 438 1142" fill="none" stroke="#7C5230" stroke-width="2" opacity="0.24"/>
+      <path d="M 672 690 C 700 800 736 976 772 1134" fill="none" stroke="#7C5230" stroke-width="2" opacity="0.24"/>
+      <!-- wrap overlap edge from waist to hem -->
+      <path d="M 608 664 C 584 790 540 980 476 1162" fill="none" stroke="#8A5C36" stroke-width="3" opacity="0.55"/>
+      <path d="M 614 666 C 590 790 548 980 486 1162" fill="none" stroke="#F3D4AC" stroke-width="3" opacity="0.4"/>
+      <!-- hem highlight -->
+      <path d="M 406 1152 C 480 1174 560 1180 606 1178 C 672 1176 742 1168 796 1152" fill="none" stroke="#F1CFA6" stroke-width="4" opacity="0.35"/>
+    </g>
+
+    <!-- bodice -->
+    <g>
+      <path d="M 505 352 L 556 346 L 600 448 L 644 346 L 695 352 C 708 430 703 522 688 602 C 684 622 680 636 678 650 L 522 650 C 520 634 516 614 512 596 C 498 514 493 430 505 352 Z" fill="url(#camelSoft)"/>
+      <!-- bust / torso shading -->
+      <path d="M 648 372 C 678 420 684 520 666 640 L 678 650 C 680 636 684 622 688 602 C 703 522 708 430 695 352 Z" fill="#8B5D36" opacity="0.32"/>
+      <path d="M 534 392 C 520 452 518 534 528 620 L 512 596 C 498 514 493 430 505 352 Z" fill="#8B5D36" opacity="0.22"/>
+      <!-- wrap lapel shadow & edge -->
+      <path d="M 642 352 C 624 420 586 528 538 640" fill="none" stroke="#865833" stroke-width="3" opacity="0.6"/>
+      <path d="M 648 356 C 634 426 600 536 550 642" fill="none" stroke="#F4D6AF" stroke-width="4" opacity="0.36"/>
+      <!-- neckline trim -->
+      <path d="M 556 346 L 600 448 L 644 346" fill="none" stroke="#F4D6AF" stroke-width="4" opacity="0.4" stroke-linejoin="round"/>
+      <!-- soft bust fold -->
+      <path d="M 548 500 C 568 520 582 540 588 566" fill="none" stroke="#8B5D36" stroke-width="2.2" opacity="0.28" stroke-linecap="round"/>
+      <path d="M 654 498 C 636 518 622 540 616 566" fill="none" stroke="#8B5D36" stroke-width="2.2" opacity="0.28" stroke-linecap="round"/>
+    </g>
+
+    <!-- waist tie belt & knot -->
+    <g>
+      <path d="M 518 632 C 562 642 638 642 682 632 L 684 662 C 640 672 560 672 516 662 Z" fill="url(#camelDeep)"/>
+      <path d="M 518 638 C 562 648 638 648 682 638" fill="none" stroke="#F1CFA6" stroke-width="2.5" opacity="0.35"/>
+      <!-- hanging ties -->
+      <path d="M 546 660 C 534 704 530 752 536 806 C 538 818 556 818 560 804 C 558 752 558 704 564 660 Z" fill="url(#camelDeep)"/>
+      <path d="M 558 660 C 570 698 580 736 584 778 C 588 790 604 784 602 770 C 596 730 584 694 570 658 Z" fill="url(#camelSoft)"/>
+      <path d="M 544 668 C 534 714 532 762 540 806" fill="none" stroke="#EBC699" stroke-width="2" opacity="0.35"/>
+      <!-- knot -->
+      <path d="M 540 640 C 552 630 570 630 580 642 C 588 654 580 670 564 672 C 548 674 534 658 540 640 Z" fill="url(#camelDeep)"/>
+      <path d="M 552 644 C 560 640 568 642 572 648" fill="none" stroke="#EFC99C" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>
+    </g>
+
+    <!-- head & hair -->
+    <g>
+      <circle cx="652" cy="176" r="43" fill="url(#hair)"/>
+      <path d="M 548 236 C 540 176 574 140 614 142 C 658 146 672 188 662 248 C 652 222 640 204 606 200 C 580 198 562 214 548 236 Z" fill="url(#hair)"/>
+      <ellipse cx="660" cy="250" rx="9" ry="16" fill="#D9A582"/>
+      <path d="M 556 228 C 556 182 580 158 612 158 C 646 158 666 186 660 236 C 656 276 636 306 606 310 C 576 306 558 276 556 228 Z" fill="url(#skin)"/>
+      <!-- hair front sweep -->
+      <path d="M 550 226 C 548 174 580 146 616 148 C 652 152 670 186 663 234 C 650 206 630 192 600 192 C 576 192 560 204 550 226 Z" fill="url(#hair)"/>
+      <path d="M 568 186 C 590 172 620 168 644 178" fill="none" stroke="#5A4334" stroke-width="3" opacity="0.45" stroke-linecap="round"/>
+      <!-- minimal face features -->
+      <path d="M 574 234 C 581 228 590 228 597 233" fill="none" stroke="#4A3528" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 621 233 C 628 228 638 228 645 234" fill="none" stroke="#4A3528" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 576 252 C 583 258 592 258 599 252" fill="none" stroke="#4A3528" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 622 252 C 629 258 638 258 645 252" fill="none" stroke="#4A3528" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 608 250 C 605 264 604 272 609 276" fill="none" stroke="#B07B59" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+      <path d="M 594 288 C 601 284 612 284 620 288 C 613 295 601 295 594 288 Z" fill="#B26C5D"/>
+      <ellipse cx="571" cy="270" rx="13" ry="8" fill="#D98C79" opacity="0.28"/>
+      <ellipse cx="641" cy="270" rx="13" ry="8" fill="#D98C79" opacity="0.28"/>
+      <!-- earring -->
+      <circle cx="662" cy="268" r="7" fill="none" stroke="#C7A15B" stroke-width="3"/>
+      <!-- necklace -->
+      <path d="M 578 346 C 588 372 612 372 622 346" fill="none" stroke="#C7A15B" stroke-width="2"/>
+      <circle cx="600" cy="368" r="5" fill="#C7A15B"/>
+    </g>
+  </g>
+
+<rect width="1200" height="1500" filter="url(#grain)" opacity="0.5" style="mix-blend-mode:multiply"/>
+</svg>

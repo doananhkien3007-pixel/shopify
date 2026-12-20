@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#F7F2EA"/>
+      <stop offset="1" stop-color="#EDE5D8"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAE1D3"/>
+      <stop offset="1" stop-color="#DDD1C0"/>
+    </linearGradient>
+    <linearGradient id="camel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D4A06C"/>
+      <stop offset="0.45" stop-color="#BC8654"/>
+      <stop offset="1" stop-color="#956439"/>
+    </linearGradient>
+    <linearGradient id="camelSoft" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#DFB584"/>
+      <stop offset="0.6" stop-color="#C28D5B"/>
+      <stop offset="1" stop-color="#A27043"/>
+    </linearGradient>
+    <linearGradient id="camelDeep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A27043"/>
+      <stop offset="1" stop-color="#744D2B"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBC0A0"/>
+      <stop offset="0.55" stop-color="#D9A582"/>
+      <stop offset="1" stop-color="#C18B69"/>
+    </linearGradient>
+    <linearGradient id="skinShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C48F6D" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#C48F6D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A2C22"/>
+      <stop offset="1" stop-color="#1C1511"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E4E36"/>
+      <stop offset="1" stop-color="#3F2C1E"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6D543E" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#6D543E" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#6D543E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurSmall" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="blurTiny" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.32  0 0 0 0 0.25  0 0 0 0 0.17  0 0 0 0.55 0"/>
+    </filter>
+  </defs>
+
+
+    <rect width="1200" height="1500" fill="#F3ECE1"/>
+    <path d="M 0 0 H 1200 V 1500 H 0 Z" fill="url(#arch)" opacity="0.5"/>
+
+  <g>
+    <rect width="1200" height="1500" fill="#A06E42"/>
+    <!-- sweeping silk base folds -->
+    <path d="M 1200 0 L 1200 320 C 900 360 630 560 440 840 C 320 1010 230 1230 190 1500 L 0 1500 L 0 980 C 210 690 630 270 1200 0 Z" fill="#D9AB79"/>
+    <path d="M 1200 300 C 900 344 620 548 420 828 C 300 1000 220 1210 180 1500 L 430 1500 C 480 1190 596 946 786 748 C 934 596 1094 476 1200 444 Z" fill="#7B522F" opacity="0.85"/>
+    <path d="M 1200 444 C 1094 476 934 596 786 748 C 596 946 480 1190 430 1500 L 640 1500 C 676 1210 760 980 900 810 C 1010 676 1120 580 1200 530 Z" fill="#B7824F"/>
+    <path d="M 900 0 C 760 190 622 470 562 760 C 522 956 520 1200 560 1500 L 760 1500 C 720 1150 730 900 800 690 C 880 450 1050 180 1200 0 Z" fill="#E7BE8C" opacity="0.42"/>
+    <path d="M 560 0 C 470 200 390 450 350 700 C 310 940 290 1220 270 1500 L 430 1500 C 450 1200 490 940 540 720 C 600 460 700 220 820 0 Z" fill="#8A5A34" opacity="0.5"/>
+    <!-- soft sheen ribbons -->
+    <path d="M 1080 0 C 880 250 730 520 670 800 C 640 950 630 1160 650 1500 L 700 1500 C 676 1160 690 950 740 790 C 820 520 980 260 1200 40 L 1200 0 Z" fill="#F6DDB8" opacity="0.5"/>
+    <path d="M 1200 1100 C 1000 1180 860 1300 780 1500 L 1010 1500 C 1070 1360 1140 1260 1200 1210 Z" fill="#8A5A34" opacity="0.55"/>
+    <path d="M 0 1500 L 0 1180 C 90 1250 160 1360 190 1500 Z" fill="#6E4A2C" opacity="0.5"/>
+    <!-- blurred fold depth -->
+    <path d="M 520 120 C 400 380 330 660 330 900" fill="none" stroke="#F5D9B2" stroke-width="34" opacity="0.22" stroke-linecap="round" filter="url(#blurSmall)"/>
+    <path d="M 960 360 C 800 600 720 860 700 1120" fill="none" stroke="#6E4A2C" stroke-width="44" opacity="0.28" stroke-linecap="round" filter="url(#blurSmall)"/>
+    <path d="M 220 1000 C 300 1120 360 1300 380 1500" fill="none" stroke="#F5D9B2" stroke-width="26" opacity="0.22" stroke-linecap="round" filter="url(#blurSmall)"/>
+
+    <!-- wrap belt sweeping across -->
+    <path d="M 0 1000 C 200 860 470 770 760 700 C 930 660 1080 630 1200 620 L 1200 800 C 1040 820 880 856 730 916 C 470 1024 250 1220 140 1500 L 0 1500 Z" fill="url(#camelDeep)"/>
+    <path d="M 0 1000 C 200 860 470 770 760 700 C 930 660 1080 630 1200 620" fill="none" stroke="#F3D2A7" stroke-width="3" opacity="0.45"/>
+    <path d="M 140 1500 C 250 1220 470 1024 730 916 C 880 856 1040 820 1200 800" fill="none" stroke="#6E4A2C" stroke-width="3" opacity="0.5"/>
+    <path d="M 0 1034 C 200 894 470 806 760 736 C 930 696 1080 666 1200 656" fill="none" stroke="#F3D2A7" stroke-width="2" opacity="0.28" stroke-dasharray="12 9"/>
+
+    <!-- flowing bow tails -->
+    <path d="M 520 980 C 470 1110 430 1290 380 1500 L 540 1500 C 570 1300 590 1120 600 992 Z" fill="url(#camelDeep)"/>
+    <path d="M 540 1000 C 510 1120 476 1300 440 1500" fill="none" stroke="#EDC79A" stroke-width="4" opacity="0.32"/>
+    <path d="M 592 986 C 670 1090 770 1280 900 1500 L 1060 1500 C 910 1250 752 1070 616 962 Z" fill="url(#camelSoft)"/>
+    <path d="M 616 1000 C 720 1120 850 1300 990 1500" fill="none" stroke="#F3D4AC" stroke-width="4" opacity="0.35"/>
+
+    <!-- bow loops -->
+    <path d="M 548 918 C 430 826 300 856 306 962 C 312 1058 452 1048 556 968 Z" fill="url(#camelSoft)"/>
+    <path d="M 566 918 C 700 800 858 842 848 956 C 840 1052 692 1036 560 968 Z" fill="url(#camel)"/>
+    <path d="M 540 938 C 450 890 356 900 340 952 C 376 996 458 976 540 954" fill="none" stroke="#84572F" stroke-width="4" opacity="0.45"/>
+    <path d="M 574 938 C 680 860 796 862 816 936 C 786 986 686 970 574 954" fill="none" stroke="#84572F" stroke-width="4" opacity="0.4"/>
+    <path d="M 526 900 C 440 850 350 862 322 918" fill="none" stroke="#F4D6AF" stroke-width="5" opacity="0.38" stroke-linecap="round"/>
+    <path d="M 590 900 C 700 828 812 838 838 906" fill="none" stroke="#F4D6AF" stroke-width="5" opacity="0.32" stroke-linecap="round"/>
+    <!-- knot -->
+    <path d="M 514 890 C 532 872 574 874 590 896 C 604 918 592 962 558 968 C 524 972 496 938 514 890 Z" fill="url(#camelDeep)"/>
+    <path d="M 532 900 C 546 890 566 892 576 906" fill="none" stroke="#F1CFA6" stroke-width="5" opacity="0.45" stroke-linecap="round"/>
+    <path d="M 520 936 C 536 954 560 956 578 942" fill="none" stroke="#5E3E23" stroke-width="4" opacity="0.5" stroke-linecap="round"/>
+  </g>
+
+<rect width="1200" height="1500" filter="url(#grain)" opacity="0.5" style="mix-blend-mode:multiply"/>
+</svg>

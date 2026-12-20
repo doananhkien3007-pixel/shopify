@@ -127,6 +127,159 @@
         {%- endif -%}
       </div>
     </div>
+  {%- elsif layout == 'atelier' -%}
+    {%- liquid
+      assign art_primary = section.settings.artwork_primary
+      assign art_secondary = section.settings.artwork_secondary
+      assign badge_text = section.settings.badge_text | default: 'Élan Atelier • Spring Summer 2026 • '
+      assign badge_center = section.settings.badge_center | default: 'SS26'
+      assign hero_tags = section.settings.tags | split: ','
+      assign ticker_text = section.settings.ticker_text | default: 'The Silk Edit — Spring / Summer 2026'
+      assign ticker_sep = section.settings.ticker_separator | default: '✦'
+      assign caption = section.settings.caption | default: 'Look 01 — The Silk Edit'
+      assign ticker_duration = section.settings.ticker_speed | default: 38
+    -%}
+    <div class="hero-atelier" data-hero-atelier style="--hero-ticker-duration: {{ ticker_duration }}s;">
+      <div class="hero-atelier__bg" aria-hidden="true">
+        <span class="hero-atelier__glow hero-atelier__glow--a"></span>
+        <span class="hero-atelier__glow hero-atelier__glow--b"></span>
+        <span class="hero-atelier__glow hero-atelier__glow--c"></span>
+      </div>
+
+      <div class="container hero-atelier__inner">
+        <div class="hero-atelier__content">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="hero-atelier__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <{{ heading_tag }} class="hero-atelier__title" data-hero-split>{{ section.settings.heading }}</{{ heading_tag }}>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="hero-atelier__text rte">{{ section.settings.text }}</div>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank or section.settings.button2_label != blank -%}
+            <div class="hero-atelier__actions">
+              {%- if section.settings.button_label != blank -%}
+                <a
+                  href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+                  class="btn btn--{{ section.settings.button_style | default: 'light' }} hero-atelier__cta"
+                >
+                  <span>{{ section.settings.button_label | escape }}</span>
+                  {% render 'icon', name: 'arrow-right', size: 17 %}
+                </a>
+              {%- endif -%}
+              {%- if section.settings.button2_label != blank -%}
+                <a
+                  href="{{ section.settings.button2_link | default: routes.collections_url }}"
+                  class="btn btn--{{ section.settings.button2_style | default: 'outline-light' }} hero-atelier__cta"
+                >
+                  <span>{{ section.settings.button2_label | escape }}</span>
+                  {% render 'icon', name: 'arrow-right', size: 17 %}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.tags != blank -%}
+            <ul class="hero-atelier__tags" role="list">
+              {%- for tag in hero_tags -%}
+                {%- assign clean_tag = tag | strip -%}
+                {%- if clean_tag != blank -%}
+                  <li>{{ clean_tag | escape }}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        <div class="hero-atelier__stage" role="group" aria-label="{{ caption | escape }}">
+          <div class="hero-atelier__halo" aria-hidden="true"></div>
+
+          <figure class="hero-atelier__frame hero-atelier__frame--primary" data-hero-layer>
+            <div class="hero-atelier__frame-inner">
+              {%- if art_primary != blank -%}
+                <img
+                  src="{{ art_primary | image_url: width: 1200 }}"
+                  srcset="{{ art_primary | image_url: width: 600 }} 600w, {{ art_primary | image_url: width: 900 }} 900w, {{ art_primary | image_url: width: 1200 }} 1200w, {{ art_primary | image_url: width: 1600 }} 1600w"
+                  sizes="(min-width: 990px) 30vw, 62vw"
+                  width="{{ art_primary.width }}"
+                  height="{{ art_primary.height }}"
+                  alt="{{ art_primary.alt | default: 'Editorial illustration of the Silk Wrap Midi Dress' | escape }}"
+                  class="hero-atelier__art"
+                  loading="eager"
+                  fetchpriority="high"
+                >
+              {%- else -%}
+                <img
+                  src="{{ 'hero-atelier-primary.jpg' | asset_url }}"
+                  width="1200"
+                  height="1500"
+                  alt="Editorial illustration of a model wearing the camel silk wrap midi dress"
+                  class="hero-atelier__art"
+                  loading="eager"
+                  fetchpriority="high"
+                >
+              {%- endif -%}
+            </div>
+          </figure>
+
+          <figure class="hero-atelier__frame hero-atelier__frame--secondary" data-hero-layer>
+            <div class="hero-atelier__frame-inner">
+              {%- if art_secondary != blank -%}
+                <img
+                  src="{{ art_secondary | image_url: width: 800 }}"
+                  srcset="{{ art_secondary | image_url: width: 400 }} 400w, {{ art_secondary | image_url: width: 600 }} 600w, {{ art_secondary | image_url: width: 800 }} 800w"
+                  sizes="(min-width: 990px) 20vw, 42vw"
+                  width="{{ art_secondary.width }}"
+                  height="{{ art_secondary.height }}"
+                  alt="{{ art_secondary.alt | default: 'Close-up of the silk wrap tie detail' | escape }}"
+                  class="hero-atelier__art"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <img
+                  src="{{ 'hero-atelier-detail.jpg' | asset_url }}"
+                  width="1200"
+                  height="1500"
+                  alt="Close-up illustration of silk folds and the wrap tie detail"
+                  class="hero-atelier__art"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+          </figure>
+
+          {%- if section.settings.show_badge -%}
+            <div class="hero-atelier__badge" data-hero-layer aria-hidden="true">
+              <svg class="hero-atelier__badge-ring" viewBox="0 0 120 120" focusable="false">
+                <defs>
+                  <path id="HeroBadgePath-{{ section.id }}" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"></path>
+                </defs>
+                <text>
+                  <textPath href="#HeroBadgePath-{{ section.id }}" startOffset="0">{{ badge_text | escape }}</textPath>
+                </text>
+              </svg>
+              <span class="hero-atelier__badge-center">{{ badge_center | escape }}</span>
+            </div>
+          {%- endif -%}
+
+          <span class="hero-atelier__caption" data-hero-layer>{{ caption | escape }}</span>
+          <span class="hero-atelier__spark hero-atelier__spark--1" aria-hidden="true">✦</span>
+          <span class="hero-atelier__spark hero-atelier__spark--2" aria-hidden="true">✦</span>
+          <span class="hero-atelier__spark hero-atelier__spark--3" aria-hidden="true">✦</span>
+        </div>
+      </div>
+
+      <div class="hero-atelier__ticker" aria-hidden="true">
+        <div class="hero-atelier__ticker-track">
+          {%- for i in (1..16) -%}
+            <span class="hero-atelier__ticker-item">
+              {{ ticker_text | escape }}
+              <span class="hero-atelier__ticker-sep">{{ ticker_sep | escape }}</span>
+            </span>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
   {%- else -%}
     <div class="container">
       <div class="hero__split{% if layout == 'split_reverse' %} hero__split--reverse{% endif %}">
@@ -228,9 +381,78 @@
       "options": [
         { "value": "overlay", "label": "Full-bleed image / video with text overlay" },
         { "value": "split", "label": "Split — text left, media right" },
-        { "value": "split_reverse", "label": "Split — media left, text right" }
+        { "value": "split_reverse", "label": "Split — media left, text right" },
+        { "value": "atelier", "label": "Atelier — animated editorial banner" }
       ],
       "default": "overlay"
+    },
+    {
+      "type": "header",
+      "content": "Atelier banner — artwork & effects"
+    },
+    {
+      "type": "image_picker",
+      "id": "artwork_primary",
+      "label": "Primary artwork",
+      "info": "Used by the Atelier layout. Falls back to the bundled Élan illustration when empty."
+    },
+    {
+      "type": "image_picker",
+      "id": "artwork_secondary",
+      "label": "Secondary detail artwork",
+      "info": "Used by the Atelier layout. Falls back to the bundled silk detail illustration when empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show rotating seal",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Rotating seal text",
+      "default": "Élan Atelier • Spring Summer 2026 • "
+    },
+    {
+      "type": "text",
+      "id": "badge_center",
+      "label": "Seal centre text",
+      "default": "SS26"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Vertical caption",
+      "default": "Look 01 — The Silk Edit"
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Notes (comma separated)",
+      "default": "Limited run of 120, 100% mulberry silk, Made in London"
+    },
+    {
+      "type": "text",
+      "id": "ticker_text",
+      "label": "Ticker text",
+      "default": "The Silk Edit — Spring / Summer 2026"
+    },
+    {
+      "type": "text",
+      "id": "ticker_separator",
+      "label": "Ticker separator",
+      "default": "✦"
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "label": "Ticker duration",
+      "min": 18,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "default": 38
     },
     {
       "type": "header",

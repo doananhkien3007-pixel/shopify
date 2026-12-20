@@ -1837,6 +1837,108 @@
   }
 
   /* ------------------------------------------------------------------------
+     Atelier hero — word reveal & pointer parallax
+     ------------------------------------------------------------------------ */
+
+  function initHeroAtelier() {
+    const heroes = $$('[data-hero-atelier]');
+    if (!heroes.length) return;
+
+    function splitHeading(title) {
+      if (title.dataset.heroSplitReady === 'true') return;
+      let wordIndex = 0;
+
+      function processNode(node, target) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const parts = node.textContent.split(/(\s+)/);
+          parts.forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              target.appendChild(doc.createTextNode(' '));
+              return;
+            }
+            const word = doc.createElement('span');
+            word.className = 'hero-word';
+            word.style.setProperty('--word-index', String(wordIndex++));
+            const inner = doc.createElement('span');
+            inner.className = 'hero-word__inner';
+            inner.textContent = part;
+            word.appendChild(inner);
+            target.appendChild(word);
+          });
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          const clone = node.cloneNode(false);
+          node.childNodes.forEach(function (child) {
+            processNode(child, clone);
+          });
+          target.appendChild(clone);
+        }
+      }
+
+      const fragment = doc.createDocumentFragment();
+      title.childNodes.forEach(function (child) {
+        processNode(child, fragment);
+      });
+      title.innerHTML = '';
+      title.appendChild(fragment);
+      title.dataset.heroSplitReady = 'true';
+    }
+
+    heroes.forEach(function (hero) {
+      const title = $('[data-hero-split]', hero);
+      if (title && !reduceMotion.matches) {
+        splitHeading(title);
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            hero.classList.add('is-ready');
+          });
+        });
+      } else {
+        hero.classList.add('is-ready');
+      }
+
+      const layers = $$('[data-hero-layer]', hero);
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      if (!layers.length || reduceMotion.matches || !finePointer.matches) return;
+
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let rafId = null;
+
+      function tick() {
+        rafId = null;
+        currentX += (targetX - currentX) * 0.085;
+        currentY += (targetY - currentY) * 0.085;
+        hero.style.setProperty('--hero-mx', currentX.toFixed(4));
+        hero.style.setProperty('--hero-my', currentY.toFixed(4));
+        const settled = Math.abs(targetX - currentX) < 0.0006 && Math.abs(targetY - currentY) < 0.0006;
+        if (!settled) rafId = window.requestAnimationFrame(tick);
+      }
+
+      function schedule() {
+        if (rafId === null) rafId = window.requestAnimationFrame(tick);
+      }
+
+      hero.addEventListener('pointermove', function (event) {
+        if (event.pointerType === 'touch') return;
+        const rect = hero.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = (event.clientX - rect.left) / rect.width - 0.5;
+        targetY = (event.clientY - rect.top) / rect.height - 0.5;
+        schedule();
+      });
+
+      hero.addEventListener('pointerleave', function () {
+        targetX = 0;
+        targetY = 0;
+        schedule();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
 
@@ -1844,6 +1946,7 @@
     root.dataset.jsReady = 'true';
     safe('toast', initToast);
     safe('dialog backdrops', initDialogBackdrops);
+    safe('hero atelier', initHeroAtelier);
     safe('announcement', initAnnouncement);
     safe('header', initHeader);
     safe('localization', initLocalization);
