@@ -20,6 +20,7 @@
   assign gallery_fit = section.settings.media_fit | default: 'cover'
   assign gallery_ratio = section.settings.media_ratio | default: 'portrait'
   assign thumbs_position = section.settings.thumbnails_position | default: 'below'
+  assign media_count_padded = media_count | prepend: '0' | slice: -2, 2
 
 -%}
 
@@ -39,8 +40,9 @@
       data-add-label="{{ add_label | escape }}"
     >
       <div
-        class="product-gallery product-gallery--thumbs-{{ thumbs_position }} product-gallery--fit-{{ gallery_fit }} product-gallery--ratio-{{ gallery_ratio }}"
+        class="product-gallery product-gallery--thumbs-{{ thumbs_position }} product-gallery--fit-{{ gallery_fit }} product-gallery--ratio-{{ gallery_ratio }}{% if media_count > 1 %} product-gallery--multiple{% endif %}"
         data-product-gallery
+        style="--gallery-progress: {% if media_count > 0 %}{{ 1.0 | divided_by: media_count }}{% else %}1{% endif %};"
       >
         {%- if media_count > 0 -%}
           <div class="product-gallery__stage-wrap">
@@ -129,7 +131,7 @@
                 <button type="button" class="product-gallery__nav-btn" data-gallery-prev aria-label="{{ 'general.accessibility.previous' | t }}">
                   {% render 'icon', name: 'chevron-left', size: 20 %}
                 </button>
-                <span class="product-gallery__counter" data-gallery-counter aria-live="polite">1 / {{ media_count }}</span>
+                <span class="product-gallery__counter" data-gallery-counter aria-live="polite">01 / {{ media_count_padded }}</span>
                 <button type="button" class="product-gallery__nav-btn" data-gallery-next aria-label="{{ 'general.accessibility.next' | t }}">
                   {% render 'icon', name: 'chevron-right', size: 20 %}
                 </button>
@@ -175,8 +177,34 @@
 
       <div class="product-info">
         <div class="product-info__inner">
+          {%- assign trust_open = false -%}
           {%- for block in section.blocks -%}
-            {%- case block.type -%}
+            {%- if block.type == 'trust' -%}
+              {%- unless trust_open -%}
+                <div class="product-trusts">
+                {%- assign trust_open = true -%}
+              {%- endunless -%}
+              {%- assign trust_icon = block.settings.icon | default: 'truck' -%}
+              <div class="product-trust" {{ block.shopify_attributes }}>
+                <span class="product-trust__icon">{% render 'icon', name: trust_icon, size: 18 %}</span>
+                <span class="product-trust__text">
+                  <span class="product-trust__title">{{ block.settings.title | escape }}</span>
+                  {%- if block.settings.text != blank -%}
+                    <span class="product-trust__sub">{{ block.settings.text | escape }}</span>
+                  {%- endif -%}
+                </span>
+              </div>
+              {%- assign next_block = section.blocks[forloop.index] -%}
+              {%- if next_block == nil or next_block.type != 'trust' -%}
+                </div>
+                {%- assign trust_open = false -%}
+              {%- endif -%}
+            {%- else -%}
+              {%- if trust_open -%}
+                </div>
+                {%- assign trust_open = false -%}
+              {%- endif -%}
+              {%- case block.type -%}
               {%- when 'vendor' -%}
                 {%- if product.vendor != blank -%}
                   <p class="product-info__vendor" {{ block.shopify_attributes }}>{{ product.vendor }}</p>
@@ -307,18 +335,6 @@
                   {%- endform -%}
                 </div>
 
-              {%- when 'trust' -%}
-                {%- assign trust_icon = block.settings.icon | default: 'truck' -%}
-                <div class="product-trust" {{ block.shopify_attributes }}>
-                  <span class="product-trust__icon">{% render 'icon', name: trust_icon, size: 18 %}</span>
-                  <span class="product-trust__text">
-                    <span class="product-trust__title">{{ block.settings.title | escape }}</span>
-                    {%- if block.settings.text != blank -%}
-                      <span class="product-trust__sub">{{ block.settings.text | escape }}</span>
-                    {%- endif -%}
-                  </span>
-                </div>
-
               {%- when 'description' -%}
                 {%- liquid
                   assign description_content = block.settings.text
@@ -371,7 +387,8 @@
 
               {%- when '@app' -%}
                 {% render block %}
-            {%- endcase -%}
+              {%- endcase -%}
+            {%- endif -%}
           {%- endfor -%}
         </div>
       </div>

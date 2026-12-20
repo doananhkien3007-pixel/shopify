@@ -903,7 +903,14 @@
         thumb.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
-      if (counter) counter.textContent = activeIndex + 1 + ' / ' + slides.length;
+      if (counter) {
+        const padIndex = function (value) {
+          return value < 10 ? '0' + value : String(value);
+        };
+        counter.textContent = padIndex(activeIndex + 1) + ' / ' + padIndex(slides.length);
+      }
+
+      galleryEl.style.setProperty('--gallery-progress', String((activeIndex + 1) / slides.length));
 
       if (opts.scrollThumb && thumbsWrap) {
         const activeThumb = thumbs.find(function (thumb) {
@@ -912,6 +919,9 @@
         if (activeThumb && thumbsWrap.scrollWidth > thumbsWrap.clientWidth + 4) {
           const left = activeThumb.offsetLeft - (thumbsWrap.clientWidth - activeThumb.clientWidth) / 2;
           thumbsWrap.scrollTo({ left: Math.max(0, left), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        } else if (activeThumb && thumbsWrap.scrollHeight > thumbsWrap.clientHeight + 4) {
+          const top = activeThumb.offsetTop - (thumbsWrap.clientHeight - activeThumb.clientHeight) / 2;
+          thumbsWrap.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
         }
       }
     }

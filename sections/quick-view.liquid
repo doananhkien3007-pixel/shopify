@@ -2,6 +2,8 @@
   assign current_variant = product.selected_or_first_available_variant
   assign add_label = section.settings.button_label | default: 'Add to bag'
   assign media_count = product.media.size
+  assign quick_view_media_count = media_count | at_most: 8
+  assign quick_view_media_padded = quick_view_media_count | prepend: '0' | slice: -2, 2
 -%}
 <div
   class="quick-view"
@@ -13,8 +15,9 @@
   <div class="quick-view__grid">
     <div class="quick-view__media">
       <div
-        class="product-gallery product-gallery--thumbs-below product-gallery--fit-cover product-gallery--ratio-portrait quick-view__gallery"
+        class="product-gallery product-gallery--thumbs-below product-gallery--fit-cover product-gallery--ratio-portrait quick-view__gallery{% if quick_view_media_count > 1 %} product-gallery--multiple{% endif %}"
         data-product-gallery
+        style="--gallery-progress: {% if quick_view_media_count > 0 %}{{ 1.0 | divided_by: quick_view_media_count }}{% else %}1{% endif %};"
       >
         {%- if media_count > 0 -%}
           <div class="product-gallery__stage-wrap">
@@ -75,7 +78,7 @@
                 <button type="button" class="product-gallery__nav-btn" data-gallery-prev aria-label="{{ 'general.accessibility.previous' | t }}">
                   {% render 'icon', name: 'chevron-left', size: 18 %}
                 </button>
-                <span class="product-gallery__counter" data-gallery-counter aria-live="polite">1 / {{ media_count | at_most: 8 }}</span>
+                <span class="product-gallery__counter" data-gallery-counter aria-live="polite">01 / {{ quick_view_media_padded }}</span>
                 <button type="button" class="product-gallery__nav-btn" data-gallery-next aria-label="{{ 'general.accessibility.next' | t }}">
                   {% render 'icon', name: 'chevron-right', size: 18 %}
                 </button>
