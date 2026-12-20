@@ -1,0 +1,211 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign columns = section.settings.columns | default: 3
+  assign show_featured = section.settings.show_featured
+  if show_featured == nil
+    assign show_featured = true
+  endif
+  assign page_title_text = section.settings.heading | default: blog.title
+-%}
+{% paginate blog.articles by 12 %}
+  <section class="section blog-page blog-page--{{ scheme }}">
+    <div class="container">
+      {% render 'breadcrumbs' %}
+
+      <header class="blog-page__header" data-reveal>
+        <div>
+          <p class="eyebrow">{{ section.settings.eyebrow | default: 'The journal' | escape }}</p>
+          <h1 class="blog-page__title">{{ page_title_text }}</h1>
+        </div>
+        {%- if section.settings.text != blank -%}
+          <div class="blog-page__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </header>
+
+      {%- if blog.all_tags.size > 0 -%}
+        <ul class="blog-tags" role="list">
+          <li>
+            <a href="{{ blog.url }}" class="filter-chip{% if current_tags == blank %} is-active{% endif %}">
+              {{ 'general.blog.all_stories' | t }}
+            </a>
+          </li>
+          {%- for tag in blog.all_tags -%}
+            <li>
+              <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="filter-chip{% if current_tags contains tag %} is-active{% endif %}">
+                {{ tag }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if blog.articles.size > 0 -%}
+        {%- assign featured_article = nil -%}
+        {%- if show_featured and current_tags == blank and paginate.current_page == 1 -%}
+          {%- assign featured_article = blog.articles.first -%}
+          <article class="blog-featured" data-reveal>
+            <a href="{{ featured_article.url }}" class="blog-featured__media" tabindex="-1" aria-hidden="true">
+              {%- if featured_article.image != blank -%}
+                <img
+                  src="{{ featured_article.image | image_url: width: 1300 }}"
+                  srcset="{{ featured_article.image | image_url: width: 600 }} 600w, {{ featured_article.image | image_url: width: 900 }} 900w, {{ featured_article.image | image_url: width: 1300 }} 1300w, {{ featured_article.image | image_url: width: 1700 }} 1700w"
+                  sizes="(min-width: 990px) 58vw, 100vw"
+                  width="{{ featured_article.image.width }}"
+                  height="{{ featured_article.image.height }}"
+                  alt="{{ featured_article.image.alt | escape }}"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              {%- else -%}
+                {{ 'hero-apparel-1' | placeholder_svg_tag: 'blog-featured__placeholder' }}
+              {%- endif -%}
+            </a>
+            <div class="blog-featured__content">
+              <div class="journal-card__meta">
+                {%- if section.settings.show_date -%}
+                  <time datetime="{{ featured_article.published_at | date: '%Y-%m-%d' }}">{{ featured_article.published_at | date: '%d %b %Y' }}</time>
+                {%- endif -%}
+                {%- if section.settings.show_tags and featured_article.tags.size > 0 -%}
+                  <span class="journal-card__tag">{{ featured_article.tags.first }}</span>
+                {%- endif -%}
+              </div>
+              <h2 class="blog-featured__title">
+                <a href="{{ featured_article.url }}">{{ featured_article.title }}</a>
+              </h2>
+              {%- if featured_article.excerpt_or_content != blank -%}
+                <p class="blog-featured__excerpt">{{ featured_article.excerpt_or_content | strip_html | truncatewords: 36 }}</p>
+              {%- endif -%}
+              <a href="{{ featured_article.url }}" class="btn btn--secondary">
+                <span>{{ 'general.blog.read_more' | t }}</span>
+                {% render 'icon', name: 'arrow-right', size: 18 %}
+              </a>
+            </div>
+          </article>
+        {%- endif -%}
+
+        {%- assign grid_offset = 0 -%}
+        {%- if featured_article != nil -%}{%- assign grid_offset = 1 -%}{%- endif -%}
+        <div class="journal-grid journal-grid--cols-{{ columns }}">
+          {%- for article in blog.articles offset: grid_offset -%}
+            <article class="journal-card" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 60 }}ms;">
+              <a href="{{ article.url }}" class="journal-card__media" tabindex="-1" aria-hidden="true">
+                {%- if article.image != blank -%}
+                  <img
+                    src="{{ article.image | image_url: width: 800 }}"
+                    srcset="{{ article.image | image_url: width: 400 }} 400w, {{ article.image | image_url: width: 600 }} 600w, {{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1000 }} 1000w"
+                    sizes="(min-width: 990px) 33vw, 100vw"
+                    width="{{ article.image.width }}"
+                    height="{{ article.image.height }}"
+                    alt="{{ article.image.alt | escape }}"
+                    class="journal-card__img"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {%- else -%}
+                  {{ 'hero-apparel-2' | placeholder_svg_tag: 'journal-card__placeholder' }}
+                {%- endif -%}
+              </a>
+              <div class="journal-card__content">
+                <div class="journal-card__meta">
+                  {%- if section.settings.show_date -%}
+                    <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d %b %Y' }}</time>
+                  {%- endif -%}
+                  {%- if section.settings.show_tags and article.tags.size > 0 -%}
+                    <span class="journal-card__tag">{{ article.tags.first }}</span>
+                  {%- endif -%}
+                </div>
+                <h2 class="journal-card__title">
+                  <a href="{{ article.url }}">{{ article.title }}</a>
+                </h2>
+                {%- if section.settings.show_excerpt and article.excerpt_or_content != blank -%}
+                  <p class="journal-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+                {%- endif -%}
+                <a href="{{ article.url }}" class="link-arrow journal-card__link">
+                  <span>{{ 'general.blog.read_more' | t }}</span>
+                  {% render 'icon', name: 'arrow-right', size: 17 %}
+                </a>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty-state empty-state--boxed">
+          <h2>{{ 'general.blog.no_articles' | t }}</h2>
+          <p>{{ 'general.blog.no_articles_text' | t }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The journal"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (defaults to blog title)"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Intro text",
+      "default": "<p>Stories on craft, considered living and the people behind each collection.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_featured",
+      "label": "Feature the latest story",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show first tag",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" }
+      ],
+      "default": "light"
+    }
+  ]
+}
+{% endschema %}

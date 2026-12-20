@@ -1,0 +1,192 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign popular_terms = settings.search_popular_searches | split: ','
+  capture search_terms_escaped
+    echo search.terms | escape
+  endcapture
+-%}
+{% paginate search.results by 24 %}
+  <section class="search-page search-page--{{ scheme }}">
+    <div class="container">
+      {% render 'breadcrumbs' %}
+
+      <header class="search-page__header" data-reveal>
+        <p class="eyebrow">{{ section.settings.eyebrow | default: 'Search' | escape }}</p>
+        <h1 class="search-page__title">{{ section.settings.heading | default: 'Search the collection' }}</h1>
+        {%- if section.settings.text != blank -%}
+          <div class="search-page__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+          <label class="visually-hidden" for="SearchPageInput">{{ 'general.search.title' | t }}</label>
+          <span class="search-page__form-icon">{% render 'icon', name: 'search', size: 20 %}</span>
+          <input
+            id="SearchPageInput"
+            type="search"
+            name="q"
+            class="search-page__input"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            autocomplete="off"
+          >
+          <button type="submit" class="btn btn--primary">{{ 'general.search.submit' | t }}</button>
+        </form>
+      </header>
+
+      {%- if search.performed -%}
+        {%- if search.results_count > 0 -%}
+          <div class="search-page__meta">
+            <p class="search-page__meta-title">{{ 'general.search.results_for' | t: terms: search_terms_escaped }}</p>
+            <p class="search-page__meta-count">{{ 'general.search.results_count' | t: count: search.results_count }}</p>
+          </div>
+
+          <div class="search-results">
+            {%- for item in search.results -%}
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {% render 'product-card', product: item, loading: 'lazy' %}
+
+                {%- when 'article' -%}
+                  <article class="search-result-card">
+                    <a href="{{ item.url }}" class="search-result-card__media" tabindex="-1" aria-hidden="true">
+                      {%- if item.image != blank -%}
+                        <img
+                          src="{{ item.image | image_url: width: 700 }}"
+                          srcset="{{ item.image | image_url: width: 400 }} 400w, {{ item.image | image_url: width: 700 }} 700w, {{ item.image | image_url: width: 1000 }} 1000w"
+                          sizes="(min-width: 990px) 25vw, 50vw"
+                          width="{{ item.image.width }}"
+                          height="{{ item.image.height }}"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        >
+                      {%- else -%}
+                        {{ 'hero-apparel-2' | placeholder_svg_tag: 'search-result-card__placeholder' }}
+                      {%- endif -%}
+                    </a>
+                    <div class="search-result-card__content">
+                      <p class="eyebrow">{{ 'general.navigation.journal' | t }}</p>
+                      <h2 class="search-result-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                      {%- if item.excerpt_or_content != blank -%}
+                        <p class="search-result-card__excerpt">{{ item.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+                      {%- endif -%}
+                      <a href="{{ item.url }}" class="link-arrow">
+                        <span>{{ 'general.blog.read_more' | t }}</span>
+                        {% render 'icon', name: 'arrow-right', size: 16 %}
+                      </a>
+                    </div>
+                  </article>
+
+                {%- when 'page' -%}
+                  <article class="search-result-card search-result-card--text">
+                    <div class="search-result-card__content">
+                      <p class="eyebrow">{{ 'general.navigation.about' | t }}</p>
+                      <h2 class="search-result-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                      {%- if item.content != blank -%}
+                        <p class="search-result-card__excerpt">{{ item.content | strip_html | truncatewords: 28 }}</p>
+                      {%- endif -%}
+                      <a href="{{ item.url }}" class="link-arrow">
+                        <span>{{ 'general.products.view_product' | t }}</span>
+                        {% render 'icon', name: 'arrow-right', size: 16 %}
+                      </a>
+                    </div>
+                  </article>
+
+                {%- when 'collection' -%}
+                  <article class="search-result-card">
+                    <a href="{{ item.url }}" class="search-result-card__media" tabindex="-1" aria-hidden="true">
+                      {%- if item.featured_image != blank -%}
+                        <img
+                          src="{{ item.featured_image | image_url: width: 700 }}"
+                          srcset="{{ item.featured_image | image_url: width: 400 }} 400w, {{ item.featured_image | image_url: width: 700 }} 700w, {{ item.featured_image | image_url: width: 1000 }} 1000w"
+                          sizes="(min-width: 990px) 25vw, 50vw"
+                          width="{{ item.featured_image.width }}"
+                          height="{{ item.featured_image.height }}"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        >
+                      {%- else -%}
+                        {{ 'hero-apparel-3' | placeholder_svg_tag: 'search-result-card__placeholder' }}
+                      {%- endif -%}
+                    </a>
+                    <div class="search-result-card__content">
+                      <p class="eyebrow">{{ 'general.navigation.collections' | t }}</p>
+                      <h2 class="search-result-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                      <a href="{{ item.url }}" class="link-arrow">
+                        <span>{{ 'general.navigation.shop' | t }}</span>
+                        {% render 'icon', name: 'arrow-right', size: 16 %}
+                      </a>
+                    </div>
+                  </article>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+
+          {% render 'pagination', paginate: paginate %}
+        {%- else -%}
+          <div class="search-empty" data-reveal>
+            <span class="search-empty__icon">{% render 'icon', name: 'search', size: 34 %}</span>
+            <h2 class="search-empty__title">{{ 'general.search.no_results' | t }}</h2>
+            <p class="search-empty__text">{{ 'general.search.no_results_text' | t }}</p>
+            <div class="search-empty__actions">
+              <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'general.navigation.shop' | t }}</a>
+              <a href="{{ routes.collections_url }}" class="btn btn--secondary">{{ 'general.navigation.collections' | t }}</a>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if popular_terms.size > 0 -%}
+        <div class="search-page__popular">
+          <p class="eyebrow">{{ 'general.search.popular' | t }}</p>
+          <ul role="list">
+            {%- for term in popular_terms -%}
+              {%- assign clean_term = term | strip -%}
+              {%- if clean_term != blank -%}
+                <li>
+                  <a href="{{ routes.search_url }}?q={{ clean_term | url_encode }}" class="filter-chip">{{ clean_term }}</a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Search"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Search the <em>collection</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" }
+      ],
+      "default": "light"
+    }
+  ]
+}
+{% endschema %}

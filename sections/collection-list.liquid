@@ -1,0 +1,219 @@
+{%- liquid
+  assign columns = section.settings.columns | default: 3 | plus: 0
+  assign image_ratio = section.settings.image_ratio | default: 'portrait'
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+-%}
+<section class="section collection-list collection-list--{{ scheme }}">
+  <div class="container">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      text: section.settings.text,
+      button_label: section.settings.button_label,
+      button_link: section.settings.button_link,
+      alignment: section.settings.alignment,
+      heading_tag: heading_tag
+    %}
+
+    <div class="collection-list__grid collection-list__grid--cols-{{ columns }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.collection
+          assign col_image = block.settings.image | default: col.featured_image | default: col.image
+          assign col_title = block.settings.title_override | default: col.title
+          if col_title == blank
+            assign col_title = 'general.navigation.collections' | t
+          endif
+          assign col_url = col.url | default: routes.collections_url
+          assign col_subtitle = block.settings.subtitle
+          assign col_link_label = block.settings.link_label | default: 'Discover'
+          assign loading = 'lazy'
+          if forloop.index <= columns
+            assign loading = 'eager'
+          endif
+        -%}
+        <article
+          class="collection-card"
+          data-reveal
+          style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms;"
+          {{ block.shopify_attributes }}
+        >
+          <a href="{{ col_url }}" class="collection-card__link">
+            <div class="collection-card__media collection-card__media--{{ image_ratio }}">
+              {%- if col_image != blank -%}
+                <img
+                  src="{{ col_image | image_url: width: 800 }}"
+                  srcset="{{ col_image | image_url: width: 400 }} 400w, {{ col_image | image_url: width: 600 }} 600w, {{ col_image | image_url: width: 800 }} 800w, {{ col_image | image_url: width: 1100 }} 1100w"
+                  sizes="(min-width: 990px) {% if columns == 2 %}50vw{% elsif columns == 4 %}25vw{% else %}33vw{% endif %}, 100vw"
+                  width="{{ col_image.width }}"
+                  height="{{ col_image.height }}"
+                  alt="{{ col_image.alt | default: col_title | escape }}"
+                  class="collection-card__img"
+                  loading="{{ loading }}"
+                  decoding="async"
+                >
+              {%- else -%}
+                {{ 'hero-apparel-3' | placeholder_svg_tag: 'collection-card__placeholder' }}
+              {%- endif -%}
+              <span class="collection-card__veil" aria-hidden="true"></span>
+              <div class="collection-card__content">
+                <h3 class="collection-card__title">{{ col_title | escape }}</h3>
+                {%- if col_subtitle != blank -%}
+                  <p class="collection-card__subtitle">{{ col_subtitle | escape }}</p>
+                {%- endif -%}
+                {%- if section.settings.show_count and col != blank -%}
+                  <p class="collection-card__count">{{ 'general.collections.results' | t: count: col.all_products_count }}</p>
+                {%- endif -%}
+                <span class="collection-card__cta">
+                  <span>{{ col_link_label | escape }}</span>
+                  {% render 'icon', name: 'arrow-right', size: 18 %}
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Explore"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by <em>edit</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "tall", "label": "Editorial (2:3)" },
+        { "value": "square", "label": "Square" },
+        { "value": "landscape", "label": "Landscape (4:3)" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show product count",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" },
+        { "value": "dark", "label": "Ink" }
+      ],
+      "default": "light"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override (optional)"
+        },
+        {
+          "type": "text",
+          "id": "title_override",
+          "label": "Title override"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Discover"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Collection list",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,147 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'dark'
+  assign layout = section.settings.layout | default: 'centered'
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+-%}
+<section class="section newsletter newsletter--{{ scheme }} newsletter--{{ layout }}">
+  <div class="container">
+    <div class="newsletter__inner">
+      {%- if layout == 'split' and section.settings.image != blank -%}
+        <div class="newsletter__media" data-reveal>
+          <img
+            src="{{ section.settings.image | image_url: width: 1000 }}"
+            srcset="{{ section.settings.image | image_url: width: 500 }} 500w, {{ section.settings.image | image_url: width: 750 }} 750w, {{ section.settings.image | image_url: width: 1000 }} 1000w, {{ section.settings.image | image_url: width: 1400 }} 1400w"
+            sizes="(min-width: 990px) 46vw, 100vw"
+            width="{{ section.settings.image.width }}"
+            height="{{ section.settings.image.height }}"
+            alt="{{ section.settings.image.alt | escape }}"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      {%- endif -%}
+
+      <div class="newsletter__content" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <{{ heading_tag }} class="newsletter__title">{{ section.settings.heading }}</{{ heading_tag }}>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="newsletter__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- form 'customer', class: 'newsletter-form newsletter-form--large' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="newsletter-form__field">
+            <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">
+              {{- 'general.newsletter.placeholder' | t -}}
+            </label>
+            <input
+              id="NewsletterEmail-{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="newsletter-form__input"
+              value="{{ form.email }}"
+              placeholder="{{ 'general.newsletter.placeholder' | t }}"
+              autocomplete="email"
+              required
+            >
+            <button type="submit" class="btn btn--light newsletter-form__button">
+              {{ section.settings.button_label | default: 'Subscribe' | escape }}
+            </button>
+          </div>
+          {%- if section.settings.note != blank -%}
+            <div class="newsletter__note rte">{{ section.settings.note }}</div>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-message form-message--success" role="status">{{ 'general.newsletter.success' | t }}</p>
+          {%- elsif form.errors -%}
+            <p class="form-message form-message--error" role="alert">{{ 'general.newsletter.error' | t }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "dark", "label": "Ink" },
+        { "value": "accent", "label": "Oxblood accent" },
+        { "value": "surface", "label": "Sand" },
+        { "value": "light", "label": "Page background" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "centered", "label": "Centered" },
+        { "value": "split", "label": "Split with image" }
+      ],
+      "default": "centered"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (split layout)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Private access"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the <em>Elan</em> letter"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Private previews, new arrivals and styling notes — delivered occasionally, never often.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Small print",
+      "default": "<p>By subscribing you agree to our Privacy Policy. Unsubscribe at any time.</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

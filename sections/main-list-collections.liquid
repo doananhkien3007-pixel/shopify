@@ -1,0 +1,136 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign columns = section.settings.columns | default: 3 | plus: 0
+  assign image_ratio = section.settings.image_ratio | default: 'portrait'
+-%}
+<section class="section collections-index collections-index--{{ scheme }}">
+  <div class="container">
+    {% render 'breadcrumbs' %}
+
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      text: section.settings.text,
+      alignment: section.settings.alignment,
+      heading_tag: 'h1'
+    %}
+
+    <div class="collection-list__grid collection-list__grid--cols-{{ columns }}">
+      {%- for item in collections limit: 48 -%}
+        {%- liquid
+          assign item_image = item.featured_image | default: item.image
+          assign loading = 'lazy'
+          if forloop.index <= columns
+            assign loading = 'eager'
+          endif
+        -%}
+        <article class="collection-card" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 50 }}ms;">
+          <a href="{{ item.url }}" class="collection-card__link">
+            <div class="collection-card__media collection-card__media--{{ image_ratio }}">
+              {%- if item_image != blank -%}
+                <img
+                  src="{{ item_image | image_url: width: 800 }}"
+                  srcset="{{ item_image | image_url: width: 400 }} 400w, {{ item_image | image_url: width: 600 }} 600w, {{ item_image | image_url: width: 800 }} 800w, {{ item_image | image_url: width: 1100 }} 1100w"
+                  sizes="(min-width: 990px) {% if columns == 2 %}50vw{% elsif columns == 4 %}25vw{% else %}33vw{% endif %}, 100vw"
+                  width="{{ item_image.width }}"
+                  height="{{ item_image.height }}"
+                  alt="{{ item_image.alt | default: item.title | escape }}"
+                  class="collection-card__img"
+                  loading="{{ loading }}"
+                  decoding="async"
+                >
+              {%- else -%}
+                {{ 'hero-apparel-3' | placeholder_svg_tag: 'collection-card__placeholder' }}
+              {%- endif -%}
+              <span class="collection-card__veil" aria-hidden="true"></span>
+              <div class="collection-card__content">
+                <h2 class="collection-card__title">{{ item.title | escape }}</h2>
+                {%- if section.settings.show_count -%}
+                  <p class="collection-card__count">{{ 'general.collections.results' | t: count: item.all_products_count }}</p>
+                {%- endif -%}
+                <span class="collection-card__cta">
+                  <span>{{ 'general.navigation.shop' | t }}</span>
+                  {% render 'icon', name: 'arrow-right', size: 18 %}
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Explore"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "All <em>collections</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "tall", "label": "Editorial (2:3)" },
+        { "value": "square", "label": "Square" },
+        { "value": "landscape", "label": "Landscape (4:3)" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show product count",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" }
+      ],
+      "default": "light"
+    }
+  ]
+}
+{% endschema %}

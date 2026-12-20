@@ -1,0 +1,89 @@
+<section class="section account-page addresses-page">
+  <div class="container">
+    {% render 'breadcrumbs' %}
+
+    <a href="{{ routes.account_url }}" class="link-arrow order-page__back">
+      {% render 'icon', name: 'arrow-left', size: 17 %}
+      <span>{{ 'general.account.back_to_account' | t }}</span>
+    </a>
+
+    <header class="account-header" data-reveal>
+      <div>
+        <p class="eyebrow">{{ 'general.account.title' | t }}</p>
+        <h1 class="account-header__title">{{ 'general.account.addresses' | t }}</h1>
+      </div>
+    </header>
+
+    <div class="addresses-layout">
+      <div class="addresses-list">
+        {% paginate customer.addresses by 6 %}
+          {%- for address in customer.addresses -%}
+            {%- assign edit_prefix = 'EditAddress-' | append: address.id -%}
+            <article class="account-card address-card" data-reveal>
+              <div class="address-card__head">
+                <h2 class="address-card__name">{{ address.name }}</h2>
+                {%- if address == customer.default_address -%}
+                  <span class="status-badge status-badge--default">{{ 'general.account.default_badge' | t }}</span>
+                {%- endif -%}
+              </div>
+              <div class="rte address-card__address">{{ address | format_address }}</div>
+
+              <div class="address-card__actions">
+                <details class="address-card__edit">
+                  <summary class="link-arrow">
+                    <span>{{ 'general.account.edit_address' | t }}</span>
+                    {% render 'icon', name: 'plus', size: 16 %}
+                  </summary>
+                  <div class="address-card__form">
+                    {%- form 'customer_address', address -%}
+                      {%- if form.errors -%}
+                        <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+                      {%- endif -%}
+                      {% render 'address-fields', form: form, prefix: edit_prefix %}
+                      <div class="address-card__form-actions">
+                        <button type="submit" class="btn btn--primary btn--small">{{ 'general.account.save' | t }}</button>
+                        <a href="{{ routes.account_addresses_url }}" class="btn btn--secondary btn--small">{{ 'general.account.cancel' | t }}</a>
+                      </div>
+                    {%- endform -%}
+                  </div>
+                </details>
+
+                <form
+                  method="post"
+                  action="{{ routes.account_addresses_url }}/{{ address.id }}"
+                  class="address-delete"
+                  data-confirm-delete
+                >
+                  <input type="hidden" name="_method" value="delete">
+                  <button type="submit" class="address-delete__btn">
+                    {% render 'icon', name: 'trash', size: 15 %}
+                    <span>{{ 'general.account.delete_address' | t }}</span>
+                  </button>
+                </form>
+              </div>
+            </article>
+          {%- endfor -%}
+          {% render 'pagination', paginate: paginate %}
+        {% endpaginate %}
+      </div>
+
+      <aside class="addresses-new" data-reveal>
+        <details class="account-card address-new" {% if customer.addresses_count == 0 %}open{% endif %}>
+          <summary class="address-new__summary">
+            <span class="account-card__title">{{ 'general.account.add_address' | t }}</span>
+            <span class="address-new__icon" aria-hidden="true">{% render 'icon', name: 'plus', size: 18 %}</span>
+          </summary>
+          <div class="address-new__form">
+            {%- form 'customer_address', customer.new_address -%}
+              {%- if form.errors -%}
+                <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              {% render 'address-fields', form: form, prefix: 'NewAddress' %}
+              <button type="submit" class="btn btn--primary btn--small btn--full">{{ 'general.account.add_address' | t }}</button>
+            {%- endform -%}
+          </div>
+        </details>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,409 @@
+{%- liquid
+  assign layout = section.settings.layout | default: 'overlay'
+  assign height = section.settings.height | default: 'tall'
+  assign text_color = section.settings.text_color | default: 'light'
+  assign content_position = section.settings.content_position | default: 'bottom-left'
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign media_aspect = section.settings.media_aspect | default: 'portrait'
+  assign overlay_opacity = section.settings.overlay_opacity | times: 0.01
+  assign has_video = false
+  if section.settings.video != blank or section.settings.video_url != blank
+    assign has_video = true
+  endif
+  assign desktop_image = section.settings.image
+  assign mobile_image = section.settings.image_mobile | default: section.settings.image
+-%}
+{% style %}
+  #shopify-section-{{ section.id }} .hero {
+    --hero-overlay-opacity: {{ overlay_opacity }};
+    {% if text_color == 'dark' %}
+      --hero-overlay-color: 247 244 239;
+      --hero-text: var(--color-text);
+    {% else %}
+      --hero-overlay-color: 15 13 11;
+      --hero-text: #FBF8F3;
+    {% endif %}
+  }
+{% endstyle %}
+
+<section class="hero hero--{{ layout }} hero--{{ height }} hero--text-{{ text_color }}">
+  {%- if layout == 'overlay' -%}
+    <div class="hero__media{% if has_video and desktop_image != blank %} has-video{% endif %}">
+      {%- if desktop_image != blank -%}
+        <picture class="hero__picture">
+          {%- if mobile_image != blank -%}
+            <source
+              media="(max-width: 749px)"
+              srcset="{{ mobile_image | image_url: width: 480 }} 480w, {{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w"
+              sizes="100vw"
+            >
+          {%- endif -%}
+          <img
+            src="{{ desktop_image | image_url: width: 2000 }}"
+            srcset="{{ desktop_image | image_url: width: 750 }} 750w, {{ desktop_image | image_url: width: 1100 }} 1100w, {{ desktop_image | image_url: width: 1500 }} 1500w, {{ desktop_image | image_url: width: 2000 }} 2000w, {{ desktop_image | image_url: width: 2600 }} 2600w, {{ desktop_image | image_url: width: 3200 }} 3200w"
+            sizes="100vw"
+            width="{{ desktop_image.width }}"
+            height="{{ desktop_image.height }}"
+            alt="{{ desktop_image.alt | escape }}"
+            class="hero__image"
+            loading="eager"
+            fetchpriority="high"
+          >
+        </picture>
+      {%- elsif has_video == false -%}
+        {{ 'hero-apparel-1' | placeholder_svg_tag: 'hero__placeholder' }}
+      {%- endif -%}
+
+      {%- if section.settings.video != blank -%}
+        <div class="hero__video-wrap{% if desktop_image != blank and section.settings.show_video_mobile == false %} hero__video-wrap--desktop-only{% endif %}">
+          {{
+            section.settings.video
+            | video_tag:
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              class: 'hero__video'
+          }}
+        </div>
+      {%- elsif section.settings.video_url != blank -%}
+        <div class="hero__video-wrap{% if desktop_image != blank and section.settings.show_video_mobile == false %} hero__video-wrap--desktop-only{% endif %}">
+          {%- if section.settings.video_url.type == 'youtube' -%}
+            <iframe
+              src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ section.settings.video_url.id }}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+              class="hero__iframe"
+              title="{{ section.settings.heading | strip_html | escape }}"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {%- elsif section.settings.video_url.type == 'vimeo' -%}
+            <iframe
+              src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}?autoplay=1&muted=1&loop=1&background=1&controls=0"
+              class="hero__iframe"
+              title="{{ section.settings.heading | strip_html | escape }}"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <span class="hero__veil" aria-hidden="true"></span>
+    </div>
+
+    <div class="container hero__content-wrap">
+      <div class="hero__content hero__content--{{ content_position }}">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <{{ heading_tag }} class="hero__title">{{ section.settings.heading }}</{{ heading_tag }}>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="hero__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank or section.settings.button2_label != blank -%}
+          <div class="hero__actions">
+            {%- if section.settings.button_label != blank -%}
+              <a
+                href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+                class="btn btn--{{ section.settings.button_style | default: 'light' }}"
+              >
+                {{ section.settings.button_label | escape }}
+              </a>
+            {%- endif -%}
+            {%- if section.settings.button2_label != blank -%}
+              <a
+                href="{{ section.settings.button2_link | default: routes.collections_url }}"
+                class="btn btn--{{ section.settings.button2_style | default: 'outline-light' }}"
+              >
+                {{ section.settings.button2_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="container">
+      <div class="hero__split{% if layout == 'split_reverse' %} hero__split--reverse{% endif %}">
+        <div class="hero__split-content">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <{{ heading_tag }} class="hero__title">{{ section.settings.heading }}</{{ heading_tag }}>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="hero__text rte">{{ section.settings.text }}</div>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank or section.settings.button2_label != blank -%}
+            <div class="hero__actions">
+              {%- if section.settings.button_label != blank -%}
+                <a
+                  href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+                  class="btn btn--{{ section.settings.button_style | default: 'primary' }}"
+                >
+                  {{ section.settings.button_label | escape }}
+                </a>
+              {%- endif -%}
+              {%- if section.settings.button2_label != blank -%}
+                <a
+                  href="{{ section.settings.button2_link | default: routes.collections_url }}"
+                  class="btn btn--{{ section.settings.button2_style | default: 'secondary' }}"
+                >
+                  {{ section.settings.button2_label | escape }}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="hero__split-media hero__split-media--{{ media_aspect }}">
+          {%- if has_video -%}
+            {%- if section.settings.video != blank -%}
+              {{
+                section.settings.video
+                | video_tag:
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  controls: false,
+                  playsinline: true,
+                  class: 'hero__video'
+              }}
+            {%- else -%}
+              {%- if section.settings.video_url.type == 'youtube' -%}
+                <iframe
+                  src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ section.settings.video_url.id }}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+                  class="hero__iframe"
+                  title="{{ section.settings.heading | strip_html | escape }}"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              {%- elsif section.settings.video_url.type == 'vimeo' -%}
+                <iframe
+                  src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}?autoplay=1&muted=1&loop=1&background=1&controls=0"
+                  class="hero__iframe"
+                  title="{{ section.settings.heading | strip_html | escape }}"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              {%- endif -%}
+            {%- endif -%}
+          {%- elsif desktop_image != blank -%}
+            <img
+              src="{{ desktop_image | image_url: width: 1200 }}"
+              srcset="{{ desktop_image | image_url: width: 600 }} 600w, {{ desktop_image | image_url: width: 900 }} 900w, {{ desktop_image | image_url: width: 1200 }} 1200w, {{ desktop_image | image_url: width: 1600 }} 1600w"
+              sizes="(min-width: 990px) 50vw, 100vw"
+              width="{{ desktop_image.width }}"
+              height="{{ desktop_image.height }}"
+              alt="{{ desktop_image.alt | escape }}"
+              class="hero__image"
+              loading="eager"
+              fetchpriority="high"
+            >
+          {%- else -%}
+            {{ 'hero-apparel-2' | placeholder_svg_tag: 'hero__placeholder' }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "overlay", "label": "Full-bleed image / video with text overlay" },
+        { "value": "split", "label": "Split — text left, media right" },
+        { "value": "split_reverse", "label": "Split — media left, text right" }
+      ],
+      "default": "overlay"
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Shopify-hosted video"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "YouTube or Vimeo video URL",
+      "accept": ["youtube", "vimeo"],
+      "info": "Used only when no Shopify-hosted video is selected."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_video_mobile",
+      "label": "Play video on mobile",
+      "default": false,
+      "info": "When off, mobile shows the image instead to protect page speed."
+    },
+    {
+      "type": "select",
+      "id": "media_aspect",
+      "label": "Split layout media ratio",
+      "options": [
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "tall", "label": "Editorial (2:3)" },
+        { "value": "square", "label": "Square" },
+        { "value": "landscape", "label": "Landscape (4:3)" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay strength",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "label": "Text color over media",
+      "options": [
+        { "value": "light", "label": "Light (ivory)" },
+        { "value": "dark", "label": "Dark (ink)" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Overlay height",
+      "options": [
+        { "value": "medium", "label": "Medium (72vh)" },
+        { "value": "tall", "label": "Tall (88vh)" },
+        { "value": "full", "label": "Full screen (100vh)" }
+      ],
+      "default": "tall"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Overlay content position",
+      "options": [
+        { "value": "bottom-left", "label": "Bottom left" },
+        { "value": "bottom-center", "label": "Bottom center" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Spring / Summer 2026"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Quiet forms, <em>enduring</em> presence."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Considered silhouettes in natural fibres — designed in small runs to be worn for years, not seasons.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Primary button style",
+      "options": [
+        { "value": "primary", "label": "Ink (dark)" },
+        { "value": "accent", "label": "Oxblood accent" },
+        { "value": "light", "label": "Ivory" },
+        { "value": "secondary", "label": "Outline (dark text)" },
+        { "value": "outline-light", "label": "Outline (light text)" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Secondary button label",
+      "default": "Explore the lookbook"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "select",
+      "id": "button2_style",
+      "label": "Secondary button style",
+      "options": [
+        { "value": "primary", "label": "Ink (dark)" },
+        { "value": "accent", "label": "Oxblood accent" },
+        { "value": "light", "label": "Ivory" },
+        { "value": "secondary", "label": "Outline (dark text)" },
+        { "value": "outline-light", "label": "Outline (light text)" }
+      ],
+      "default": "outline-light"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero banner"
+    }
+  ]
+}
+{% endschema %}

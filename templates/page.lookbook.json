@@ -1,0 +1,118 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "layout": "centered",
+        "alignment": "center",
+        "height": "compact",
+        "overlay_opacity": 35,
+        "text_color": "light",
+        "show_breadcrumbs": true,
+        "button_style": "primary",
+        "eyebrow": "Lookbook",
+        "heading": "The <em>Edit</em>",
+        "text": "<p>Quiet silhouettes, natural fibres and the ease of pieces designed to be layered, lived in and kept.</p>",
+        "button_label": ""
+      }
+    },
+    "look_1": {
+      "type": "shop-the-look",
+      "settings": {
+        "layout": "image_left",
+        "image_ratio": "portrait",
+        "color_scheme": "light",
+        "eyebrow": "Look 01",
+        "heading": "The everyday <em>uniform</em>",
+        "text": "<p>Relaxed tailoring and soft knitwear, styled for long days and late evenings. Select a marker to shop each piece.</p>",
+        "heading_tag": "h2",
+        "button_style": "secondary",
+        "source": "collection",
+        "metafield_namespace": "custom",
+        "metafield_key": "look_products",
+        "max_products": 4,
+        "show_numbers": true,
+        "show_product_list": true,
+        "hide_if_empty": true,
+        "button_label": "Shop all pieces",
+        "collection": "all"
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "text": "The Edit — Spring / Summer 2026",
+        "separator": "✦",
+        "speed": 26,
+        "direction": "left",
+        "color_scheme": "accent",
+        "pause_on_hover": true
+      }
+    },
+    "looks": {
+      "type": "lookbook-grid",
+      "settings": {
+        "eyebrow": "Lookbook",
+        "heading": "The season in <em>focus</em>",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "layout": "editorial",
+        "image_ratio": "portrait",
+        "show_products": true,
+        "products_per_look": 3,
+        "color_scheme": "surface",
+        "text": "<p>Four moods, one considered wardrobe. Choose a collection for each look and its pieces will appear here automatically.</p>"
+      },
+      "blocks": {
+        "look_1": {
+          "type": "look",
+          "settings": {
+            "subtitle": "Look 01",
+            "link_label": "Discover",
+            "title": "The Tailored Edit",
+            "collection": ""
+          }
+        },
+        "look_2": {
+          "type": "look",
+          "settings": {
+            "subtitle": "Look 02",
+            "link_label": "Discover",
+            "title": "Soft Layers",
+            "collection": ""
+          }
+        },
+        "look_3": {
+          "type": "look",
+          "settings": {
+            "subtitle": "Look 03",
+            "link_label": "Discover",
+            "title": "After Dark",
+            "collection": ""
+          }
+        },
+        "look_4": {
+          "type": "look",
+          "settings": {
+            "subtitle": "Look 04",
+            "link_label": "Discover",
+            "title": "Weekend Ease",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "look_1",
+    "marquee",
+    "looks"
+  ]
+}

@@ -1,0 +1,81 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+-%}
+<section class="section error-page error-page--{{ scheme }}">
+  <div class="container">
+    <div class="error-page__inner" data-reveal>
+      <p class="error-page__code" aria-hidden="true">{{ section.settings.eyebrow | default: '404' | escape }}</p>
+      <p class="eyebrow">{{ section.settings.eyebrow | default: '404' | escape }}</p>
+      <h1 class="error-page__title">{{ section.settings.heading | default: 'This page has wandered off' }}</h1>
+      <div class="error-page__text rte">
+        {{ section.settings.text | default: '<p>The link may be incorrect, or the piece has been moved. Let us guide you back to something considered.</p>' }}
+      </div>
+      <div class="error-page__actions">
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--primary">
+          {{ section.settings.button_label | default: 'Continue shopping' | escape }}
+        </a>
+        <a href="{{ section.settings.secondary_link | default: routes.search_url }}" class="btn btn--secondary">
+          {{ section.settings.secondary_label | default: 'Search the collection' | escape }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Code / eyebrow",
+      "default": "404"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "This page has <em>wandered off</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>The link may be incorrect, or the piece has been moved. Let us guide you back to something considered.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "Search the collection"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    }
+  ]
+}
+{% endschema %}

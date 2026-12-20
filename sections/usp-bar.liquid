@@ -1,0 +1,68 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'surface'
+-%}
+<section class="usp-bar usp-bar--{{ scheme }}">
+  <div class="container">
+    <ul class="usp-bar__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="usp-bar__item" {{ block.shopify_attributes }}>
+          <span class="usp-bar__title">{{ block.settings.title | escape }}</span>
+          {%- if block.settings.text != blank -%}
+            <span class="usp-bar__text">{{ block.settings.text | escape }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Service highlights",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "surface", "label": "Sand" },
+        { "value": "light", "label": "Page background" },
+        { "value": "dark", "label": "Ink" },
+        { "value": "accent", "label": "Oxblood accent" }
+      ],
+      "default": "surface"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Highlight",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Complimentary shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "On all orders over £200"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Service highlights",
+      "blocks": [
+        { "type": "item" },
+        { "type": "item", "settings": { "title": "30-day returns", "text": "Complimentary returns within 30 days" } },
+        { "type": "item", "settings": { "title": "Considered craft", "text": "Natural fibres, made in limited runs" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

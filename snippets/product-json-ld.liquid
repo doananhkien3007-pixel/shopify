@@ -1,0 +1,58 @@
+{%- liquid
+  assign ld_variant = product.selected_or_first_available_variant
+  assign ld_brand = product.vendor | default: shop.name
+  assign ld_availability = 'https://schema.org/OutOfStock'
+  if product.available
+    assign ld_availability = 'https://schema.org/InStock'
+  endif
+  assign ld_low_price = product.price_min | divided_by: 100.0
+  assign ld_high_price = product.price_max | divided_by: 100.0
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ shop.url | append: product.url | json }},
+    "image": [
+      {%- for image in product.images limit: 4 -%}
+        {{ image | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ],
+    "description": {{ product.description | strip_html | truncate: 500 | json }},
+    "sku": {{ ld_variant.sku | default: ld_variant.id | json }},
+    "brand": {
+      "@type": "Brand",
+      "name": {{ ld_brand | json }}
+    },
+    {%- if product.price_varies -%}
+    "offers": {
+      "@type": "AggregateOffer",
+      "url": {{ shop.url | append: product.url | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "lowPrice": {{ ld_low_price | json }},
+      "highPrice": {{ ld_high_price | json }},
+      "offerCount": {{ product.variants.size | json }},
+      "availability": {{ ld_availability | json }},
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }}
+      }
+    }
+    {%- else -%}
+    "offers": {
+      "@type": "Offer",
+      "url": {{ shop.url | append: product.url | append: '?variant=' | append: ld_variant.id | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "price": {{ ld_variant.price | divided_by: 100.0 | json }},
+      "availability": {{ ld_availability | json }},
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }}
+      }
+    }
+    {%- endif -%}
+  }
+</script>

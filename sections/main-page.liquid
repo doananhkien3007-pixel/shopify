@@ -1,0 +1,54 @@
+{%- liquid
+  assign width = section.settings.width | default: 'medium'
+  assign alignment = section.settings.alignment | default: 'left'
+-%}
+<section class="section page-content page-content--{{ width }} page-content--{{ alignment }}">
+  <div class="container">
+    <div class="page-content__inner" data-reveal>
+      {%- if page.content != blank -%}
+        <div class="rte page-content__rte">{{ page.content }}</div>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="page-content__blocks">
+          {%- for block in section.blocks -%}
+            {% render block %}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page content",
+  "settings": [
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        { "value": "narrow", "label": "Narrow (reading)" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "wide", "label": "Wide" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

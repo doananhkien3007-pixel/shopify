@@ -1,0 +1,47 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="{{ request.locale.direction | default: 'ltr' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ 'general.gift_card.title' | t }} &ndash; {{ shop.name }}</title>
+    {% render 'css-variables' %}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-gift-card">
+    <main class="gift-card-page" id="MainContent" role="main">
+      <div class="gift-card-page__card" data-reveal>
+        <p class="eyebrow">{{ shop.name }}</p>
+        <h1 class="gift-card-page__title">{{ 'general.gift_card.title' | t }}</h1>
+        <p class="gift-card-page__text">{{ 'general.gift_card.text' | t }}</p>
+
+        {%- if gift_card.expired or gift_card.enabled != true -%}
+          <p class="form-message form-message--error" role="alert">This gift card has expired or is no longer active.</p>
+        {%- endif -%}
+
+        <div class="gift-card-page__balance">
+          <span class="eyebrow">{{ 'general.gift_card.balance' | t }}</span>
+          <strong>{{ gift_card.balance | money_with_currency }}</strong>
+        </div>
+
+        <div class="gift-card-page__code">
+          <span class="eyebrow">{{ 'general.gift_card.code' | t }}</span>
+          <code>{{ gift_card.code | format_code }}</code>
+        </div>
+
+        {%- if gift_card.expires_on -%}
+          {%- capture expiry_date -%}{{ gift_card.expires_on | date: '%d %B %Y' }}{%- endcapture -%}
+          <p class="gift-card-page__expiry">{{ 'general.gift_card.expires' | t: date: expiry_date }}</p>
+        {%- endif -%}
+
+        <a href="{{ shop.url }}" class="btn btn--primary" target="_blank" rel="noopener">
+          {{ 'general.gift_card.shop' | t }}
+        </a>
+      </div>
+      <p class="gift-card-page__footer">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    </main>
+  </body>
+</html>

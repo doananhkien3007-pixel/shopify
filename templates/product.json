@@ -1,0 +1,217 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "color_scheme": "light",
+        "show_breadcrumbs": true,
+        "media_position": "left",
+        "media_size": "medium",
+        "media_ratio": "portrait",
+        "media_fit": "cover",
+        "thumbnails_position": "below",
+        "enable_zoom": true,
+        "enable_video_loop": false,
+        "enable_sticky_atc": true
+      },
+      "blocks": {
+        "vendor_1": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title_2": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_3": {
+          "type": "price",
+          "settings": {
+            "show_save": true,
+            "show_sku": true
+          }
+        },
+        "variant_picker_4": {
+          "type": "variant_picker",
+          "settings": {
+            "swatch_trigger": "color, colour, couleur, farbe, colore, màu",
+            "show_selected": true
+          }
+        },
+        "size_guide_5": {
+          "type": "size_guide",
+          "settings": {
+            "label": "Size guide",
+            "eyebrow": "Fit & measurements",
+            "heading": "Size guide",
+            "description": "<p>Our pieces are cut to a relaxed, true-to-size fit. Compare the garment measurements below with a piece you already own.</p>",
+            "chart": "<table><thead><tr><th>Size</th><th>UK</th><th>EU</th><th>US</th><th>Bust (cm)</th><th>Waist (cm)</th><th>Hip (cm)</th></tr></thead><tbody><tr><td>XS</td><td>6</td><td>34</td><td>2</td><td>80–84</td><td>62–66</td><td>88–92</td></tr><tr><td>S</td><td>8</td><td>36</td><td>4</td><td>84–88</td><td>66–70</td><td>92–96</td></tr><tr><td>M</td><td>10</td><td>38</td><td>6</td><td>88–94</td><td>70–76</td><td>96–102</td></tr><tr><td>L</td><td>12</td><td>40</td><td>8</td><td>94–100</td><td>76–82</td><td>102–108</td></tr><tr><td>XL</td><td>14</td><td>42</td><td>10</td><td>100–106</td><td>82–88</td><td>108–114</td></tr></tbody></table>",
+            "footnote": "<p>Between sizes? Size up for a relaxed fit or contact our client care team for personal advice.</p>"
+          }
+        },
+        "buy_buttons_6": {
+          "type": "buy_buttons",
+          "settings": {
+            "button_label": "Add to bag",
+            "show_price_in_button": true,
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "button_style": "primary"
+          }
+        },
+        "trust_7": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "title": "Complimentary shipping",
+            "text": "On orders over £200"
+          }
+        },
+        "trust_8": {
+          "type": "trust",
+          "settings": {
+            "icon": "return",
+            "title": "30-day returns",
+            "text": "Complimentary returns within 30 days"
+          }
+        },
+        "trust_9": {
+          "type": "trust",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Visa, Mastercard, Amex, Apple Pay"
+          }
+        },
+        "description_10": {
+          "type": "description",
+          "settings": {
+            "heading": "Details",
+            "use_product_description": true,
+            "text": "<p>Considered design, natural fibres and a fit made to be lived in.</p>"
+          }
+        },
+        "accordion_11": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Materials & care",
+            "open_by_default": false,
+            "use_metafield": true,
+            "metafield_namespace": "custom",
+            "metafield_key": "materials",
+            "content": "<p>Dry clean only. Store folded in a cool, dry place and air between wears to keep natural fibres at their best.</p>"
+          }
+        },
+        "accordion_12": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Shipping & returns",
+            "open_by_default": false,
+            "use_metafield": true,
+            "metafield_namespace": "custom",
+            "metafield_key": "shipping",
+            "content": "<p>Complimentary standard shipping on orders over £200. Express delivery is available at checkout. Returns are complimentary within 30 days — pieces must be unworn with original tags.</p>"
+          }
+        },
+        "accordion_13": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Size & fit",
+            "open_by_default": false,
+            "use_metafield": true,
+            "metafield_namespace": "custom",
+            "metafield_key": "size_fit",
+            "content": "<p>Cut to a relaxed, true-to-size fit. Model is 178 cm and wears a size S. Consult the size guide above for garment measurements.</p>"
+          }
+        },
+        "text_14": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Model is 178 cm and wears a size S. For personal sizing advice, contact our client care team.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vendor_1",
+        "title_2",
+        "price_3",
+        "variant_picker_4",
+        "size_guide_5",
+        "buy_buttons_6",
+        "trust_7",
+        "trust_8",
+        "trust_9",
+        "description_10",
+        "accordion_11",
+        "accordion_12",
+        "accordion_13",
+        "text_14"
+      ]
+    },
+    "shop_the_look": {
+      "type": "shop-the-look",
+      "settings": {
+        "layout": "image_left",
+        "image_ratio": "portrait",
+        "color_scheme": "light",
+        "eyebrow": "Styled by the atelier",
+        "heading": "Shop the <em>look</em>",
+        "text": "<p>Complete the look with pieces chosen by our stylists. Select a marker to discover each item.</p>",
+        "heading_tag": "h2",
+        "button_style": "secondary",
+        "source": "metafield",
+        "metafield_namespace": "custom",
+        "metafield_key": "look_products",
+        "max_products": 4,
+        "show_numbers": true,
+        "show_product_list": true,
+        "hide_if_empty": true,
+        "button_label": ""
+      }
+    },
+    "complementary": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "complementary",
+        "eyebrow": "Styled with",
+        "heading": "Complete the <em>look</em>",
+        "products_to_show": 4,
+        "columns": "4",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "color_scheme": "light"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "intent": "related",
+        "eyebrow": "Curated for you",
+        "heading": "You may also <em>like</em>",
+        "products_to_show": 4,
+        "columns": "4",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "color_scheme": "light"
+      }
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "eyebrow": "Continue exploring",
+        "heading": "Recently <em>viewed</em>",
+        "max_products": 4,
+        "columns": "4",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "color_scheme": "light"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shop_the_look",
+    "complementary",
+    "related",
+    "recently_viewed"
+  ]
+}

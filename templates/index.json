@@ -1,0 +1,206 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "layout": "overlay",
+        "show_video_mobile": false,
+        "media_aspect": "portrait",
+        "overlay_opacity": 35,
+        "text_color": "light",
+        "height": "full",
+        "content_position": "bottom-left",
+        "heading_tag": "h1",
+        "eyebrow": "Spring / Summer 2026",
+        "heading": "Quiet forms, <em>enduring</em> presence.",
+        "text": "<p>Considered silhouettes in natural fibres — designed in small runs to be worn for years, not seasons.</p>",
+        "button_label": "Shop the collection",
+        "button_style": "light",
+        "button2_label": "Explore the lookbook",
+        "button2_style": "outline-light"
+      }
+    },
+    "service": {
+      "type": "usp-bar",
+      "settings": {
+        "color_scheme": "surface"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "Complimentary shipping",
+            "text": "On all orders over £200"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "30-day returns",
+            "text": "Complimentary returns within 30 days"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Considered craft",
+            "text": "Natural fibres, made in limited runs"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "collections": {
+      "type": "collection-list",
+      "settings": {
+        "eyebrow": "Explore",
+        "heading": "Shop by <em>edit</em>",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "columns": "3",
+        "image_ratio": "portrait",
+        "show_count": false,
+        "color_scheme": "light"
+      },
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "link_label": "Discover",
+            "collection": "",
+            "title_override": "New arrivals",
+            "subtitle": "The latest pieces"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "link_label": "Discover",
+            "collection": "",
+            "title_override": "Ready-to-wear",
+            "subtitle": "Tailoring, dresses & knitwear"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "link_label": "Discover",
+            "collection": "all",
+            "title_override": "The full collection",
+            "subtitle": "Explore every piece"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3"
+      ]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "products_to_show": 8,
+        "columns": "4",
+        "layout": "grid",
+        "color_scheme": "light",
+        "eyebrow": "New arrivals",
+        "heading": "The latest <em>arrivals</em>",
+        "button_label": "View all pieces",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "collection": "all"
+      }
+    },
+    "atelier": {
+      "type": "image-with-text",
+      "settings": {
+        "media_position": "left",
+        "image_ratio": "tall",
+        "color_scheme": "light",
+        "eyebrow": "The atelier",
+        "heading": "Made slowly, <em>worn endlessly</em>.",
+        "text": "<p>Every piece begins with the cloth. We work with a small circle of family-run mills and ateliers across Europe, choosing natural fibres that soften with time and silhouettes that live beyond a single season.</p>",
+        "heading_tag": "h2",
+        "button_label": "Explore the collection",
+        "button_style": "secondary",
+        "button2_style": "secondary"
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "text": "New season — crafted in limited runs",
+        "separator": "✦",
+        "speed": 30,
+        "direction": "left",
+        "color_scheme": "accent",
+        "pause_on_hover": true
+      }
+    },
+    "look": {
+      "type": "shop-the-look",
+      "settings": {
+        "layout": "image_left",
+        "image_ratio": "portrait",
+        "color_scheme": "surface",
+        "eyebrow": "The edit",
+        "heading": "Shop the <em>look</em>",
+        "text": "<p>Layer the season's key pieces as styled by our atelier. Select a marker to discover each piece.</p>",
+        "heading_tag": "h2",
+        "button_style": "secondary",
+        "source": "collection",
+        "metafield_namespace": "custom",
+        "metafield_key": "look_products",
+        "max_products": 3,
+        "show_numbers": true,
+        "show_product_list": true,
+        "hide_if_empty": true,
+        "collection": "all"
+      }
+    },
+    "journal": {
+      "type": "featured-blog",
+      "settings": {
+        "eyebrow": "The journal",
+        "heading": "Notes on <em>craft & living</em>",
+        "button_label": "All stories",
+        "show_excerpt": true,
+        "show_date": true,
+        "columns": "3",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "color_scheme": "light",
+        "blog": "news"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "color_scheme": "dark",
+        "layout": "centered",
+        "eyebrow": "Private access",
+        "heading": "Join the <em>Elan</em> letter",
+        "text": "<p>Private previews, new arrivals and styling notes — delivered occasionally, never often.</p>",
+        "button_label": "Subscribe",
+        "note": "<p>By subscribing you agree to our Privacy Policy. Unsubscribe at any time.</p>",
+        "heading_tag": "h2"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "service",
+    "collections",
+    "featured",
+    "atelier",
+    "marquee",
+    "look",
+    "journal",
+    "newsletter"
+  ]
+}

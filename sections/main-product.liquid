@@ -1,0 +1,807 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign current_variant = product.selected_or_first_available_variant
+  assign price_block = section.blocks | where: 'type', 'price' | first
+  assign buy_block = section.blocks | where: 'type', 'buy_buttons' | first
+  assign show_save_price = true
+  if price_block != nil
+    assign show_save_price = price_block.settings.show_save
+  endif
+  assign add_label = 'general.products.add_to_bag' | t
+  assign show_price_in_sticky = true
+  if buy_block != nil
+    if buy_block.settings.button_label != blank
+      assign add_label = buy_block.settings.button_label
+    endif
+    assign show_price_in_sticky = buy_block.settings.show_price_in_button
+  endif
+  assign product_form_id = 'ProductForm-' | append: section.id
+  assign media_count = product.media.size
+  assign gallery_fit = section.settings.media_fit | default: 'cover'
+  assign gallery_ratio = section.settings.media_ratio | default: 'portrait'
+  assign thumbs_position = section.settings.thumbnails_position | default: 'below'
+
+-%}
+
+<section class="product-page product-page--{{ scheme }}" data-product-section>
+  <div class="container">
+    {%- if section.settings.show_breadcrumbs -%}
+      <div class="product-page__breadcrumbs">
+        {% render 'breadcrumbs' %}
+      </div>
+    {%- endif -%}
+
+    <div
+      class="product-page__grid product-page__grid--media-{{ section.settings.media_position | default: 'left' }} product-page__grid--media-{{ section.settings.media_size | default: 'large' }}"
+      data-product-root
+      data-product-handle="{{ product.handle }}"
+      data-product-id="{{ product.id }}"
+      data-add-label="{{ add_label | escape }}"
+    >
+      <div
+        class="product-gallery product-gallery--thumbs-{{ thumbs_position }} product-gallery--fit-{{ gallery_fit }} product-gallery--ratio-{{ gallery_ratio }}"
+        data-product-gallery
+      >
+        {%- if media_count > 0 -%}
+          <div class="product-gallery__stage-wrap">
+            <div class="product-gallery__stage" data-gallery-stage>
+              {%- for media in product.media -%}
+                <div
+                  class="product-gallery__slide{% if forloop.first %} is-active{% endif %}"
+                  data-media-id="{{ media.id }}"
+                  data-media-type="{{ media.media_type }}"
+                >
+                  {%- case media.media_type -%}
+                    {%- when 'image' -%}
+                      {%- if section.settings.enable_zoom -%}
+                        <button
+                          type="button"
+                          class="product-gallery__zoom"
+                          data-zoom
+                          data-zoom-src="{{ media | image_url: width: 2400 }}"
+                          data-zoom-alt="{{ media.alt | escape }}"
+                          aria-label="{{ 'general.accessibility.zoom_image' | t }}: {{ media.alt | default: product.title | escape }}"
+                        >
+                          <img
+                            src="{{ media | image_url: width: 1000 }}"
+                            srcset="{{ media | image_url: width: 500 }} 500w, {{ media | image_url: width: 750 }} 750w, {{ media | image_url: width: 1000 }} 1000w, {{ media | image_url: width: 1300 }} 1300w, {{ media | image_url: width: 1600 }} 1600w, {{ media | image_url: width: 2000 }} 2000w"
+                            sizes="(min-width: 990px) 56vw, 100vw"
+                            width="{{ media.width }}"
+                            height="{{ media.height }}"
+                            alt="{{ media.alt | escape }}"
+                            class="product-gallery__img"
+                            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                            {% if forloop.first %}fetchpriority="high"{% endif %}
+                            decoding="async"
+                          >
+                          <span class="product-gallery__zoom-hint">{% render 'icon', name: 'zoom', size: 16 %} {{ 'general.products.zoom' | t }}</span>
+                        </button>
+                      {%- else -%}
+                        <img
+                          src="{{ media | image_url: width: 1000 }}"
+                          srcset="{{ media | image_url: width: 500 }} 500w, {{ media | image_url: width: 750 }} 750w, {{ media | image_url: width: 1000 }} 1000w, {{ media | image_url: width: 1300 }} 1300w, {{ media | image_url: width: 1600 }} 1600w, {{ media | image_url: width: 2000 }} 2000w"
+                          sizes="(min-width: 990px) 56vw, 100vw"
+                          width="{{ media.width }}"
+                          height="{{ media.height }}"
+                          alt="{{ media.alt | escape }}"
+                          class="product-gallery__img"
+                          loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                          {% if forloop.first %}fetchpriority="high"{% endif %}
+                          decoding="async"
+                        >
+                      {%- endif -%}
+
+                    {%- when 'video' -%}
+                      {{
+                        media
+                        | video_tag:
+                          controls: true,
+                          playsinline: true,
+                          loop: section.settings.enable_video_loop,
+                          preload: 'metadata',
+                          image_size: '1000x',
+                          class: 'product-gallery__video'
+                      }}
+
+                    {%- when 'external_video' -%}
+                      <div class="product-gallery__external">
+                        {{ media | external_video_tag: class: 'product-gallery__video' }}
+                      </div>
+
+                    {%- when 'model' -%}
+                      <div class="product-gallery__model">
+                        {{ media | model_viewer_tag: image_size: '1000x', reveal: 'interaction', toggleable: true }}
+                      </div>
+                  {%- endcase -%}
+
+                  {%- if media.media_type != 'image' -%}
+                    <span class="product-gallery__media-type">
+                      {% render 'icon', name: 'play', size: 13 %}
+                      {{ 'general.products.video' | t }}
+                    </span>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+
+            {%- if media_count > 1 -%}
+              <div class="product-gallery__nav">
+                <button type="button" class="product-gallery__nav-btn" data-gallery-prev aria-label="{{ 'general.accessibility.previous' | t }}">
+                  {% render 'icon', name: 'chevron-left', size: 20 %}
+                </button>
+                <span class="product-gallery__counter" data-gallery-counter aria-live="polite">1 / {{ media_count }}</span>
+                <button type="button" class="product-gallery__nav-btn" data-gallery-next aria-label="{{ 'general.accessibility.next' | t }}">
+                  {% render 'icon', name: 'chevron-right', size: 20 %}
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if thumbs_position != 'none' and media_count > 1 -%}
+            <div class="product-gallery__thumbs" data-gallery-thumbs>
+              {%- for media in product.media -%}
+                <button
+                  type="button"
+                  class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+                  data-media-target="{{ media.id }}"
+                  aria-label="{{ 'general.pagination.page' | t: page: forloop.index }}"
+                  aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  {%- if media.preview_image != blank -%}
+                    <img
+                      src="{{ media.preview_image | image_url: width: 180 }}"
+                      srcset="{{ media.preview_image | image_url: width: 120 }} 120w, {{ media.preview_image | image_url: width: 180 }} 180w, {{ media.preview_image | image_url: width: 260 }} 260w"
+                      sizes="88px"
+                      width="{{ media.preview_image.width }}"
+                      height="{{ media.preview_image.height }}"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  {%- endif -%}
+                  {%- if media.media_type != 'image' -%}
+                    <span class="product-gallery__thumb-play">{% render 'icon', name: 'play', size: 16 %}</span>
+                  {%- endif -%}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="product-gallery__placeholder">
+            {{ 'product-apparel-1' | placeholder_svg_tag: 'product-gallery__placeholder-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-info">
+        <div class="product-info__inner">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'vendor' -%}
+                {%- if product.vendor != blank -%}
+                  <p class="product-info__vendor" {{ block.shopify_attributes }}>{{ product.vendor }}</p>
+                {%- endif -%}
+
+              {%- when 'title' -%}
+                <h1 class="product-info__title" {{ block.shopify_attributes }}>{{ product.title }}</h1>
+
+              {%- when 'price' -%}
+                <div class="product-info__price" {{ block.shopify_attributes }}>
+                  <div data-price-target>
+                    {% render 'price', variant: current_variant, show_save: block.settings.show_save %}
+                  </div>
+                  {%- if block.settings.show_sku -%}
+                    <p class="product-info__sku" data-sku-wrap {% if current_variant.sku == blank %}hidden{% endif %}>
+                      {{ 'general.products.sku' | t }}: <span data-sku>{{ current_variant.sku }}</span>
+                    </p>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'variant_picker' -%}
+                {% render 'variant-picker',
+                  product: product,
+                  current_variant: current_variant,
+                  swatch_trigger: block.settings.swatch_trigger,
+                  show_selected: block.settings.show_selected,
+                  attributes: block.shopify_attributes
+                %}
+
+              {%- when 'size_guide' -%}
+                {%- liquid
+                  assign guide_id = 'SizeGuide-' | append: section.id
+                  assign guide_page = block.settings.page
+                -%}
+                <div class="product-info__block size-guide-trigger-wrap" {{ block.shopify_attributes }}>
+                  <button
+                    type="button"
+                    class="size-guide__trigger link-arrow"
+                    data-size-guide-open
+                    data-size-guide-target="{{ guide_id }}"
+                    aria-haspopup="dialog"
+                  >
+                    {% render 'icon', name: 'info', size: 17 %}
+                    <span>{{ block.settings.label | default: 'Size guide' | escape }}</span>
+                  </button>
+                </div>
+
+                <dialog class="modal size-guide-modal" id="{{ guide_id }}" aria-label="{{ block.settings.heading | default: 'Size guide' | escape }}">
+                  <div class="modal__panel size-guide__panel">
+                    <button type="button" class="modal__close" data-size-guide-close aria-label="{{ 'general.accessibility.close' | t }}">
+                      {% render 'icon', name: 'close', size: 22 %}
+                    </button>
+                    <div class="size-guide__content">
+                      {%- if block.settings.eyebrow != blank -%}
+                        <p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>
+                      {%- endif -%}
+                      <h2 class="size-guide__title">{{ block.settings.heading | default: 'Size guide' | escape }}</h2>
+                      {%- if block.settings.description != blank -%}
+                        <div class="size-guide__description rte">{{ block.settings.description }}</div>
+                      {%- endif -%}
+                      {%- if guide_page != blank -%}
+                        <div class="size-guide__table rte">{{ guide_page.content }}</div>
+                      {%- elsif block.settings.chart != blank -%}
+                        <div class="size-guide__table rte">{{ block.settings.chart }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.footnote != blank -%}
+                        <div class="size-guide__footnote rte">{{ block.settings.footnote }}</div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </dialog>
+
+              {%- when 'buy_buttons' -%}
+                <div class="product-info__block product-buy" {{ block.shopify_attributes }}>
+                  {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-product-form: '' -%}
+                    <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+                    <div class="product-form__row{% unless block.settings.show_quantity %} product-form__row--no-quantity{% endunless %}">
+                      {%- if block.settings.show_quantity -%}
+                        <div class="quantity" data-quantity>
+                          <button type="button" class="quantity__btn" data-qty-minus aria-label="{{ 'general.cart.decrease' | t }}">
+                            {% render 'icon', name: 'minus', size: 15 %}
+                          </button>
+                          <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'general.cart.quantity' | t }}</label>
+                          <input
+                            id="Quantity-{{ section.id }}"
+                            type="number"
+                            class="quantity__input"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            inputmode="numeric"
+                            data-qty-input
+                          >
+                          <button type="button" class="quantity__btn" data-qty-plus aria-label="{{ 'general.cart.increase' | t }}">
+                            {% render 'icon', name: 'plus', size: 15 %}
+                          </button>
+                        </div>
+                      {%- endif -%}
+
+                      <button
+                        type="submit"
+                        name="add"
+                        class="btn btn--{{ block.settings.button_style | default: 'primary' }} btn--large product-form__submit"
+                        data-add-to-cart
+                        data-main-atc
+                        {% unless current_variant.available %}disabled{% endunless %}
+                      >
+                        <span data-add-to-cart-text>
+                          {%- if current_variant.available -%}
+                            {{ add_label | escape }}
+                          {%- else -%}
+                            {{ 'general.products.sold_out' | t }}
+                          {%- endif -%}
+                        </span>
+                        {%- if block.settings.show_price_in_button -%}
+                          <span class="btn__price" data-button-price>{{ current_variant.price | money }}</span>
+                        {%- endif -%}
+                      </button>
+                    </div>
+
+                    {%- if block.settings.show_dynamic_checkout and product.available -%}
+                      <div class="product-form__dynamic" data-dynamic-checkout>
+                        {{ form | payment_button }}
+                      </div>
+                    {%- endif -%}
+
+                    <p class="form-message form-message--error product-form__error" data-product-error role="alert" hidden></p>
+                  {%- endform -%}
+                </div>
+
+              {%- when 'trust' -%}
+                {%- assign trust_icon = block.settings.icon | default: 'truck' -%}
+                <div class="product-trust" {{ block.shopify_attributes }}>
+                  <span class="product-trust__icon">{% render 'icon', name: trust_icon, size: 18 %}</span>
+                  <span class="product-trust__text">
+                    <span class="product-trust__title">{{ block.settings.title | escape }}</span>
+                    {%- if block.settings.text != blank -%}
+                      <span class="product-trust__sub">{{ block.settings.text | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                </div>
+
+              {%- when 'description' -%}
+                {%- liquid
+                  assign description_content = block.settings.text
+                  if block.settings.use_product_description
+                    assign description_content = product.description | default: block.settings.text
+                  endif
+                -%}
+                {%- if description_content != blank -%}
+                  <div class="product-info__block product-description" {{ block.shopify_attributes }}>
+                    {%- if block.settings.heading != blank -%}
+                      <h2 class="product-info__heading">{{ block.settings.heading | escape }}</h2>
+                    {%- endif -%}
+                    <div class="product-description__content rte">{{ description_content }}</div>
+                  </div>
+                {%- endif -%}
+
+              {%- when 'accordion' -%}
+                {%- liquid
+                  assign accordion_content = ''
+                  if block.settings.use_metafield and block.settings.metafield_key != blank
+                    assign accordion_metafield = product.metafields[block.settings.metafield_namespace][block.settings.metafield_key]
+                    if accordion_metafield != blank and accordion_metafield.value != blank
+                      capture accordion_content
+                        echo accordion_metafield | metafield_tag
+                      endcapture
+                      assign accordion_content = accordion_content | strip
+                      if accordion_content == ''
+                        assign accordion_content = ''
+                      endif
+                    endif
+                  endif
+                  if accordion_content == blank
+                    assign accordion_content = block.settings.content
+                  endif
+                -%}
+                {%- if accordion_content != blank -%}
+                  <details class="product-accordion" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+                    <summary class="product-accordion__summary">
+                      <span>{{ block.settings.heading | escape }}</span>
+                      <span class="product-accordion__icon" aria-hidden="true">{% render 'icon', name: 'plus', size: 17 %}</span>
+                    </summary>
+                    <div class="product-accordion__content rte">{{ accordion_content }}</div>
+                  </details>
+                {%- endif -%}
+
+              {%- when 'text' -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="product-info__block product-info__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+                {%- endif -%}
+
+              {%- when '@app' -%}
+                {% render block %}
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.enable_sticky_atc -%}
+    <div class="sticky-atc" data-sticky-atc aria-hidden="true">
+      <div class="container sticky-atc__inner">
+        <div class="sticky-atc__product">
+          <div class="sticky-atc__media">
+            {%- if product.featured_image != blank -%}
+              <img
+                src="{{ product.featured_image | image_url: width: 160 }}"
+                width="{{ product.featured_image.width }}"
+                height="{{ product.featured_image.height }}"
+                alt=""
+                loading="lazy"
+                data-sticky-image
+              >
+            {%- endif -%}
+          </div>
+          <div class="sticky-atc__meta">
+            <p class="sticky-atc__title">{{ product.title }}</p>
+            {%- unless product.has_only_default_variant -%}
+              <p class="sticky-atc__variant" data-sticky-variant>{{ current_variant.title }}</p>
+            {%- else -%}
+              <p class="sticky-atc__variant" data-sticky-variant hidden></p>
+            {%- endunless -%}
+          </div>
+        </div>
+        <div class="sticky-atc__price" data-sticky-price>
+          {% render 'price', variant: current_variant, show_save: show_save_price %}
+        </div>
+        <button
+          type="button"
+          class="btn btn--{{ buy_block.settings.button_style | default: 'primary' }} sticky-atc__button"
+          data-sticky-atc-submit
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          <span data-sticky-atc-text>
+            {%- if current_variant.available -%}{{ add_label | escape }}{%- else -%}{{ 'general.products.sold_out' | t }}{%- endif -%}
+          </span>
+          {%- if show_price_in_sticky -%}
+            <span class="btn__price" data-sticky-button-price>{{ current_variant.price | money }}</span>
+          {%- endif -%}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <script type="application/json" data-variants>
+    [
+      {%- for variant in product.variants -%}
+        {%- capture variant_price_html -%}{% render 'price', variant: variant, show_save: show_save_price %}{%- endcapture -%}
+        {
+          "id": {{ variant.id }},
+          "options": {{ variant.options | json }},
+          "available": {{ variant.available | json }},
+          "price": {{ variant.price | divided_by: 100.0 | json }},
+          "compare_at_price": {{ variant.compare_at_price | default: 0 | divided_by: 100.0 | json }},
+          "price_html": {{ variant_price_html | json }},
+          "sku": {{ variant.sku | json }},
+          "media_id": {{ variant.featured_media.id | default: 0 }},
+          "image": {% if variant.featured_image %}{{ variant.featured_image | image_url: width: 160 | prepend: 'https:' | json }}{% else %}null{% endif %},
+          "inventory_quantity": {{ variant.inventory_quantity | default: 0 }},
+          "inventory_management": {{ variant.inventory_management | json }},
+          "inventory_policy": {{ variant.inventory_policy | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+</section>
+
+{% render 'product-json-ld', product: product %}
+
+{% schema %}
+{
+  "name": "Product information",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Media position (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "media_size",
+      "label": "Media column width",
+      "options": [
+        { "value": "medium", "label": "Medium (compact)" },
+        { "value": "large", "label": "Large (editorial)" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Media aspect ratio",
+      "options": [
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "tall", "label": "Editorial (2:3)" },
+        { "value": "square", "label": "Square" },
+        { "value": "adapt", "label": "Adapt to image" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "media_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "cover", "label": "Fill frame (crop)" },
+        { "value": "contain", "label": "Fit inside frame" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "thumbnails_position",
+      "label": "Thumbnails position (desktop)",
+      "options": [
+        { "value": "below", "label": "Below media" },
+        { "value": "left", "label": "Left of media" },
+        { "value": "none", "label": "Hide thumbnails" }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "Enable image zoom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_loop",
+      "label": "Loop product videos",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_atc",
+      "label": "Enable sticky add to bag bar",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "vendor",
+      "name": "Vendor",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_save",
+          "label": "Show saving percentage",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sku",
+          "label": "Show SKU",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "swatch_trigger",
+          "label": "Color option names (comma separated)",
+          "default": "color, colour, couleur, farbe, colore, màu",
+          "info": "Options whose names contain one of these words render as color swatches. Other options render as text pills."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_selected",
+          "label": "Show selected value next to option name",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "size_guide",
+      "name": "Size guide",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Trigger label",
+          "default": "Size guide"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "Fit & measurements"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Size guide"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Our pieces are cut to a relaxed, true-to-size fit. Compare the garment measurements below with a piece you already own.</p>"
+        },
+        {
+          "type": "html",
+          "id": "chart",
+          "label": "Size chart (HTML table)",
+          "default": "<table><thead><tr><th>Size</th><th>UK</th><th>EU</th><th>US</th><th>Bust (cm)</th><th>Waist (cm)</th><th>Hip (cm)</th></tr></thead><tbody><tr><td>XS</td><td>6</td><td>34</td><td>2</td><td>80–84</td><td>62–66</td><td>88–92</td></tr><tr><td>S</td><td>8</td><td>36</td><td>4</td><td>84–88</td><td>66–70</td><td>92–96</td></tr><tr><td>M</td><td>10</td><td>38</td><td>6</td><td>88–94</td><td>70–76</td><td>96–102</td></tr><tr><td>L</td><td>12</td><td>40</td><td>8</td><td>94–100</td><td>76–82</td><td>102–108</td></tr><tr><td>XL</td><td>14</td><td>42</td><td>10</td><td>100–106</td><td>82–88</td><td>108–114</td></tr></tbody></table>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Page override (optional)",
+          "info": "If selected, the page content replaces the size chart above."
+        },
+        {
+          "type": "richtext",
+          "id": "footnote",
+          "label": "Footnote",
+          "default": "<p>Between sizes? Size up for a relaxed fit or contact our client care team for personal advice.</p>"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Add to bag label",
+          "default": "Add to bag"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price_in_button",
+          "label": "Show price in button",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "Show quantity selector",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show dynamic checkout button",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            { "value": "primary", "label": "Ink (dark)" },
+            { "value": "accent", "label": "Oxblood accent" }
+          ],
+          "default": "primary"
+        }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Service promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Delivery" },
+            { "value": "return", "label": "Returns" },
+            { "value": "lock", "label": "Secure payment" },
+            { "value": "leaf", "label": "Considered materials" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "check", "label": "Check" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Complimentary shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "On orders over £200"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Details"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_product_description",
+          "label": "Use product description",
+          "default": true
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Fallback text",
+          "default": "<p>Considered design, natural fibres and a fit made to be lived in.</p>"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Materials & care"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "use_metafield",
+          "label": "Use product metafield when present",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "metafield_namespace",
+          "label": "Metafield namespace",
+          "default": "custom"
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "Metafield key",
+          "default": "materials"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Fallback content",
+          "default": "<p>Dry clean only. Store folded in a cool, dry place and air between wears to keep natural fibres at their best.</p>"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Model is 178 cm and wears a size S.</p>"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "max_blocks": 24
+}
+{% endschema %}

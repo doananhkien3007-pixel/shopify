@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "eyebrow": "Explore",
+        "heading": "All <em>collections</em>",
+        "alignment": "left",
+        "columns": "3",
+        "image_ratio": "portrait",
+        "show_count": true,
+        "color_scheme": "light"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,277 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign info_position = section.settings.info_position | default: 'left'
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+-%}
+<section class="section contact-section contact-section--{{ scheme }} contact-section--info-{{ info_position }}">
+  <div class="container">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      text: section.settings.text,
+      alignment: section.settings.alignment,
+      heading_tag: heading_tag
+    %}
+
+    <div class="contact-section__grid">
+      <aside class="contact-info" data-reveal>
+        <ul class="contact-info__list" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'info' -%}
+              <li class="contact-info__item" {{ block.shopify_attributes }}>
+                <span class="contact-info__icon">
+                  {% render 'icon', name: block.settings.icon, size: 20 %}
+                </span>
+                <div class="contact-info__body">
+                  {%- if block.settings.label != blank -%}
+                    <p class="eyebrow contact-info__label">{{ block.settings.label | escape }}</p>
+                  {%- endif -%}
+                  <div class="contact-info__value rte">{{ block.settings.value }}</div>
+                </div>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if section.blocks.size == 0 -%}
+            <li class="contact-info__item">
+              <span class="contact-info__icon">{% render 'icon', name: 'email', size: 20 %}</span>
+              <div class="contact-info__body">
+                <p class="eyebrow contact-info__label">Email</p>
+                <div class="contact-info__value rte">
+                  {%- if shop.email != blank -%}
+                    <p><a href="mailto:{{ shop.email }}">{{ shop.email }}</a></p>
+                  {%- else -%}
+                    <p>Our client care team typically replies within one business day.</p>
+                  {%- endif -%}
+                </div>
+              </div>
+            </li>
+          {%- endif -%}
+        </ul>
+
+        {%- if section.settings.note != blank -%}
+          <div class="contact-info__note rte">{{ section.settings.note }}</div>
+        {%- endif -%}
+      </aside>
+
+      <div class="contact-form-wrap" data-reveal>
+        {%- form 'contact', class: 'contact-form', id: 'ContactForm' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="form-message form-message--success" role="status" tabindex="-1" data-contact-success>
+            {% render 'icon', name: 'check', size: 20 %}
+            <span>{{ 'general.contact.success' | t }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <div class="form-message form-message--error" role="alert">
+            {% render 'icon', name: 'error', size: 20 %}
+            <div>
+              <p>{{ 'general.contact.error' | t }}</p>
+              <ul role="list">
+                {%- for field in form.errors -%}
+                  <li>
+                    {%- if field == 'form' -%}
+                      {{ form.errors.messages[field] }}
+                    {%- else -%}
+                      {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- endif -%}
+
+          <div class="contact-form__row">
+            <div class="field">
+              <label class="field__label" for="ContactName">{{ 'general.contact.name' | t }}</label>
+              <input
+                id="ContactName"
+                class="field__input"
+                type="text"
+                name="contact[name]"
+                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                autocomplete="name"
+                required
+              >
+            </div>
+            <div class="field">
+              <label class="field__label" for="ContactEmail">{{ 'general.contact.email' | t }}</label>
+              <input
+                id="ContactEmail"
+                class="field__input"
+                type="email"
+                name="contact[email]"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="contact-form__row">
+            <div class="field">
+              <label class="field__label" for="ContactPhone">{{ 'general.contact.phone' | t }}</label>
+              <input
+                id="ContactPhone"
+                class="field__input"
+                type="tel"
+                name="contact[phone]"
+                value="{{ form.phone }}"
+                autocomplete="tel"
+              >
+            </div>
+            <div class="field">
+              <label class="field__label" for="ContactOrder">{{ 'general.contact.order' | t }}</label>
+              <input
+                id="ContactOrder"
+                class="field__input"
+                type="text"
+                name="contact[Order number]"
+                value=""
+                autocomplete="off"
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="ContactMessage">{{ 'general.contact.message' | t }}</label>
+            <textarea
+              id="ContactMessage"
+              class="field__input field__textarea"
+              name="contact[body]"
+              rows="6"
+              placeholder="How can we help?"
+              required
+            >{{ form.body }}</textarea>
+          </div>
+
+          <div class="contact-form__submit">
+            <button type="submit" class="btn btn--primary">
+              <span>{{ 'general.contact.submit' | t }}</span>
+              {% render 'icon', name: 'arrow-right', size: 18 %}
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Client care"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We're here to <em>help</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Questions about sizing, styling, an order or a repair? Send us a note and our client care team will reply within one business day.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "info_position",
+      "label": "Contact info position (desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Small note under contact info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info",
+      "name": "Contact detail",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "email", "label": "Email" },
+            { "value": "phone", "label": "Phone" },
+            { "value": "pin", "label": "Location" },
+            { "value": "clock", "label": "Hours" },
+            { "value": "info", "label": "Info" },
+            { "value": "sparkle", "label": "Sparkle" }
+          ],
+          "default": "email"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Email"
+        },
+        {
+          "type": "richtext",
+          "id": "value",
+          "label": "Value",
+          "default": "<p>hello@example.com</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Contact form",
+      "blocks": [
+        { "type": "info" },
+        { "type": "info", "settings": { "icon": "clock", "label": "Client care hours", "value": "<p>Monday–Friday<br>9:00 – 18:00 GMT</p>" } },
+        { "type": "info", "settings": { "icon": "pin", "label": "Atelier", "value": "<p>London · Paris · New York</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

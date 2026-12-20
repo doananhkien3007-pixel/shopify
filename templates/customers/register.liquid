@@ -1,0 +1,86 @@
+<section class="section account-page account-page--auth">
+  <div class="container">
+    {% render 'breadcrumbs' %}
+
+    <div class="account-auth">
+      <div class="account-auth__intro" data-reveal>
+        <p class="eyebrow">{{ 'general.account.title' | t }}</p>
+        <h1 class="account-auth__title">{{ 'general.account.register' | t }}</h1>
+        <p class="account-auth__text">Create an account to track orders, save addresses and enjoy a faster checkout.</p>
+      </div>
+
+      <div class="account-auth__panel" data-reveal>
+        <div class="account-card">
+          {%- form 'create_customer' -%}
+            {%- if form.errors -%}
+              <div class="form-message form-message--error" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div class="contact-form__row">
+              <div class="field">
+                <label class="field__label" for="RegisterFirstName">{{ 'general.account.first_name' | t }}</label>
+                <input
+                  type="text"
+                  name="customer[first_name]"
+                  id="RegisterFirstName"
+                  class="field__input"
+                  autocomplete="given-name"
+                  value="{{ form.first_name }}"
+                >
+              </div>
+              <div class="field">
+                <label class="field__label" for="RegisterLastName">{{ 'general.account.last_name' | t }}</label>
+                <input
+                  type="text"
+                  name="customer[last_name]"
+                  id="RegisterLastName"
+                  class="field__input"
+                  autocomplete="family-name"
+                  value="{{ form.last_name }}"
+                >
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="RegisterEmail">{{ 'general.account.email' | t }}</label>
+              <input
+                type="email"
+                name="customer[email]"
+                id="RegisterEmail"
+                class="field__input"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="RegisterPassword">{{ 'general.account.password' | t }}</label>
+              <input
+                type="password"
+                name="customer[password]"
+                id="RegisterPassword"
+                class="field__input"
+                autocomplete="new-password"
+                required
+              >
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--large btn--full">{{ 'general.account.register' | t }}</button>
+          {%- endform -%}
+        </div>
+
+        <div class="account-auth__footer">
+          <span>{{ 'general.account.have_account' | t }}</span>
+          <a href="{{ routes.account_login_url }}" class="link-arrow">
+            <span>{{ 'general.account.login' | t }}</span>
+            {% render 'icon', name: 'arrow-right', size: 16 %}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

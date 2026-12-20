@@ -1,0 +1,453 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Elan",
+    "theme_version": "1.0.0",
+    "theme_author": "Elan Studio",
+    "theme_documentation_url": "https://elan-theme.dev/docs",
+    "theme_support_url": "https://elan-theme.dev/support"
+  },
+  {
+    "name": "Logo & favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_inverse",
+        "label": "Inverse logo (for dark / transparent headers and footer)",
+        "info": "Used when the header is transparent or the footer is dark. Falls back to the main logo."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width — desktop",
+        "min": 60,
+        "max": 260,
+        "step": 5,
+        "unit": "px",
+        "default": 150
+      },
+      {
+        "type": "range",
+        "id": "logo_width_mobile",
+        "label": "Logo width — mobile",
+        "min": 50,
+        "max": 200,
+        "step": 5,
+        "unit": "px",
+        "default": 120
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface / soft grey",
+        "default": "#F7F7F7"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Primary text",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Muted text",
+        "default": "#5A5A5A"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders and dividers",
+        "default": "#E3E3E3"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_text",
+        "label": "Text on accent",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_background",
+        "label": "Dark section background",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_text",
+        "label": "Dark section text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale price",
+        "default": "#B42318"
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "Success / in stock",
+        "default": "#2E7D4F"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "Heading font",
+        "default": "playfair_display_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_subheading_font",
+        "label": "Label / navigation font",
+        "default": "inter_n5"
+      },
+      {
+        "type": "range",
+        "id": "font_size_base",
+        "label": "Base body size",
+        "min": 14,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "font_size_h1",
+        "label": "Heading 1 size (desktop)",
+        "min": 48,
+        "max": 112,
+        "step": 4,
+        "unit": "px",
+        "default": 88
+      },
+      {
+        "type": "range",
+        "id": "font_size_h2",
+        "label": "Heading 2 size (desktop)",
+        "min": 32,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 56
+      },
+      {
+        "type": "range",
+        "id": "font_size_h3",
+        "label": "Heading 3 size (desktop)",
+        "min": 20,
+        "max": 44,
+        "step": 2,
+        "unit": "px",
+        "default": 32
+      },
+      {
+        "type": "select",
+        "id": "heading_letter_spacing",
+        "label": "Heading letter spacing",
+        "options": [
+          { "value": "-0.02em", "label": "Tight" },
+          { "value": "-0.01em", "label": "Refined" },
+          { "value": "0em", "label": "Normal" },
+          { "value": "0.02em", "label": "Wide" }
+        ],
+        "default": "-0.01em"
+      },
+      {
+        "type": "select",
+        "id": "body_line_height",
+        "label": "Body line height",
+        "options": [
+          { "value": "150", "label": "Compact" },
+          { "value": "160", "label": "Balanced" },
+          { "value": "175", "label": "Relaxed" }
+        ],
+        "default": "160"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_uppercase",
+        "label": "Uppercase buttons and labels",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "button_letter_spacing",
+        "label": "Button letter spacing (× 0.01em)",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "default": 12
+      }
+    ]
+  },
+  {
+    "name": "Layout & motion",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Content max width",
+        "min": 1200,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "label": "Section vertical spacing",
+        "min": 56,
+        "max": 144,
+        "step": 8,
+        "unit": "px",
+        "default": 104
+      },
+      {
+        "type": "range",
+        "id": "grid_gutter",
+        "label": "Grid gutter",
+        "min": 12,
+        "max": 40,
+        "step": 4,
+        "unit": "px",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "Image & card corner radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "label": "Button corner radius",
+        "min": 0,
+        "max": 32,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "input_radius",
+        "label": "Input corner radius",
+        "min": 0,
+        "max": 12,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_enabled",
+        "label": "Enable gentle reveal animations",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "animation_speed",
+        "label": "Animation speed",
+        "options": [
+          { "value": "fast", "label": "Fast" },
+          { "value": "medium", "label": "Balanced" },
+          { "value": "slow", "label": "Slow & cinematic" }
+        ],
+        "default": "slow"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Card image ratio",
+        "options": [
+          { "value": "portrait", "label": "Portrait (3:4)" },
+          { "value": "tall", "label": "Editorial (2:3)" },
+          { "value": "square", "label": "Square (1:1)" },
+          { "value": "landscape", "label": "Landscape (4:3)" },
+          { "value": "adapt", "label": "Adapt to image" }
+        ],
+        "default": "portrait"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_second_image",
+        "label": "Reveal second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_vendor",
+        "label": "Show vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quick_add",
+        "label": "Show quick add / quick view on cards",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_card_swatches",
+        "label": "Show color dots on cards",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_badges",
+        "label": "Show sale and sold-out labels",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart behaviour",
+        "options": [
+          { "value": "drawer", "label": "Slide-out cart drawer" },
+          { "value": "page", "label": "Cart page only" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "free_shipping_enabled",
+        "label": "Show free shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "min": 50,
+        "max": 1000,
+        "step": 10,
+        "default": 200
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "Allow order notes",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsell_collection",
+        "label": "Cart upsell collection",
+        "info": "Shown in the cart drawer and cart page as “Complete the look”."
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_heading",
+        "label": "Cart upsell heading",
+        "default": "Complete the look"
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "predictive_search_enabled",
+        "label": "Enable predictive search",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "search_popular_searches",
+        "label": "Popular searches (comma separated)",
+        "default": "New arrivals, Dresses, Tailoring, Accessories"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest_link",
+        "label": "Pinterest"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok_link",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook_link",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube_link",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_x_link",
+        "label": "X (Twitter)"
+      }
+    ]
+  }
+]

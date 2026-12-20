@@ -1,0 +1,281 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign article_url = shop.url | append: article.url
+  assign encoded_article_url = article_url | url_encode
+  assign encoded_title = article.title | url_encode
+  assign encoded_image = ''
+  if article.image != blank
+    assign encoded_image = article.image | image_url: width: 1200 | prepend: 'https:' | url_encode
+  endif
+-%}
+<article class="section article-page article-page--{{ scheme }}">
+  <div class="container">
+    {%- if section.settings.show_breadcrumbs -%}
+      {% render 'breadcrumbs' %}
+    {%- endif -%}
+
+    <header class="article-header" data-reveal>
+      <div class="journal-card__meta article-header__meta">
+        {%- if section.settings.show_date -%}
+          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d %B %Y' }}</time>
+        {%- endif -%}
+        {%- if section.settings.show_author and article.author != blank -%}
+          <span>{{ article.author }}</span>
+        {%- endif -%}
+        {%- if article.tags.size > 0 -%}
+          <span class="journal-card__tag">{{ article.tags.first }}</span>
+        {%- endif -%}
+      </div>
+      <h1 class="article-header__title">{{ article.title }}</h1>
+    </header>
+
+    {%- if section.settings.show_featured_image and article.image != blank -%}
+      <div class="article-hero" data-reveal>
+        <img
+          src="{{ article.image | image_url: width: 1600 }}"
+          srcset="{{ article.image | image_url: width: 750 }} 750w, {{ article.image | image_url: width: 1100 }} 1100w, {{ article.image | image_url: width: 1500 }} 1500w, {{ article.image | image_url: width: 2000 }} 2000w, {{ article.image | image_url: width: 2600 }} 2600w"
+          sizes="(min-width: 1500px) 1400px, 100vw"
+          width="{{ article.image.width }}"
+          height="{{ article.image.height }}"
+          alt="{{ article.image.alt | default: article.title | escape }}"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </div>
+    {%- endif -%}
+
+    <div class="article-layout">
+      <div class="article-body rte" data-reveal>
+        {{ article.content }}
+      </div>
+
+      <aside class="article-aside">
+        {%- if section.settings.show_share -%}
+          <div class="article-share">
+            <p class="eyebrow">{{ 'general.blog.share' | t }}</p>
+            <ul role="list">
+              <li>
+                <button
+                  type="button"
+                  class="article-share__btn"
+                  data-share-native
+                  data-share-title="{{ article.title | escape }}"
+                  data-share-url="{{ article_url }}"
+                  aria-label="{{ 'general.blog.share' | t }}"
+                >
+                  {% render 'icon', name: 'share', size: 17 %}
+                </button>
+              </li>
+              <li>
+                <a
+                  class="article-share__btn"
+                  href="https://twitter.com/intent/tweet?url={{ encoded_article_url }}&amp;text={{ encoded_title }}"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Share on X"
+                >
+                  {% render 'icon', name: 'x', size: 15 %}
+                </a>
+              </li>
+              <li>
+                <a
+                  class="article-share__btn"
+                  href="https://www.facebook.com/sharer/sharer.php?u={{ encoded_article_url }}"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Share on Facebook"
+                >
+                  {% render 'icon', name: 'facebook', size: 17 %}
+                </a>
+              </li>
+              {%- if encoded_image != blank -%}
+                <li>
+                  <a
+                    class="article-share__btn"
+                    href="https://pinterest.com/pin/create/button/?url={{ encoded_article_url }}&amp;media={{ encoded_image }}&amp;description={{ encoded_title }}"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Share on Pinterest"
+                  >
+                    {% render 'icon', name: 'pinterest', size: 17 %}
+                  </a>
+                </li>
+              {%- endif -%}
+              <li>
+                <button
+                  type="button"
+                  class="article-share__btn"
+                  data-share-copy
+                  data-share-url="{{ article_url }}"
+                  aria-label="{{ 'general.blog.copy_link' | t }}"
+                >
+                  {% render 'icon', name: 'copy', size: 17 %}
+                </button>
+              </li>
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if article.tags.size > 0 -%}
+          <div class="article-tags">
+            <p class="eyebrow">{{ 'general.blog.tags' | t }}</p>
+            <ul role="list">
+              {%- for tag in article.tags -%}
+                <li>
+                  <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="filter-chip">{{ tag }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </aside>
+    </div>
+
+    <footer class="article-footer">
+      <a href="{{ blog.url }}" class="link-arrow article-footer__back">
+        {% render 'icon', name: 'arrow-left', size: 17 %}
+        <span>{{ 'general.blog.back_to_journal' | t }}</span>
+      </a>
+      <div class="article-nav">
+        {%- if blog.previous_article -%}
+          <a href="{{ blog.previous_article.url }}" class="article-nav__item">
+            <span class="eyebrow">{% render 'icon', name: 'arrow-left', size: 14 %} {{ 'general.blog.previous_article' | t }}</span>
+            <span class="article-nav__title">{{ blog.previous_article.title }}</span>
+          </a>
+        {%- endif -%}
+        {%- if blog.next_article -%}
+          <a href="{{ blog.next_article.url }}" class="article-nav__item article-nav__item--next">
+            <span class="eyebrow">{{ 'general.blog.next_article' | t }} {% render 'icon', name: 'arrow-right', size: 14 %}</span>
+            <span class="article-nav__title">{{ blog.next_article.title }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </footer>
+
+    {%- if section.settings.show_related -%}
+      {%- capture related_articles -%}
+        {%- assign shown = 0 -%}
+        {%- for related in blog.articles limit: 4 -%}
+          {%- if related.id == article.id -%}{%- continue -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- if shown > 3 -%}{%- break -%}{%- endif -%}
+          <article class="journal-card">
+            <a href="{{ related.url }}" class="journal-card__media" tabindex="-1" aria-hidden="true">
+              {%- if related.image != blank -%}
+                <img
+                  src="{{ related.image | image_url: width: 800 }}"
+                  srcset="{{ related.image | image_url: width: 400 }} 400w, {{ related.image | image_url: width: 600 }} 600w, {{ related.image | image_url: width: 800 }} 800w"
+                  sizes="(min-width: 990px) 33vw, 100vw"
+                  width="{{ related.image.width }}"
+                  height="{{ related.image.height }}"
+                  alt="{{ related.image.alt | escape }}"
+                  class="journal-card__img"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {%- else -%}
+                {{ 'hero-apparel-2' | placeholder_svg_tag: 'journal-card__placeholder' }}
+              {%- endif -%}
+            </a>
+            <div class="journal-card__content">
+              <div class="journal-card__meta">
+                <time datetime="{{ related.published_at | date: '%Y-%m-%d' }}">{{ related.published_at | date: '%d %b %Y' }}</time>
+              </div>
+              <h3 class="journal-card__title"><a href="{{ related.url }}">{{ related.title }}</a></h3>
+              <a href="{{ related.url }}" class="link-arrow journal-card__link">
+                <span>{{ 'general.blog.read_more' | t }}</span>
+                {% render 'icon', name: 'arrow-right', size: 17 %}
+              </a>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign related_stripped = related_articles | strip -%}
+      {%- if related_stripped != blank -%}
+        <section class="article-related">
+          <h2 class="article-related__title">{{ 'general.blog.related' | t }}</h2>
+          <div class="journal-grid journal-grid--cols-3">
+            {{ related_articles }}
+          </div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ article.title | json }},
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+      "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+      "author": {
+        "@type": "Person",
+        "name": {{ article.author | default: shop.name | json }}
+      },
+      {%- if article.image != blank -%}
+      "image": [{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}],
+      {%- endif -%}
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }}
+      },
+      "mainEntityOfPage": {{ article_url | json }}
+    }
+  </script>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_featured_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "label": "Show related stories",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" }
+      ],
+      "default": "light"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,103 @@
+<section class="section account-page account-page--auth">
+  <div class="container">
+    {% render 'breadcrumbs' %}
+
+    <div class="account-auth">
+      <div class="account-auth__intro" data-reveal>
+        <p class="eyebrow">{{ 'general.account.title' | t }}</p>
+        <h1 class="account-auth__title">{{ 'general.account.login' | t }}</h1>
+        <p class="account-auth__text">Sign in to track orders, save addresses and check out faster.</p>
+      </div>
+
+      <div class="account-auth__panel" data-reveal>
+        <div class="account-card">
+          {%- form 'customer_login' -%}
+            {%- if form.errors -%}
+              <div class="form-message form-message--error" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div class="field">
+              <label class="field__label" for="CustomerEmail">{{ 'general.account.email' | t }}</label>
+              <input
+                type="email"
+                name="customer[email]"
+                id="CustomerEmail"
+                class="field__input"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                required
+              >
+            </div>
+
+            {%- if form.password_needed -%}
+              <div class="field">
+                <label class="field__label" for="CustomerPassword">{{ 'general.account.password' | t }}</label>
+                <input
+                  type="password"
+                  name="customer[password]"
+                  id="CustomerPassword"
+                  class="field__input"
+                  autocomplete="current-password"
+                  required
+                >
+              </div>
+            {%- endif -%}
+
+            <button type="submit" class="btn btn--primary btn--large btn--full">{{ 'general.account.login' | t }}</button>
+
+            {%- if form.password_needed -%}
+              <p class="account-card__link">
+                <a href="#recover" data-recover-toggle>{{ 'general.account.forgot_password' | t }}</a>
+              </p>
+            {%- endif -%}
+          {%- endform -%}
+
+          <div class="account-card__recover" id="recover" hidden>
+            <h2 class="account-card__subtitle">{{ 'general.account.recover_password' | t }}</h2>
+            {%- form 'recover_customer_password' -%}
+              {%- if form.posted_successfully? -%}
+                <p class="form-message form-message--success" role="status">{{ 'general.account.reset_success' | t }}</p>
+              {%- endif -%}
+              {%- if form.errors -%}
+                <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              <div class="field">
+                <label class="field__label" for="RecoverEmail">{{ 'general.account.email' | t }}</label>
+                <input
+                  type="email"
+                  name="email"
+                  id="RecoverEmail"
+                  class="field__input"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  required
+                >
+              </div>
+              <button type="submit" class="btn btn--secondary btn--full">{{ 'general.account.recover_password' | t }}</button>
+            {%- endform -%}
+          </div>
+        </div>
+
+        <div class="account-auth__footer">
+          <span>{{ 'general.account.no_account' | t }}</span>
+          <a href="{{ routes.account_register_url }}" class="link-arrow">
+            <span>{{ 'general.account.register' | t }}</span>
+            {% render 'icon', name: 'arrow-right', size: 16 %}
+          </a>
+        </div>
+
+        {%- if shop.checkout.guest_login -%}
+          <div class="account-auth__guest">
+            {%- form 'guest_login' -%}
+              <button type="submit" class="btn btn--secondary btn--full">{{ 'general.account.guest' | t }}</button>
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>

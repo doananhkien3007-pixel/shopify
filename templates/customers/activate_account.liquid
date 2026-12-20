@@ -1,0 +1,53 @@
+<section class="section account-page account-page--auth">
+  <div class="container">
+    <div class="account-auth account-auth--single">
+      <div class="account-auth__intro" data-reveal>
+        <p class="eyebrow">{{ 'general.account.title' | t }}</p>
+        <h1 class="account-auth__title">{{ 'general.account.activate_title' | t }}</h1>
+        <p class="account-auth__text">{{ 'general.account.activate_text' | t }}</p>
+      </div>
+
+      <div class="account-auth__panel" data-reveal>
+        <div class="account-card">
+          {%- form 'activate_customer_password' -%}
+            {%- if form.errors -%}
+              <div class="form-message form-message--error" role="alert">
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div class="field">
+              <label class="field__label" for="ActivatePassword">{{ 'general.account.new_password' | t }}</label>
+              <input
+                type="password"
+                name="customer[password]"
+                id="ActivatePassword"
+                class="field__input"
+                autocomplete="new-password"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="ActivatePasswordConfirm">{{ 'general.account.confirm_password' | t }}</label>
+              <input
+                type="password"
+                name="customer[password_confirmation]"
+                id="ActivatePasswordConfirm"
+                class="field__input"
+                autocomplete="new-password"
+                required
+              >
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--large btn--full">{{ 'general.account.activate_title' | t }}</button>
+
+            <p class="account-card__link">
+              <a href="{{ routes.account_login_url }}">{{ 'general.account.decline' | t }}</a>
+            </p>
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

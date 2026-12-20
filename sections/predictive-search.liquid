@@ -1,0 +1,105 @@
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign result_products = predictive_search.resources.products
+    assign result_collections = predictive_search.resources.collections
+    assign result_articles = predictive_search.resources.articles
+    assign result_pages = predictive_search.resources.pages
+    assign result_total = result_products.size | plus: result_collections.size | plus: result_articles.size | plus: result_pages.size
+  -%}
+  <div class="predictive-search__results">
+    {%- if result_total == 0 -%}
+      <div class="predictive-search__empty">
+        {% render 'icon', name: 'search', size: 28 %}
+        <p class="predictive-search__empty-title">{{ 'general.search.no_results' | t }}</p>
+        <p class="predictive-search__empty-text">{{ 'general.search.no_results_text' | t }}</p>
+      </div>
+    {%- else -%}
+      {%- if result_products.size > 0 -%}
+        <div class="predictive-search__group">
+          <p class="eyebrow predictive-search__group-title">{{ 'general.search.products' | t }}</p>
+          <div class="predictive-search__products">
+            {%- for item in result_products -%}
+              <a href="{{ item.url }}" class="predictive-product">
+                <span class="predictive-product__media">
+                  {%- if item.featured_image != blank -%}
+                    <img
+                      src="{{ item.featured_image | image_url: width: 160 }}"
+                      srcset="{{ item.featured_image | image_url: width: 100 }} 100w, {{ item.featured_image | image_url: width: 160 }} 160w, {{ item.featured_image | image_url: width: 240 }} 240w"
+                      sizes="64px"
+                      width="{{ item.featured_image.width }}"
+                      height="{{ item.featured_image.height }}"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  {%- else -%}
+                    {{ 'product-apparel-1' | placeholder_svg_tag: 'predictive-product__placeholder' }}
+                  {%- endif -%}
+                </span>
+                <span class="predictive-product__info">
+                  <span class="predictive-product__title">{{ item.title }}</span>
+                  {% render 'price', product: item %}
+                </span>
+                <span class="predictive-product__arrow">{% render 'icon', name: 'arrow-right', size: 16 %}</span>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if result_collections.size > 0 or result_articles.size > 0 or result_pages.size > 0 -%}
+        <div class="predictive-search__group">
+          <p class="eyebrow predictive-search__group-title">{{ 'general.search.journal' | t }}</p>
+          <div class="predictive-search__rows">
+            {%- for item in result_collections -%}
+              <a href="{{ item.url }}" class="predictive-row">
+                <span class="predictive-row__icon">{% render 'icon', name: 'bag', size: 16 %}</span>
+                <span class="predictive-row__info">
+                  <span class="eyebrow predictive-row__type">{{ 'general.navigation.collections' | t }}</span>
+                  <span class="predictive-row__title">{{ item.title }}</span>
+                </span>
+                {% render 'icon', name: 'arrow-right', size: 16 %}
+              </a>
+            {%- endfor -%}
+
+            {%- for item in result_articles -%}
+              <a href="{{ item.url }}" class="predictive-row">
+                <span class="predictive-row__icon">{% render 'icon', name: 'sparkle', size: 16 %}</span>
+                <span class="predictive-row__info">
+                  <span class="eyebrow predictive-row__type">{{ 'general.navigation.journal' | t }}</span>
+                  <span class="predictive-row__title">{{ item.title }}</span>
+                </span>
+                {% render 'icon', name: 'arrow-right', size: 16 %}
+              </a>
+            {%- endfor -%}
+
+            {%- for item in result_pages -%}
+              <a href="{{ item.url }}" class="predictive-row">
+                <span class="predictive-row__icon">{% render 'icon', name: 'info', size: 16 %}</span>
+                <span class="predictive-row__info">
+                  <span class="eyebrow predictive-row__type">{{ 'general.navigation.page' | t }}</span>
+                  <span class="predictive-row__title">{{ item.title }}</span>
+                </span>
+                {% render 'icon', name: 'arrow-right', size: 16 %}
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="predictive-search__footer">
+        <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}" class="link-arrow">
+          <span>{{ 'general.search.view_all' | t }}</span>
+          {% render 'icon', name: 'arrow-right', size: 17 %}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Predictive search",
+  "settings": []
+}
+{% endschema %}

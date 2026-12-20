@@ -1,0 +1,186 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign journal = blogs[section.settings.blog]
+  assign columns = section.settings.columns | default: 3
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign header_button_link = section.settings.button_link | default: journal.url
+  assign header_button_label = section.settings.button_label
+  if journal == blank
+    assign header_button_label = ''
+  endif
+-%}
+<section class="section featured-blog featured-blog--{{ scheme }}">
+  <div class="container">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      text: section.settings.text,
+      button_label: header_button_label,
+      button_link: header_button_link,
+      alignment: section.settings.alignment,
+      heading_tag: heading_tag
+    %}
+
+    {%- if journal != blank and journal.articles.size > 0 -%}
+      <div class="journal-grid journal-grid--cols-{{ columns }}">
+        {%- for article in journal.articles limit: 3 -%}
+          <article class="journal-card" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms;">
+            <a href="{{ article.url }}" class="journal-card__media" tabindex="-1" aria-hidden="true">
+              {%- if article.image != blank -%}
+                <img
+                  src="{{ article.image | image_url: width: 800 }}"
+                  srcset="{{ article.image | image_url: width: 400 }} 400w, {{ article.image | image_url: width: 600 }} 600w, {{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1000 }} 1000w"
+                  sizes="(min-width: 990px) 33vw, 100vw"
+                  width="{{ article.image.width }}"
+                  height="{{ article.image.height }}"
+                  alt="{{ article.image.alt | escape }}"
+                  class="journal-card__img"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {%- else -%}
+                {{ 'hero-apparel-2' | placeholder_svg_tag: 'journal-card__placeholder' }}
+              {%- endif -%}
+            </a>
+            <div class="journal-card__content">
+              <div class="journal-card__meta">
+                {%- if section.settings.show_date -%}
+                  <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d %b %Y' }}</time>
+                {%- endif -%}
+                {%- if article.tags.size > 0 -%}
+                  <span class="journal-card__tag">{{ article.tags.first }}</span>
+                {%- endif -%}
+              </div>
+              <h3 class="journal-card__title">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h3>
+              {%- if section.settings.show_excerpt and article.excerpt_or_content != blank -%}
+                <p class="journal-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 150 }}</p>
+              {%- endif -%}
+              <a href="{{ article.url }}" class="link-arrow journal-card__link">
+                <span>{{ 'general.blog.read_more' | t }}</span>
+                {% render 'icon', name: 'arrow-right', size: 17 %}
+              </a>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- elsif journal != blank -%}
+      <p class="empty-state">{{ 'general.blog.no_articles_text' | t }}</p>
+    {%- else -%}
+      <div class="journal-grid journal-grid--cols-{{ columns }}">
+        {%- for i in (1..3) -%}
+          <article class="journal-card journal-card--placeholder" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms;">
+            <div class="journal-card__media">
+              {{ 'hero-apparel-2' | placeholder_svg_tag: 'journal-card__placeholder' }}
+            </div>
+            <div class="journal-card__content">
+              <div class="journal-card__meta"><span>Journal</span></div>
+              <h3 class="journal-card__title">A note from the atelier</h3>
+              <p class="journal-card__excerpt">Stories on craft, considered living and the people behind each collection.</p>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Journal / blog posts",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The journal"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Notes on <em>craft & living</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Link label",
+      "default": "All stories"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link (defaults to blog)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" },
+        { "value": "dark", "label": "Ink" }
+      ],
+      "default": "light"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Journal / blog posts"
+    }
+  ]
+}
+{% endschema %}

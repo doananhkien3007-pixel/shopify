@@ -1,0 +1,212 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign alignment = section.settings.alignment | default: 'center'
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign contact_url = section.settings.contact_button_link
+  if contact_url == blank
+    if pages['contact'] != blank
+      assign contact_url = pages['contact'].url
+    elsif shop.email != blank
+      assign contact_url = 'mailto:' | append: shop.email
+    else
+      assign contact_url = routes.root_url
+    endif
+  endif
+-%}
+<section class="section faq faq--{{ scheme }} faq--{{ alignment }}">
+  <div class="container">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      text: section.settings.text,
+      alignment: alignment,
+      heading_tag: heading_tag
+    %}
+
+    <div class="faq__list" data-accordion>
+      {%- for block in section.blocks -%}
+        <details
+          class="faq__item"
+          data-reveal
+          style="--reveal-delay: {{ forloop.index0 | times: 40 }}ms;"
+          {% if section.settings.open_first and forloop.first %}open{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <summary class="faq__question">
+            <span class="faq__question-text">{{ block.settings.question | escape }}</span>
+            <span class="faq__icon" aria-hidden="true">
+              {% render 'icon', name: 'plus', size: 18 %}
+            </span>
+          </summary>
+          <div class="faq__answer rte">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_contact_cta -%}
+      <div class="faq__cta" data-reveal>
+        <div>
+          <p class="faq__cta-title">{{ 'general.faq.contact_cta' | t }}</p>
+          <p class="faq__cta-text">{{ 'general.faq.contact_text' | t }}</p>
+        </div>
+        <a href="{{ contact_url }}" class="btn btn--{{ section.settings.contact_button_style | default: 'secondary' }}">
+          {{ section.settings.contact_button_label | default: 'Contact us' | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.enable_json_ld and section.blocks.size > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for block in section.blocks -%}
+            {
+              "@type": "Question",
+              "name": {{ block.settings.question | strip_html | strip_newlines | json }},
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ block.settings.answer | strip_html | strip_newlines | json }}
+              }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Good to know"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked <em>questions</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" },
+        { "value": "dark", "label": "Ink" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open first question by default",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_json_ld",
+      "label": "Enable FAQ structured data (SEO)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Contact call-to-action"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_cta",
+      "label": "Show contact call-to-action",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact_button_label",
+      "label": "Button label",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "contact_button_link",
+      "label": "Button link",
+      "info": "Defaults to the page with handle “contact”."
+    },
+    {
+      "type": "select",
+      "id": "contact_button_style",
+      "label": "Button style",
+      "options": [
+        { "value": "primary", "label": "Ink (dark)" },
+        { "value": "secondary", "label": "Outline" }
+      ],
+      "default": "secondary"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I choose the right size?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Each product page includes a size guide with garment measurements. If you are between sizes, we recommend sizing up for relaxed tailoring or contacting our client care team for personal advice.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "question" },
+        { "type": "question", "settings": { "question": "When will my order arrive?", "answer": "<p>Standard delivery takes 3–5 business days. Express delivery arrives within 1–2 business days. You will receive tracking details as soon as your order leaves our atelier.</p>" } },
+        { "type": "question", "settings": { "question": "What is your returns policy?", "answer": "<p>We accept returns of unworn items with original tags within 30 days of delivery. Complimentary returns are available for all orders. Made-to-order and altered pieces are final sale.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

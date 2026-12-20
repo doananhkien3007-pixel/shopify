@@ -1,0 +1,127 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign columns = section.settings.columns | default: 4
+  assign limit = section.settings.products_to_show | default: 4
+  assign intent = section.settings.intent | default: 'related'
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+-%}
+<div
+  class="product-recommendations-wrap"
+  data-recommendations
+  data-url="{{ routes.product_recommendations_url }}"
+  data-section-id="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+  data-intent="{{ intent }}"
+  data-limit="{{ limit }}"
+  hidden
+>
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <section class="section product-recommendations product-recommendations--{{ scheme }}">
+      <div class="container">
+        {% render 'section-header',
+          eyebrow: section.settings.eyebrow,
+          heading: section.settings.heading,
+          text: section.settings.text,
+          alignment: section.settings.alignment,
+          heading_tag: heading_tag
+        %}
+        <div class="product-grid product-grid--cols-{{ columns }}">
+          {%- for recommendation in recommendations.products limit: limit -%}
+            {% render 'product-card', product: recommendation, loading: 'lazy' %}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "settings": [
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "Recommendation type",
+      "options": [
+        { "value": "related", "label": "Related products (You may also like)" },
+        { "value": "complementary", "label": "Complementary products (Complete the look)" }
+      ],
+      "default": "related",
+      "info": "Complementary recommendations require the Shopify Search & Discovery app."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Curated for you"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also <em>like</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" }
+      ],
+      "default": "light"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product recommendations"
+    }
+  ]
+}
+{% endschema %}

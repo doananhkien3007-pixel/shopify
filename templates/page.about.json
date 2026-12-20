@@ -1,0 +1,180 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "layout": "split",
+        "alignment": "left",
+        "height": "compact",
+        "overlay_opacity": 35,
+        "text_color": "light",
+        "show_breadcrumbs": true,
+        "button_style": "primary",
+        "eyebrow": "The maison",
+        "heading": "Considered clothing, <em>quietly</em> made",
+        "text": "<p>Founded in London in 2014, Elan creates modern heirlooms for a wardrobe built to last — in small runs, with natural fibres and an unhurried hand.</p>",
+        "button_label": "Explore the collection"
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "media_position": "left",
+        "image_ratio": "tall",
+        "color_scheme": "light",
+        "eyebrow": "Our story",
+        "heading": "We began with a <em>simple</em> question",
+        "text": "<p>What would a wardrobe look like if every piece were made to be kept? Not refreshed each season, not discarded when a trend passed — but chosen slowly, worn often and repaired when needed.</p><p>Elan was founded on that question. We design two considered collections a year, produce in limited numbers and work only with makers who share our patience for the process.</p>",
+        "heading_tag": "h2",
+        "button_label": "",
+        "button_style": "secondary",
+        "button2_style": "secondary"
+      }
+    },
+    "stats": {
+      "type": "highlights",
+      "settings": {
+        "eyebrow": "The house in numbers",
+        "heading": "Small by <em>design</em>",
+        "alignment": "center",
+        "columns": "3",
+        "heading_tag": "h2",
+        "color_scheme": "surface"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "value": "2014",
+            "title": "Founded in London",
+            "text": "Independent and family-owned since day one."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "value": "12",
+            "title": "Partner ateliers",
+            "text": "Long-term relationships with family-run makers across Europe."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "value": "100%",
+            "title": "Traceable fibres",
+            "text": "Natural and responsibly sourced materials, traced from mill to garment."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "craft": {
+      "type": "image-with-text",
+      "settings": {
+        "media_position": "right",
+        "image_ratio": "portrait",
+        "color_scheme": "light",
+        "eyebrow": "Our craft",
+        "heading": "Fewer pieces, <em>better</em> made",
+        "text": "<p>We start with the cloth: European linen, responsibly sourced merino, silk from a sixth-generation mill and organic cotton that softens with every wash. Each silhouette is prototyped, worn and refined before it earns a place in the collection.</p><p>Our ateliers are small and long-standing. We visit them often, pay fairly and produce in quantities that respect their time and craft.</p>",
+        "heading_tag": "h2",
+        "button_label": "",
+        "button_style": "secondary",
+        "button2_style": "secondary"
+      }
+    },
+    "process": {
+      "type": "highlights",
+      "settings": {
+        "eyebrow": "How we make",
+        "heading": "From fibre to <em>forever</em>",
+        "alignment": "left",
+        "columns": "4",
+        "heading_tag": "h2",
+        "color_scheme": "surface"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "value": "01",
+            "title": "Source",
+            "text": "Natural fibres from mills we know by name, chosen for hand-feel and longevity."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "value": "02",
+            "title": "Cut",
+            "text": "Patterns refined over multiple fittings for a relaxed, flattering line."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "value": "03",
+            "title": "Sew",
+            "text": "Small-batch production in partner ateliers, with reinforced seams and hand-finished details."
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "value": "04",
+            "title": "Care",
+            "text": "Complimentary repairs for life, because the most sustainable piece is the one you keep."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "products_to_show": 4,
+        "columns": "4",
+        "layout": "grid",
+        "color_scheme": "light",
+        "eyebrow": "The collection",
+        "heading": "Pieces with <em>purpose</em>",
+        "button_label": "Explore all pieces",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "collection": "all"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "color_scheme": "dark",
+        "layout": "centered",
+        "eyebrow": "Private access",
+        "heading": "Join the <em>Elan</em> letter",
+        "text": "<p>Private previews, new arrivals and styling notes — delivered occasionally, never often.</p>",
+        "button_label": "Subscribe",
+        "note": "<p>By subscribing you agree to our Privacy Policy. Unsubscribe at any time.</p>",
+        "heading_tag": "h2"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "story",
+    "stats",
+    "craft",
+    "process",
+    "featured",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_breadcrumbs": true,
+        "show_date": true,
+        "show_author": true,
+        "show_featured_image": true,
+        "show_share": true,
+        "show_related": true,
+        "color_scheme": "light"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

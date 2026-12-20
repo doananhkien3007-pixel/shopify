@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "layout": "centered",
+        "alignment": "center",
+        "height": "compact",
+        "overlay_opacity": 35,
+        "text_color": "light",
+        "show_breadcrumbs": true,
+        "button_style": "primary",
+        "eyebrow": "",
+        "heading": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "width": "medium",
+        "alignment": "left"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

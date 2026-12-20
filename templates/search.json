@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-search",
+      "settings": {
+        "eyebrow": "Search",
+        "heading": "Search the <em>collection</em>",
+        "color_scheme": "light"
+      }
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "eyebrow": "Continue exploring",
+        "heading": "Recently <em>viewed</em>",
+        "max_products": 4,
+        "columns": "4",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "color_scheme": "surface"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recently_viewed"
+  ]
+}

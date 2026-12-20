@@ -1,0 +1,76 @@
+<!doctype html>
+<html
+  class="no-js"
+  lang="{{ request.locale.iso_code }}"
+  dir="{{ request.locale.direction | default: 'ltr' }}"
+  data-animations="{{ settings.animations_enabled }}"
+>
+  <head>
+    {% render 'meta-tags' %}
+    {% render 'structured-data' %}
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- endif -%}
+
+    <meta name="color-scheme" content="light">
+
+    {% render 'css-variables' %}
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+
+    <script>
+      document.documentElement.classList.replace('no-js', 'js');
+      window.ElanRoutes = {
+        root: {{ routes.root_url | json }},
+        cart: {{ routes.cart_url | json }},
+        cartAdd: {{ routes.cart_add_url | append: '.js' | json }},
+        cartChange: {{ routes.cart_change_url | append: '.js' | json }},
+        cartUpdate: {{ routes.cart_update_url | append: '.js' | json }}
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body
+    class="template-{{ template.name | handle }} {% if template.suffix %}template-suffix-{{ template.suffix | handle }}{% endif %}"
+    data-cart-type="{{ settings.cart_type }}"
+  >
+    <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main-content" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% section 'cart-drawer' %}
+
+    {% render 'search-modal' %}
+    {% render 'quick-view-modal' %}
+    {% render 'zoom-modal' %}
+    {% render 'toast' %}
+
+    <script type="application/json" id="ElanStrings">
+      {
+        "addedToCart": {{ 'general.cart.added' | t | json }},
+        "addToCartError": {{ 'general.cart.error' | t | json }},
+        "adding": {{ 'general.products.adding' | t | json }},
+        "addToBag": {{ 'general.products.add_to_bag' | t | json }},
+        "soldOut": {{ 'general.products.sold_out' | t | json }},
+        "inStock": {{ 'general.products.in_stock' | t | json }},
+        "lowStock": {{ 'general.products.low_stock' | t | json }},
+        "quickViewError": {{ 'general.products.quick_view_error' | t | json }},
+        "loading": {{ 'general.accessibility.loading' | t | json }},
+        "linkCopied": {{ 'general.blog.link_copied' | t | json }},
+        "copyLink": {{ 'general.blog.copy_link' | t | json }},
+        "noResults": {{ 'general.search.no_results' | t | json }},
+        "confirmDelete": {{ 'general.account.confirm_delete' | t | json }}
+      }
+    </script>
+  </body>
+</html>

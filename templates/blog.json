@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "eyebrow": "The journal",
+        "text": "<p>Stories on craft, considered living and the people behind each collection.</p>",
+        "show_featured": true,
+        "show_excerpt": true,
+        "show_date": true,
+        "show_tags": true,
+        "columns": "3",
+        "color_scheme": "light"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

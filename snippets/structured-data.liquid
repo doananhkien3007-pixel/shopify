@@ -1,0 +1,36 @@
+{%- if request.page_type == 'index' -%}
+  {%- liquid
+    assign org_id = shop.url | append: '#organization'
+    assign website_id = shop.url | append: '#website'
+    assign search_target = shop.url | append: routes.search_url | append: '?q={search_term_string}'
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": {{ org_id | json }},
+          "name": {{ shop.name | json }},
+          "url": {{ shop.url | json }}{% if settings.logo != blank %},
+          "logo": {{ settings.logo | image_url: width: 512 | prepend: 'https:' | json }}{% endif %}
+        },
+        {
+          "@type": "WebSite",
+          "@id": {{ website_id | json }},
+          "url": {{ shop.url | json }},
+          "name": {{ shop.name | json }},
+          "publisher": { "@id": {{ org_id | json }} },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": {{ search_target | json }}
+            },
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
+{%- endif -%}

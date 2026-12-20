@@ -1,0 +1,193 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "layout": "centered",
+        "alignment": "center",
+        "height": "compact",
+        "overlay_opacity": 35,
+        "text_color": "light",
+        "show_breadcrumbs": true,
+        "button_style": "primary",
+        "eyebrow": "Client care",
+        "heading": "Shipping & <em>returns</em>",
+        "text": "<p>Complimentary shipping on orders over £200, considered packaging and easy returns within 30 days.</p>",
+        "button_label": ""
+      }
+    },
+    "glance": {
+      "type": "highlights",
+      "settings": {
+        "eyebrow": "At a glance",
+        "heading": "Delivery, <em>simplified</em>",
+        "alignment": "left",
+        "columns": "3",
+        "heading_tag": "h2",
+        "color_scheme": "surface"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "value": "Complimentary",
+            "title": "Standard delivery",
+            "text": "Free on orders over £200. Arrives in 3–5 business days."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "value": "1–2 days",
+            "title": "Express delivery",
+            "text": "Available at checkout for £12. Order before 1pm GMT for same-day dispatch."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "value": "30 days",
+            "title": "Complimentary returns",
+            "text": "Return unworn pieces with original tags using the prepaid label in your parcel."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "Delivery & returns",
+        "heading": "Everything you need to <em>know</em>",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "color_scheme": "light",
+        "open_first": false,
+        "enable_json_ld": true,
+        "show_contact_cta": true,
+        "contact_button_label": "Contact us",
+        "contact_button_style": "secondary"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much does delivery cost?",
+            "answer": "<p>Standard delivery is complimentary on orders over £200, and £8 for orders below that threshold. Express delivery is £12. Orders are shipped from our London atelier in recycled, plastic-free packaging.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order be dispatched?",
+            "answer": "<p>Orders placed before 1pm GMT Monday–Friday are dispatched the same business day. Orders placed after 1pm, at weekends or on public holidays are dispatched the next business day. You will receive a tracking link as soon as your parcel leaves us.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>UK standard delivery: 3–5 business days. UK express delivery: 1–2 business days. EU delivery: 3–6 business days. US and rest of world: 5–8 business days. These timings are estimates and may vary during peak periods.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I track my order?",
+            "answer": "<p>Yes. Your dispatch email includes a tracking link. If you have not received it within 24 hours of your order being dispatched, please contact us with your order number and we will look into it right away.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What is your returns policy?",
+            "answer": "<p>You may return or exchange unworn pieces with original tags attached within 30 days of delivery. Complimentary returns are available on all orders. Made-to-measure, altered and final-sale pieces cannot be returned unless faulty.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How do I start a return or exchange?",
+            "answer": "<p>Reply to your order confirmation or contact us with your order number and the piece(s) you wish to return or exchange. We will email a prepaid return label and simple instructions. For exchanges, tell us the size or colour you would like and we will reserve it where possible.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "When will I receive my refund?",
+            "answer": "<p>Once your return arrives at our atelier, we inspect it within 2 business days. Approved refunds are issued to the original payment method; please allow 5–10 business days for your bank to process the credit.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if my piece arrives faulty or incorrect?",
+            "answer": "<p>We are sorry if something is not right. Contact us within 48 hours of delivery with your order number and a photograph, and we will arrange a replacement or full refund, including any delivery costs, as quickly as possible.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8"
+      ]
+    },
+    "steps": {
+      "type": "highlights",
+      "settings": {
+        "eyebrow": "Returns",
+        "heading": "Three steps to a <em>effortless</em> return",
+        "alignment": "left",
+        "columns": "3",
+        "heading_tag": "h2",
+        "color_scheme": "surface"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "value": "01",
+            "title": "Request your label",
+            "text": "Contact us or reply to your order confirmation with your order number. We will email a prepaid return label within one business day."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "value": "02",
+            "title": "Pack your pieces",
+            "text": "Place unworn pieces with original tags in the original packaging or any sturdy box, and attach the prepaid label."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "value": "03",
+            "title": "We refund you",
+            "text": "Once your parcel arrives, we inspect it within 2 business days and issue your refund to the original payment method."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "glance",
+    "faq",
+    "steps"
+  ]
+}

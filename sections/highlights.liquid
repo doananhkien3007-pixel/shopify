@@ -1,0 +1,138 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme | default: 'light'
+  assign columns = section.settings.columns | default: 3
+  assign alignment = section.settings.alignment | default: 'left'
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+-%}
+<section class="section highlights highlights--{{ scheme }} highlights--{{ alignment }}">
+  <div class="container">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      heading: section.settings.heading,
+      text: section.settings.text,
+      alignment: alignment,
+      heading_tag: heading_tag
+    %}
+
+    <div class="highlights__grid highlights__grid--cols-{{ columns }}">
+      {%- for block in section.blocks -%}
+        <div class="highlight" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms;" {{ block.shopify_attributes }}>
+          {%- if block.settings.value != blank -%}
+            <p class="highlight__value">{{ block.settings.value | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="highlight__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="highlight__text">{{ block.settings.text | escape | newline_to_br }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Highlights & stats",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our values"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A quieter way of <em>making</em>"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "surface", "label": "Sand" },
+        { "value": "dark", "label": "Ink" },
+        { "value": "accent", "label": "Oxblood accent" }
+      ],
+      "default": "light"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Highlight",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Number or value",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Natural fibres"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Linen, wool, silk and organic cotton — selected for how they feel and how they age."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Highlights & stats",
+      "blocks": [
+        { "type": "item" },
+        { "type": "item", "settings": { "value": "02", "title": "Limited runs", "text": "Small-batch production that respects the makers and avoids waste." } },
+        { "type": "item", "settings": { "value": "03", "title": "Made to last", "text": "Timeless silhouettes, reinforced seams and complimentary repairs for life." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
