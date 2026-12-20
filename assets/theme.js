@@ -1897,6 +1897,29 @@
         hero.classList.add('is-ready');
       }
 
+      const heroVideo = $('video', hero);
+      if (heroVideo) {
+        if (reduceMotion.matches) {
+          heroVideo.pause();
+          heroVideo.removeAttribute('autoplay');
+        } else if ('IntersectionObserver' in window) {
+          const heroVideoObserver = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  const playPromise = heroVideo.play();
+                  if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(function () {});
+                } else {
+                  heroVideo.pause();
+                }
+              });
+            },
+            { threshold: 0.05 }
+          );
+          heroVideoObserver.observe(hero);
+        }
+      }
+
       const layers = $$('[data-hero-layer]', hero);
       const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
       if (!layers.length || reduceMotion.matches || !finePointer.matches) return;

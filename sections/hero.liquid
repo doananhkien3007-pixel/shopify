@@ -138,13 +138,79 @@
       assign ticker_sep = section.settings.ticker_separator | default: '✦'
       assign caption = section.settings.caption | default: 'Look 01 — The Silk Edit'
       assign ticker_duration = section.settings.ticker_speed | default: 38
+      assign video_mp4 = section.settings.video_mp4_url
+      assign has_video_banner = false
+      if section.settings.video != blank or section.settings.video_url != blank or video_mp4 != blank
+        assign has_video_banner = true
+      endif
+      assign video_scrim = section.settings.video_scrim | default: 62 | times: 0.01
+      assign video_poster = section.settings.video_poster
+      if video_poster != blank
+        assign poster_url = video_poster | image_url: width: 1600
+      else
+        assign poster_url = 'hero-atelier-video-poster.jpg' | asset_url
+      endif
     -%}
-    <div class="hero-atelier" data-hero-atelier style="--hero-ticker-duration: {{ ticker_duration }}s;">
-      <div class="hero-atelier__bg" aria-hidden="true">
-        <span class="hero-atelier__glow hero-atelier__glow--a"></span>
-        <span class="hero-atelier__glow hero-atelier__glow--b"></span>
-        <span class="hero-atelier__glow hero-atelier__glow--c"></span>
-      </div>
+    <div
+      class="hero-atelier{% if has_video_banner %} hero-atelier--video{% endif %}"
+      data-hero-atelier
+      style="--hero-ticker-duration: {{ ticker_duration }}s; --hero-video-scrim: {{ video_scrim }};"
+    >
+      {%- if has_video_banner -%}
+        <div class="hero-atelier__video-bg" aria-hidden="true">
+          {%- if section.settings.video != blank -%}
+            {{
+              section.settings.video
+              | video_tag:
+                autoplay: true,
+                loop: true,
+                muted: true,
+                controls: false,
+                playsinline: true,
+                class: 'hero-atelier__video'
+            }}
+          {%- elsif section.settings.video_url != blank -%}
+            {%- if section.settings.video_url.type == 'youtube' -%}
+              <iframe
+                src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ section.settings.video_url.id }}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+                class="hero-atelier__iframe"
+                title="{{ section.settings.heading | strip_html | escape }}"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            {%- elsif section.settings.video_url.type == 'vimeo' -%}
+              <iframe
+                src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}?autoplay=1&muted=1&loop=1&background=1&controls=0"
+                class="hero-atelier__iframe"
+                title="{{ section.settings.heading | strip_html | escape }}"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            {%- endif -%}
+          {%- else -%}
+            <video
+              class="hero-atelier__video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="{{ poster_url }}"
+            >
+              <source src="{{ video_mp4 }}" type="video/mp4">
+            </video>
+          {%- endif -%}
+          <span class="hero-atelier__video-scrim"></span>
+        </div>
+      {%- else -%}
+        <div class="hero-atelier__bg" aria-hidden="true">
+          <span class="hero-atelier__glow hero-atelier__glow--a"></span>
+          <span class="hero-atelier__glow hero-atelier__glow--b"></span>
+          <span class="hero-atelier__glow hero-atelier__glow--c"></span>
+        </div>
+      {%- endif -%}
 
       <div class="container hero-atelier__inner">
         <div class="hero-atelier__content">
@@ -191,6 +257,7 @@
           {%- endif -%}
         </div>
 
+        {%- unless has_video_banner -%}
         <div class="hero-atelier__stage" role="group" aria-label="{{ caption | escape }}">
           <div class="hero-atelier__halo" aria-hidden="true"></div>
 
@@ -267,7 +334,30 @@
           <span class="hero-atelier__spark hero-atelier__spark--2" aria-hidden="true">✦</span>
           <span class="hero-atelier__spark hero-atelier__spark--3" aria-hidden="true">✦</span>
         </div>
+        {%- endunless -%}
       </div>
+
+      {%- if has_video_banner -%}
+        <div class="hero-atelier__cinema" aria-hidden="true">
+          {%- if section.settings.show_badge -%}
+            <div class="hero-atelier__badge" data-hero-layer>
+              <svg class="hero-atelier__badge-ring" viewBox="0 0 120 120" focusable="false">
+                <defs>
+                  <path id="HeroBadgePath-{{ section.id }}" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"></path>
+                </defs>
+                <text>
+                  <textPath href="#HeroBadgePath-{{ section.id }}" startOffset="0">{{ badge_text | escape }}</textPath>
+                </text>
+              </svg>
+              <span class="hero-atelier__badge-center">{{ badge_center | escape }}</span>
+            </div>
+          {%- endif -%}
+          <span class="hero-atelier__caption" data-hero-layer>{{ caption | escape }}</span>
+          <span class="hero-atelier__spark hero-atelier__spark--1">✦</span>
+          <span class="hero-atelier__spark hero-atelier__spark--2">✦</span>
+          <span class="hero-atelier__spark hero-atelier__spark--3">✦</span>
+        </div>
+      {%- endif -%}
 
       <div class="hero-atelier__ticker" aria-hidden="true">
         <div class="hero-atelier__ticker-track">
@@ -401,6 +491,28 @@
       "id": "artwork_secondary",
       "label": "Secondary detail artwork",
       "info": "Used by the Atelier layout. Falls back to the bundled silk detail illustration when empty."
+    },
+    {
+      "type": "url",
+      "id": "video_mp4_url",
+      "label": "Direct video URL (MP4)",
+      "info": "Upload your video in Shopify admin → Content → Files, copy the link and paste it here. When set (or when a video is chosen under Media), the Atelier banner switches to full-bleed cinematic video mode."
+    },
+    {
+      "type": "image_picker",
+      "id": "video_poster",
+      "label": "Video poster image",
+      "info": "Shown while the video loads. Falls back to the bundled Élan film still."
+    },
+    {
+      "type": "range",
+      "id": "video_scrim",
+      "label": "Video overlay strength",
+      "min": 20,
+      "max": 90,
+      "step": 2,
+      "unit": "%",
+      "default": 62
     },
     {
       "type": "checkbox",

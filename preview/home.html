@@ -132,11 +132,12 @@
 
 <main id="MainContent" class="main-content" role="main">
   <section class="hero hero--atelier hero--full hero--text-light">
-    <div class="hero-atelier" data-hero-atelier style="--hero-ticker-duration: 38s;">
-      <div class="hero-atelier__bg" aria-hidden="true">
-        <span class="hero-atelier__glow hero-atelier__glow--a"></span>
-        <span class="hero-atelier__glow hero-atelier__glow--b"></span>
-        <span class="hero-atelier__glow hero-atelier__glow--c"></span>
+    <div class="hero-atelier hero-atelier--video" data-hero-atelier style="--hero-ticker-duration: 38s; --hero-video-scrim: 0.62;">
+      <div class="hero-atelier__video-bg" aria-hidden="true">
+        <video class="hero-atelier__video" autoplay muted loop playsinline preload="metadata" poster="../assets/hero-atelier-video-poster.jpg">
+          <source src="video/hero-banner.mp4" type="video/mp4">
+        </video>
+        <span class="hero-atelier__video-scrim"></span>
       </div>
 
       <div class="container hero-atelier__inner">
@@ -161,38 +162,24 @@
           </ul>
         </div>
 
-        <div class="hero-atelier__stage" role="group" aria-label="Look 01 — The Silk Edit">
-          <div class="hero-atelier__halo" aria-hidden="true"></div>
+      </div>
 
-          <figure class="hero-atelier__frame hero-atelier__frame--primary" data-hero-layer>
-            <div class="hero-atelier__frame-inner">
-              <img src="../assets/hero-atelier-primary.jpg" width="1200" height="1500" alt="Editorial illustration of a model wearing the camel silk wrap midi dress" class="hero-atelier__art" loading="eager" fetchpriority="high">
-            </div>
-          </figure>
-
-          <figure class="hero-atelier__frame hero-atelier__frame--secondary" data-hero-layer>
-            <div class="hero-atelier__frame-inner">
-              <img src="../assets/hero-atelier-detail.jpg" width="1200" height="1500" alt="Close-up illustration of silk folds and the wrap tie detail" class="hero-atelier__art" loading="lazy">
-            </div>
-          </figure>
-
-          <div class="hero-atelier__badge" data-hero-layer aria-hidden="true">
-            <svg class="hero-atelier__badge-ring" viewBox="0 0 120 120" focusable="false">
-              <defs>
-                <path id="HeroBadgePath-preview" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"></path>
-              </defs>
-              <text>
-                <textPath href="#HeroBadgePath-preview" startOffset="0">Élan Atelier • Spring Summer 2026 • </textPath>
-              </text>
-            </svg>
-            <span class="hero-atelier__badge-center">SS26</span>
-          </div>
-
-          <span class="hero-atelier__caption" data-hero-layer>Look 01 — The Silk Edit</span>
-          <span class="hero-atelier__spark hero-atelier__spark--1" aria-hidden="true">✦</span>
-          <span class="hero-atelier__spark hero-atelier__spark--2" aria-hidden="true">✦</span>
-          <span class="hero-atelier__spark hero-atelier__spark--3" aria-hidden="true">✦</span>
+      <div class="hero-atelier__cinema" aria-hidden="true">
+        <div class="hero-atelier__badge" data-hero-layer>
+          <svg class="hero-atelier__badge-ring" viewBox="0 0 120 120" focusable="false">
+            <defs>
+              <path id="HeroBadgePath-preview" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"></path>
+            </defs>
+            <text>
+              <textPath href="#HeroBadgePath-preview" startOffset="0">Élan Atelier • Spring Summer 2026 • </textPath>
+            </text>
+          </svg>
+          <span class="hero-atelier__badge-center">SS26</span>
         </div>
+        <span class="hero-atelier__caption" data-hero-layer>Look 01 — The Silk Edit</span>
+        <span class="hero-atelier__spark hero-atelier__spark--1">✦</span>
+        <span class="hero-atelier__spark hero-atelier__spark--2">✦</span>
+        <span class="hero-atelier__spark hero-atelier__spark--3">✦</span>
       </div>
 
       <div class="hero-atelier__ticker" aria-hidden="true">

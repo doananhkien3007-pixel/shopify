@@ -4222,6 +4222,110 @@ a.mega-promo:hover {
   animation-delay: -0.5s;
 }
 
+/* Atelier hero — cinematic video mode ----------------------------------- */
+
+.hero-atelier--video {
+  background: #0d0b09;
+}
+
+.hero-atelier__video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #0d0b09;
+  pointer-events: none;
+}
+
+.hero-atelier__video,
+.hero-atelier__video-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation:
+    heroFadeIn 1.5s var(--ease-out) both,
+    heroVideoDrift 28s 1.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-atelier__iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78vh);
+  height: max(56.25vw, 100vh);
+  border: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.hero-atelier__video-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 8, 6, calc(var(--hero-video-scrim, 0.62) + 0.24)) 0%,
+      rgba(10, 8, 6, var(--hero-video-scrim, 0.62)) 34%,
+      rgba(10, 8, 6, calc(var(--hero-video-scrim, 0.62) * 0.55)) 62%,
+      rgba(10, 8, 6, calc(var(--hero-video-scrim, 0.62) * 0.32)) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 8, 6, 0.6) 0%,
+      rgba(10, 8, 6, 0) 24%,
+      rgba(10, 8, 6, 0) 66%,
+      rgba(10, 8, 6, 0.82) 100%
+    );
+}
+
+.hero-atelier--video .hero-atelier__inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-atelier--video .hero-atelier__content {
+  max-width: 35rem;
+}
+
+.hero-atelier__cinema {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-atelier__cinema .hero-atelier__badge {
+  top: 23%;
+  right: 6%;
+  width: clamp(7rem, 11.5vw, 9.75rem);
+}
+
+.hero-atelier__cinema .hero-atelier__caption {
+  top: 50%;
+  right: 2.1rem;
+}
+
+.hero-atelier__cinema .hero-atelier__spark--1 {
+  top: 20%;
+  right: 21%;
+  left: auto;
+}
+
+.hero-atelier__cinema .hero-atelier__spark--2 {
+  top: 63%;
+  right: 24%;
+  bottom: auto;
+}
+
+.hero-atelier__cinema .hero-atelier__spark--3 {
+  top: 40%;
+  right: 3.6%;
+  left: auto;
+}
+
 .hero-atelier__ticker {
   position: absolute;
   right: 0;
@@ -4371,6 +4475,15 @@ a.mega-promo:hover {
   }
 }
 
+@keyframes heroVideoDrift {
+  from {
+    transform: scale(1.035) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.09) translate3d(-1%, -0.7%, 0);
+  }
+}
+
 @media (min-width: 990px) {
   .hero-atelier__inner {
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
@@ -4406,8 +4519,19 @@ a.mega-promo:hover {
     margin-top: 0.5rem;
   }
 
-  .hero-atelier__caption {
+  .hero-atelier__caption,
+  .hero-atelier__cinema {
     display: none;
+  }
+
+  .hero-atelier__video-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 8, 6, 0.72) 0%,
+      rgba(10, 8, 6, calc(var(--hero-video-scrim, 0.62) + 0.12)) 28%,
+      rgba(10, 8, 6, calc(var(--hero-video-scrim, 0.62) + 0.16)) 72%,
+      rgba(10, 8, 6, 0.88) 100%
+    );
   }
 }
 
@@ -4482,6 +4606,13 @@ a.mega-promo:hover {
   }
 
   .hero-atelier__ticker-track {
+    transform: none !important;
+  }
+
+  .hero-atelier__video,
+  .hero-atelier__video-bg video {
+    animation: none !important;
+    opacity: 1 !important;
     transform: none !important;
   }
 
