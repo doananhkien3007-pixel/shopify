@@ -19,6 +19,8 @@
         "ticker_text": "The Silk Edit — Spring / Summer 2026",
         "ticker_separator": "✦",
         "ticker_speed": 38,
+        "scroll_label": "Scroll to explore",
+        "use_banner_fallback": true,
         "eyebrow": "Spring / Summer 2026 — The Silk Edit",
         "heading": "Quiet forms, <em>enduring</em> presence.",
         "text": "<p>Considered silhouettes in natural fibres — the new season, cut in mulberry silk and made in limited runs.</p>",

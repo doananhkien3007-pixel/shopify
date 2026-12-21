@@ -150,9 +150,17 @@
       else
         assign poster_url = 'hero-atelier-video-poster.jpg' | asset_url
       endif
+      assign has_banner_fallback = false
+      if has_video_banner == false and section.settings.use_banner_fallback and art_primary == blank and art_secondary == blank
+        assign has_banner_fallback = true
+      endif
+      assign has_visual_banner = false
+      if has_video_banner or has_banner_fallback
+        assign has_visual_banner = true
+      endif
     -%}
     <div
-      class="hero-atelier{% if has_video_banner %} hero-atelier--video{% endif %}"
+      class="hero-atelier{% if has_video_banner %} hero-atelier--video{% elsif has_banner_fallback %} hero-atelier--video hero-atelier--banner{% endif %}"
       data-hero-atelier
       style="--hero-ticker-duration: {{ ticker_duration }}s; --hero-video-scrim: {{ video_scrim }};"
     >
@@ -203,6 +211,21 @@
             </video>
           {%- endif -%}
           <span class="hero-atelier__video-scrim"></span>
+        </div>
+      {%- elsif has_banner_fallback -%}
+        <div class="hero-atelier__video-bg hero-atelier__banner-bg" aria-hidden="true">
+          <picture class="hero-atelier__banner-picture">
+            <source media="(max-width: 749px)" srcset="{{ 'banner-hero-mobile.jpg' | asset_url }}">
+            <img
+              src="{{ 'banner-hero.jpg' | asset_url }}"
+              width="1920"
+              height="1080"
+              alt=""
+              class="hero-atelier__banner-img"
+              loading="eager"
+              fetchpriority="high"
+            >
+          </picture>
         </div>
       {%- else -%}
         <div class="hero-atelier__bg" aria-hidden="true">
@@ -257,7 +280,7 @@
           {%- endif -%}
         </div>
 
-        {%- unless has_video_banner -%}
+        {%- unless has_visual_banner -%}
         <div class="hero-atelier__stage" role="group" aria-label="{{ caption | escape }}">
           <div class="hero-atelier__halo" aria-hidden="true"></div>
 
@@ -337,7 +360,7 @@
         {%- endunless -%}
       </div>
 
-      {%- if has_video_banner -%}
+      {%- if has_visual_banner -%}
         <div class="hero-atelier__cinema" aria-hidden="true">
           {%- if section.settings.show_badge -%}
             <div class="hero-atelier__badge" data-hero-layer>
@@ -581,6 +604,12 @@
       "id": "scroll_label",
       "label": "Scroll cue label",
       "default": "Scroll to explore"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_banner_fallback",
+      "label": "Use bundled photographic banner when no video or artwork is selected",
+      "default": true
     },
     {
       "type": "header",

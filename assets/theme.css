@@ -11791,3 +11791,45 @@ a.mega-promo:hover {
     animation: none;
   }
 }
+
+/* Hero photographic banner fallback */
+
+.hero-atelier--banner,
+.hero-atelier__banner-bg {
+  background: #0d0b09;
+}
+
+.hero-atelier__banner-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-atelier__banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation:
+    heroFadeIn 1.5s var(--ease-out) both,
+    heroVideoDrift 30s 1.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (max-width: 749px) {
+  .hero-atelier__banner-img {
+    object-position: 55% top;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-atelier__banner-img {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
