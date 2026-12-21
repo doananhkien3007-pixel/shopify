@@ -4,28 +4,30 @@
       "type": "campaign",
       "settings": {
         "main_heading": true,
-        "height": 80,
-        "shade": 40,
+        "height": 85,
+        "shade": 35,
+        "show_preview": true,
         "label": "The countryside collection"
       },
       "blocks": {
         "lake": {
           "type": "slide",
           "settings": {
-            "kicker": "The English countryside",
-            "heading": "Meadow <em>romance</em>",
-            "button_label": "Shop new arrivals",
+            "kicker": "The countryside collection",
+            "heading": "In <em>Bloom</em>",
+            "button_label": "Shop the collection",
             "artwork": "garden",
             "use_campaign_video": true,
-            "newest_first": true
+            "newest_first": false
           }
         },
         "floral": {
           "type": "slide",
           "settings": {
-            "kicker": "Lace & ribbon",
-            "heading": "Tied with <em>a bow</em>",
-            "button_label": "Explore the collection",
+            "kicker": "The finer details",
+            "heading": "Lace <em>& bows</em>",
+            "button_label": "Shop new arrivals",
+            "newest_first": true,
             "artwork": "detail"
           }
         }
@@ -43,7 +45,7 @@
         "layout": "grid",
         "color_scheme": "light",
         "eyebrow": "",
-        "heading": "The <em>edit</em>",
+        "heading": "The <em>Élan</em> edit",
         "text": "",
         "button_label": "Shop all",
         "alignment": "left",
@@ -55,7 +57,8 @@
       "type": "collection-list",
       "settings": {
         "eyebrow": "",
-        "heading": "The <em>collections</em>",
+        "heading": "",
+        "compact_links": true,
         "text": "",
         "alignment": "center",
         "heading_tag": "h2",
@@ -157,8 +160,8 @@
   },
   "order": [
     "hero",
-    "featured",
     "collections",
+    "featured",
     "look",
     "atelier",
     "instagram",

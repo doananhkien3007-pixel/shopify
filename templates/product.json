@@ -9,7 +9,7 @@
         "media_size": "large",
         "media_ratio": "portrait",
         "media_fit": "cover",
-        "thumbnails_position": "paired",
+        "thumbnails_position": "below",
         "enable_zoom": true,
         "enable_video_loop": false,
         "enable_sticky_atc": true,
@@ -28,7 +28,7 @@
           "type": "price",
           "settings": {
             "show_save": true,
-            "show_sku": false
+            "show_sku": true
           }
         },
         "variant_picker_4": {
@@ -93,6 +93,7 @@
             "use_metafield": true,
             "metafield_namespace": "custom",
             "metafield_key": "materials",
+            "extra_notes": "fabric",
             "content": "<p>Follow the care instructions on the garment label.</p>"
           }
         },
@@ -115,7 +116,14 @@
             "use_metafield": true,
             "metafield_namespace": "custom",
             "metafield_key": "size_fit",
+            "extra_notes": "fit",
             "content": ""
+          }
+        },
+        "question": {
+          "type": "question",
+          "settings": {
+            "label": "Ask about this piece"
           }
         }
       },
@@ -129,9 +137,10 @@
         "buy_buttons_6",
         "trust_7",
         "trust_8",
-        "accordion_11",
         "accordion_13",
-        "accordion_12"
+        "accordion_11",
+        "accordion_12",
+        "question"
       ]
     },
     "reviews": {

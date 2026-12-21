@@ -119,6 +119,15 @@
       "zoom": "Zoom",
       "color": "Colour"
     },
+    "garment": {
+      "length": "Length",
+      "measurements": "Measurements",
+      "model_height": "Model height",
+      "model_size": "Model wears",
+      "lining": "Lining",
+      "stretch": "Stretch",
+      "care_instructions": "Care"
+    },
     "reviews": {
       "write": "Write a review",
       "rating": "Your rating",

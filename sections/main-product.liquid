@@ -162,7 +162,7 @@
                 <button type="button" class="product-gallery__nav-btn" data-gallery-prev aria-label="{{ 'general.accessibility.previous' | t }}">
                   {% render 'icon', name: 'chevron-left', size: 20 %}
                 </button>
-                <span class="product-gallery__counter" data-gallery-counter aria-live="polite">01 / {{ media_count_padded }}</span>
+                <span class="{% if thumbs_position == 'below' %}visually-hidden{% else %}product-gallery__counter{% endif %}" data-gallery-counter aria-live="polite">01 / {{ media_count_padded }}</span>
                 <button type="button" class="product-gallery__nav-btn" data-gallery-next aria-label="{{ 'general.accessibility.next' | t }}">
                   {% render 'icon', name: 'chevron-right', size: 20 %}
                 </button>
@@ -249,7 +249,12 @@
 
               {%- when 'vendor' -%}
                 {%- if product.vendor != blank -%}
-                  <p class="product-info__vendor" {{ block.shopify_attributes }}>{{ product.vendor | escape }}</p>
+                  <p class="product-info__vendor" {{ block.shopify_attributes }}>
+                    {{ product.vendor | escape }}
+                    {%- if product.type != blank and product.type != product.vendor -%}
+                      <span>{{ product.type | escape }}</span>
+                    {%- endif -%}
+                  </p>
                 {%- endif -%}
 
               {%- when 'title' -%}
@@ -272,7 +277,7 @@
                   </div>
                   {%- if block.settings.show_sku -%}
                     <p class="product-info__sku" data-sku-wrap {% if current_variant.sku == blank %}hidden{% endif %}>
-                      {{ 'general.products.sku' | t }}: <span data-sku>{{ current_variant.sku }}</span>
+                      {{ 'general.products.sku' | t }} <span data-sku>{{ current_variant.sku | escape }}</span>
                     </p>
                   {%- endif -%}
                 </div>
@@ -391,6 +396,16 @@
                   </div>
                 {%- endif -%}
 
+              {%- when 'question' -%}
+                {%- assign contact_link = block.settings.link | default: pages.contact.url -%}
+                {%- if contact_link != blank or shop.email != blank -%}
+                  {%- assign contact_label = 'general.navigation.contact' | t -%}
+                  <a class="product-question" href="{% if contact_link != blank %}{{ contact_link | escape }}{% else %}mailto:{{ shop.email | escape }}?subject={{ product.title | url_encode | replace: '+', '%20' }}{% endif %}" {{ block.shopify_attributes }}>
+                    {% render 'icon', name: 'email', size: 18 %}
+                    {{ block.settings.label | default: contact_label | escape }}
+                  </a>
+                {%- endif -%}
+
               {%- when 'accordion' -%}
                 {%- liquid
                   assign accordion_content = ''
@@ -406,17 +421,21 @@
                       endif
                     endif
                   endif
-                  if accordion_content == blank
+                  capture notes
+                    render 'garment-notes', item: product, group: block.settings.extra_notes, guide_id: guide_id, guide: guide
+                  endcapture
+                  assign notes = notes | strip
+                  if accordion_content == blank and notes == blank
                     assign accordion_content = block.settings.content
                   endif
                 -%}
-                {%- if accordion_content != blank -%}
+                {%- if accordion_content != blank or notes != blank -%}
                   <details class="product-accordion" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
                     <summary class="product-accordion__summary">
                       <span>{{ block.settings.heading | escape }}</span>
                       <span class="product-accordion__icon" aria-hidden="true">{% render 'icon', name: 'plus', size: 17 %}</span>
                     </summary>
-                    <div class="product-accordion__content rte">{{ accordion_content }}</div>
+                    <div class="product-accordion__content rte">{{ accordion_content }}{{ notes }}</div>
                   </details>
                 {%- endif -%}
 
@@ -825,6 +844,15 @@
       ]
     },
     {
+      "type": "question",
+      "name": "Product enquiry",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Ask about this piece" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Defaults to the contact page or an email with the product name." }
+      ]
+    },
+    {
       "type": "accordion",
       "name": "Accordion row",
       "settings": [
@@ -859,10 +887,21 @@
           "default": "materials"
         },
         {
+          "type": "select",
+          "id": "extra_notes",
+          "label": "Additional garment details",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "fit", "label": "Measurements and size guide" },
+            { "value": "fabric", "label": "Fabric and care" }
+          ],
+          "default": "none",
+          "info": "Optional product text metafields in custom: length, measurements, model_height, model_size, lining, stretch and care_instructions."
+        },
+        {
           "type": "richtext",
           "id": "content",
-          "label": "Fallback content",
-          "default": "<p>Dry clean only. Store folded in a cool, dry place and air between wears to keep natural fibres at their best.</p>"
+          "label": "Fallback content"
         }
       ]
     },
@@ -873,8 +912,7 @@
         {
           "type": "richtext",
           "id": "text",
-          "label": "Text",
-          "default": "<p>Model is 178 cm and wears a size S.</p>"
+          "label": "Text"
         }
       ]
     },

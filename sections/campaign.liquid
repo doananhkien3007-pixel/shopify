@@ -1,5 +1,5 @@
 {%- if section.blocks.size > 0 -%}
-  <section class="campaign" data-campaign aria-label="{{ section.settings.label | escape }}"
+  <section class="campaign{% if section.settings.show_preview %} campaign--editorial{% endif %}" data-campaign aria-label="{{ section.settings.label | escape }}"
     style="--campaign-shade: {{ section.settings.shade | times: 0.01 }}; --campaign-height: {{ section.settings.height }}svh;">
     <div class="campaign__slides" aria-live="polite">
       {%- for block in section.blocks -%}
@@ -92,6 +92,30 @@
     </div>
     {%- if section.blocks.size > 1 -%}
       <div class="container campaign__controls">
+        {%- if section.settings.show_preview -%}
+          <button type="button" class="campaign__preview" data-campaign-preview>
+            <span class="visually-hidden">{{ 'general.accessibility.next' | t }} </span>
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign preview = block.settings.image_mobile | default: block.settings.image
+                assign still = 'video-frame-03-meadow-walk-portrait.jpg'
+                if block.settings.use_campaign_video or block.settings.artwork == 'garden'
+                  assign still = 'video-frame-06-lakeside-wings-portrait.jpg'
+                elsif block.settings.artwork == 'detail'
+                  assign still = 'video-frame-04-lace-bow-detail-portrait.jpg'
+                endif
+              -%}
+              <span data-slide-preview {% unless forloop.index == 2 %}hidden{% endunless %}>
+                {%- if preview != blank -%}
+                  <img src="{{ preview | image_url: width: 400 }}" alt="" width="320" height="400" loading="lazy" style="object-position: {{ preview.presentation.focal_point | default: 'center' }};">
+                {%- else -%}
+                  <img src="{{ still | asset_url }}" alt="" width="720" height="900" loading="lazy">
+                {%- endif -%}
+                <span class="campaign__caption">{{ block.settings.heading | strip_html | escape }}{% render 'icon', name: 'arrow-right', size: 20 %}</span>
+              </span>
+            {%- endfor -%}
+          </button>
+        {%- endif -%}
         <div class="campaign__pages" aria-hidden="true">
           <span data-campaign-current>01</span>
           <span class="campaign__track" style="--pages: {{ section.blocks.size }}"></span>
@@ -112,6 +136,7 @@
   "max_blocks": 5,
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "checkbox", "id": "show_preview", "label": "Editorial layout with next slide preview", "default": false },
     { "type": "text", "id": "label", "label": "Accessibility label", "default": "Seasonal collections" },
     { "type": "checkbox", "id": "main_heading", "label": "Use first title as page heading", "default": false },
     { "type": "range", "id": "height", "min": 45, "max": 90, "step": 5, "unit": "%", "label": "Desktop viewport height", "default": 65 },

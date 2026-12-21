@@ -2164,12 +2164,19 @@
       }
       if (slides.length < 2) return;
 
+      const previews = $$('[data-slide-preview]', banner);
+      const previewButton = $('[data-campaign-preview]', banner);
+      if (previewButton) previewButton.addEventListener('click', () => show(index + 1));
+
       function show(next) {
         index = (next + slides.length) % slides.length;
         slides.forEach(function (slide, i) {
           slide.hidden = i !== index;
         });
         banner.style.setProperty('--page', index);
+        previews.forEach(function (preview, i) {
+          preview.hidden = i !== (index + 1) % slides.length;
+        });
         $('[data-campaign-current]', banner).textContent = String(index + 1).padStart(2, '0');
         syncFilms();
       }
