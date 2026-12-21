@@ -37,26 +37,19 @@
   assign picker = section.blocks | where: 'type', 'variant_picker' | first
   assign guide_id = 'SizeGuide-' | append: section.id
   if guide and picker and product.has_only_default_variant == false
-    for option in product.options_with_values
-      assign option_name = option.name | downcase
-      if option_name contains 'size' or option_name == 'taille' or option_name == 'kích thước' or option_name == 'talla' or option_name == 'größe' or option_name == 'taglia'
-        assign size_position = option.position
-        break
-      endif
-    endfor
+    capture position_text
+      render 'size-position', product: product
+    endcapture
+    if position_text != blank
+      assign size_position = position_text | plus: 0
+    endif
   endif
 
 -%}
 
 {%- if guide -%}
   {%- capture guide_button -%}
-    <button type="button" class="size-guide__trigger" data-size-guide-open
-      data-size-guide-target="{{ guide_id }}" aria-haspopup="dialog" aria-controls="{{ guide_id }}" {{ guide.shopify_attributes }}>
-      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
-        <path d="M1 6h18v8H1zM4 6v3m3-3v5m3-5v3m3-3v5m3-5v3"/>
-      </svg>
-      <span>{{ guide.settings.label | default: 'Size guide' | escape }}</span>
-    </button>
+    {% render 'size-guide-trigger', guide_id: guide_id, guide: guide %}
   {%- endcapture -%}
 {%- endif -%}
 
@@ -270,6 +263,8 @@
                   {%- endif -%}
                 </div>
 
+                {% render 'product-rating', product: product %}
+
               {%- when 'price' -%}
                 <div class="product-info__price" {{ block.shopify_attributes }}>
                   <div data-price-target>
@@ -294,42 +289,10 @@
                 %}
 
               {%- when 'size_guide' -%}
-                {%- assign guide_page = block.settings.page -%}
-                {%- assign size_guide = product.metafields.custom.size_guide -%}
-                {%- if size_guide.type == 'page_reference' and size_guide.value.content != blank -%}
-                  {%- assign guide_page = size_guide.value -%}
-                {%- endif -%}
                 {%- unless size_position -%}
                   <div class="product-info__block size-guide-trigger-wrap">{{ guide_button }}</div>
                 {%- endunless -%}
-                <dialog class="modal size-guide-modal" id="{{ guide_id }}" aria-label="{{ block.settings.heading | default: 'Size guide' | escape }}">
-                  <div class="modal__panel size-guide__panel">
-                    <button type="button" class="modal__close" data-size-guide-close aria-label="{{ 'general.accessibility.close' | t }}">
-                      {% render 'icon', name: 'close', size: 22 %}
-                    </button>
-                    <div class="size-guide__content">
-                      {%- if block.settings.eyebrow != blank -%}
-                        <p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>
-                      {%- endif -%}
-                      <h2 class="size-guide__title">{{ block.settings.heading | default: 'Size guide' | escape }}</h2>
-                      {%- if size_guide.type == 'rich_text_field' and size_guide.value != blank -%}
-                        <div class="size-guide__table rte">{{ size_guide | metafield_tag }}</div>
-                      {%- elsif guide_page.content != blank -%}
-                        <div class="size-guide__table rte">{{ guide_page.content }}</div>
-                      {%- else -%}
-                        {%- if block.settings.description != blank -%}
-                          <div class="size-guide__description rte">{{ block.settings.description }}</div>
-                        {%- endif -%}
-                        {%- if block.settings.chart != blank -%}
-                          <div class="size-guide__table rte">{{ block.settings.chart }}</div>
-                        {%- endif -%}
-                      {%- endif -%}
-                      {%- if block.settings.footnote != blank -%}
-                        <div class="size-guide__footnote rte">{{ block.settings.footnote }}</div>
-                      {%- endif -%}
-                    </div>
-                  </div>
-                </dialog>
+                {% render 'size-guide', guide_id: guide_id, guide: block, item: product %}
 
               {%- when 'buy_buttons' -%}
                 <div class="product-info__block product-buy" {{ block.shopify_attributes }}>
@@ -729,8 +692,7 @@
         {
           "type": "html",
           "id": "chart",
-          "label": "Size chart (HTML table)",
-          "default": "<table><thead><tr><th scope=\"col\">Size</th><th scope=\"col\">US</th><th scope=\"col\">UK</th></tr></thead><tbody><tr><th scope=\"row\">XS</th><td>2</td><td>6</td></tr><tr><th scope=\"row\">S</th><td>4</td><td>8</td></tr><tr><th scope=\"row\">M</th><td>6</td><td>10</td></tr><tr><th scope=\"row\">L</th><td>8</td><td>12</td></tr><tr><th scope=\"row\">XL</th><td>10</td><td>14</td></tr></tbody></table>"
+          "label": "Custom chart for this product template (optional)"
         },
         {
           "type": "page",

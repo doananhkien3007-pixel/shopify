@@ -5,7 +5,7 @@
   const params = new URLSearchParams(location.search);
   const money = value => '£' + (value / 100).toFixed(2);
   const productUrl = product => 'index.html?piece=' + product.handle;
-  const photo = product => '../assets/' + product.handle + '.webp';
+  const photo = product => product.photo;
   const selected = products.find(product => product.handle === params.get('piece'));
   if (selected?.detail && find('[data-product-section]')) find('main').innerHTML = selected.detail;
   if (selected) document.title = selected.title + ' · Élan';
@@ -136,6 +136,10 @@
     if (e.target.matches('[data-cart-form]')) {
       e.preventDefault();
       previewCheckout();
+    }
+    if (e.target.matches('.review-form')) {
+      e.preventDefault();
+      e.target.textContent = 'Preview only. No review was sent.';
     }
     if (e.target.matches('.newsletter-form')) {
       e.preventDefault();

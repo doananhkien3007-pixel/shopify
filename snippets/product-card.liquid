@@ -130,6 +130,7 @@
       <a href="{{ product.url }}">{{ product.title | escape }}</a>
     </h3>
     {% render 'price', product: product %}
+    {% render 'product-rating', product: product %}
     {%- if settings.show_card_swatches and color_option != nil and color_option.values.size > 0 -%}
       <div class="product-card__swatches" aria-label="{{ 'general.products.color' | t }}">
         {%- for value in color_option.values limit: 4 -%}

@@ -128,17 +128,29 @@
         <a href="{{ product.url }}">{{ product.title | escape }}</a>
       </h2>
 
+      {% render 'product-rating', product: product %}
       <div class="product-info__price" data-price-target>
         {% render 'price', variant: current_variant, show_save: true %}
       </div>
 
+      {%- capture size_position -%}{% render 'size-position', product: product %}{%- endcapture -%}
+      {%- if size_position != blank -%}
+        {%- assign size_position = size_position | plus: 0 -%}
+        {%- assign guide_id = 'QuickGuide-' | append: product.id -%}
+        {%- capture guide_button -%}{% render 'size-guide-trigger', guide_id: guide_id %}{%- endcapture -%}
+      {%- endif -%}
       {% render 'variant-picker',
+        guide_button: guide_button,
+        size_position: size_position,
         product: product,
         current_variant: current_variant,
         swatch_trigger: 'color, colour, couleur, farbe, colore, màu',
         show_selected: true
       %}
 
+      {%- if guide_button != blank -%}
+        {% render 'size-guide', guide_id: guide_id, item: product %}
+      {%- endif -%}
       <div class="product-buy">
         {%- form 'product', product, id: 'QuickViewForm', class: 'product-form', novalidate: 'novalidate', data-product-form: '' -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>

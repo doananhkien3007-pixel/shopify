@@ -1,0 +1,119 @@
+{%- liquid
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign form_id = 'ReviewForm-' | append: section.id
+  assign total = 0
+  assign count = 0
+-%}
+{%- capture entries -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == '@app' -%}
+      {% render block %}
+    {%- elsif block.settings.product.id == product.id and block.settings.body != blank and block.settings.author != blank and block.settings.stars != blank and block.settings.stars != 'unset' -%}
+      {%- assign total = total | plus: block.settings.stars -%}
+      {%- assign count = count | plus: 1 -%}
+      <article class="review-entry" {{ block.shopify_attributes }}>
+        <div class="product-rating">
+          <span class="rating-stars" aria-hidden="true" style="--rating-fill: {{ block.settings.stars | times: 20 }}%">★★★★★</span>
+          <span class="visually-hidden">{{ block.settings.stars }} / 5</span>
+        </div>
+        <p>{{ block.settings.body | escape | newline_to_br }}</p>
+        <footer>{{ block.settings.author | escape }}
+          {%- if block.settings.size != blank %} · {{ 'general.reviews.size' | t }} {{ block.settings.size | escape }}{% endif -%}
+        </footer>
+      </article>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if section.settings.allow_submissions or entries != blank or request.design_mode -%}
+  <section class="section reviews" aria-labelledby="Reviews-{{ section.id }}">
+    <div class="container">
+      <div class="reviews__heading">
+        <h2 id="Reviews-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {%- if count > 0 -%}
+          <span>{{ total | times: 1.0 | divided_by: count | round: 1 }} / 5 ({{ count }})</span>
+        {%- elsif app_blocks.size == 0 -%}
+          {% render 'product-rating', product: product %}
+        {%- endif -%}
+      </div>
+      {{ entries }}
+      {%- if section.settings.allow_submissions and app_blocks.size == 0 -%}
+        {% form 'contact', id: form_id, class: 'review-form' %}
+          {%- if form.posted_successfully? -%}
+            <p role="status" class="form-message form-message--success">{{ 'general.reviews.success' | t }}</p>
+          {%- else -%}
+            <details {% if form.errors %}open{% endif %}>
+              <summary class="btn btn--secondary">{{ 'general.reviews.write' | t }}</summary>
+              <div class="review-form__fields">
+                {%- if form.errors -%}
+                  <div role="alert" class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+                {%- endif -%}
+                <input type="hidden" name="contact[Product]" value="{{ product.title | escape }} — {{ shop.url }}{{ product.url | escape }}">
+                <fieldset class="review-form__rating">
+                  <legend class="field__label">{{ 'general.reviews.rating' | t }}</legend>
+                  {%- assign chosen_rating = form.Rating | plus: 0 -%}
+                  {%- for number in (1..5) -%}
+                    <label>
+                      <input type="radio" name="contact[Rating]" value="{{ number }}" required{% if chosen_rating == number %} checked{% endif %}>
+                      <span aria-hidden="true">★</span>
+                      <span class="visually-hidden">{{ number }} / 5</span>
+                    </label>
+                  {%- endfor -%}
+                </fieldset>
+                <div class="contact-form__row">
+                  <label class="field">
+                    <span class="field__label">{{ 'general.contact.name' | t }}</span>
+                    <input class="field__input" name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}" required>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">{{ 'general.contact.email' | t }}</span>
+                    <input type="email" class="field__input" name="contact[email]" autocomplete="email" value="{{ form.email | default: customer.email | escape }}" required>
+                  </label>
+                </div>
+                <label class="field">
+                  <span class="field__label">{{ 'general.reviews.body' | t }}</span>
+                  <textarea class="field__input" name="contact[body]" rows="4" required>{{ form.body | escape }}</textarea>
+                </label>
+                <p>{{ 'general.reviews.note' | t }}</p>
+                <button type="submit" class="btn btn--primary">{{ 'general.reviews.submit' | t }}</button>
+              </div>
+            </details>
+          {%- endif -%}
+        {% endform %}
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "enabled_on": { "templates": ["product"] },
+  "limit": 1,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Customer <em>reviews</em>" },
+    { "type": "checkbox", "id": "allow_submissions", "label": "Accept reviews by email", "default": true,
+      "info": "Shopify sends submissions to the store by email. Publish approved entries in review blocks. Adding an app block replaces the email form." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "review", "name": "Approved review",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Reviewed product" },
+        { "type": "text", "id": "author", "label": "Display name" },
+        { "type": "select", "id": "stars", "label": "Rating", "options": [
+          { "value": "unset", "label": "Choose a rating" },
+          { "value": "1", "label": "1 star" },
+          { "value": "2", "label": "2 stars" },
+          { "value": "3", "label": "3 stars" },
+          { "value": "4", "label": "4 stars" },
+          { "value": "5", "label": "5 stars" }
+        ] },
+        { "type": "textarea", "id": "body", "label": "Customer review" },
+        { "type": "text", "id": "size", "label": "Size worn (optional)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product reviews" }]
+}
+{% endschema %}

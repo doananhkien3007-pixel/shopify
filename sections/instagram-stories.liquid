@@ -1,0 +1,83 @@
+{%- assign profile = section.settings.profile | default: settings.social_instagram_link -%}
+{%- assign app_blocks = section.blocks | where: 'type', '@app' -%}
+{%- capture cards -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign item = block.settings.product
+      assign photo = block.settings.image
+      assign post = block.settings.post
+      if photo == blank or post == blank
+        continue
+      endif
+      if request.page_type == 'product' and item.id != product.id
+        continue
+      endif
+    -%}
+    <figure class="social-story" {{ block.shopify_attributes }}>
+      <a href="{{ post | escape }}" class="social-story__post" target="_blank" rel="noopener noreferrer">
+        <img src="{{ photo | image_url: width: 720 }}"
+          srcset="{{ photo | image_url: width: 360 }} 360w, {{ photo | image_url: width: 540 }} 540w, {{ photo | image_url: width: 840 }} 840w, {{ photo | image_url: width: 1080 }} 1080w"
+          sizes="(min-width: 990px) 25vw, (min-width: 640px) 44vw, 78vw"
+          width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async"
+          style="object-position: {{ photo.presentation.focal_point | default: 'center' }}"
+          alt="{{ photo.alt | escape }}">
+        <span>{% render 'icon', name: 'instagram', size: 18 %}{{ block.settings.handle | default: 'Instagram' | escape }}</span>
+      </a>
+      <figcaption>
+        {%- if block.settings.quote != blank -%}
+          <blockquote>{{ block.settings.quote | escape }}</blockquote>
+        {%- endif -%}
+        {%- if item != blank and request.page_type != 'product' -%}
+          <a class="link-arrow" href="{{ item.url }}">{{ item.title | escape }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>
+        {%- endif -%}
+      </figcaption>
+    </figure>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cards != blank or app_blocks.size > 0 or request.design_mode -%}
+  <section class="section community">
+    <div class="container">
+      <header class="section-header">
+        <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+        {%- if profile != blank -%}
+          <a class="link-arrow" href="{{ profile | escape }}" target="_blank" rel="noopener noreferrer">
+            {% render 'icon', name: 'instagram', size: 18 %} Instagram
+          </a>
+        {%- endif -%}
+      </header>
+      {%- for block in app_blocks -%}
+        {% render block %}
+      {%- endfor -%}
+      {%- if cards != blank -%}
+        <div class="community__grid">{{ cards }}</div>
+      {%- elsif request.design_mode and app_blocks.size == 0 -%}
+        <p>Add a photo and its Instagram post link. On a product page, choose the matching product.</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Instagram stories",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Worn <em>by you</em>" },
+    { "type": "url", "id": "profile", "label": "Instagram profile", "info": "Defaults to the Instagram link in Social media." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "post", "name": "Customer post",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Customer photo" },
+        { "type": "url", "id": "post", "label": "Original Instagram post" },
+        { "type": "text", "id": "handle", "label": "Instagram handle" },
+        { "type": "textarea", "id": "quote", "label": "Customer quote" },
+        { "type": "product", "id": "product", "label": "Product worn" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Instagram stories" }]
+}
+{% endschema %}

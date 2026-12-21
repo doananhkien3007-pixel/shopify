@@ -49,7 +49,7 @@
                   <source media="(max-width: 749px)" srcset="{{ 'video-frame-04-lace-bow-detail-portrait.jpg' | asset_url }}">
                   <img src="{{ 'video-frame-04-lace-bow-detail.jpg' | asset_url }}" width="1600" height="900" alt="" loading="{{ loading }}" fetchpriority="{{ priority }}">
                 {%- else -%}
-                  <img src="{{ 'riviera.webp' | asset_url }}" width="1902" height="827" alt="" loading="{{ loading }}" fetchpriority="{{ priority }}" style="--focal: 70% 0%; --mobile-focal: 76% 50%;">
+                  <img src="{{ 'video-frame-03-meadow-walk.jpg' | asset_url }}" width="1600" height="900" alt="" loading="{{ loading }}" fetchpriority="{{ priority }}" style="--focal: 70% 0%; --mobile-focal: 76% 50%;">
               {%- endcase -%}
             {%- endif -%}
           </picture>
@@ -126,7 +126,7 @@
         { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
         { "type": "checkbox", "id": "use_campaign_video", "label": "Play Golden Hour campaign film", "default": false },
         { "type": "select", "id": "artwork", "label": "Photo when no image is selected", "default": "garden", "options": [
-          { "value": "riviera", "label": "Riviera" },
+          { "value": "riviera", "label": "Meadow" },
           { "value": "garden", "label": "Lakeside" },
           { "value": "detail", "label": "Floral detail" }
         ] },

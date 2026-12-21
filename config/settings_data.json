@@ -49,7 +49,8 @@
     "color_sage": "#8D9C82",
     "color_rose": "#D6B4B6",
     "color_wood": "#826B55",
-    "use_garamond": true
+    "use_garamond": true,
+    "size_guide_chart": "<table><thead><tr><th scope=\"col\">Size</th><th scope=\"col\">US</th><th scope=\"col\">UK</th></tr></thead><tbody><tr><th scope=\"row\">XS</th><td>2</td><td>6</td></tr><tr><th scope=\"row\">S</th><td>4</td><td>8</td></tr><tr><th scope=\"row\">M</th><td>6</td><td>10</td></tr><tr><th scope=\"row\">L</th><td>8</td><td>12</td></tr><tr><th scope=\"row\">XL</th><td>10</td><td>14</td></tr></tbody></table>"
   },
   "presets": {
     "Elan": {
@@ -102,7 +103,8 @@
       "color_sage": "#8D9C82",
       "color_rose": "#D6B4B6",
       "color_wood": "#826B55",
-      "use_garamond": true
+      "use_garamond": true,
+      "size_guide_chart": "<table><thead><tr><th scope=\"col\">Size</th><th scope=\"col\">US</th><th scope=\"col\">UK</th></tr></thead><tbody><tr><th scope=\"row\">XS</th><td>2</td><td>6</td></tr><tr><th scope=\"row\">S</th><td>4</td><td>8</td></tr><tr><th scope=\"row\">M</th><td>6</td><td>10</td></tr><tr><th scope=\"row\">L</th><td>8</td><td>12</td></tr><tr><th scope=\"row\">XL</th><td>10</td><td>14</td></tr></tbody></table>"
     }
   }
 }

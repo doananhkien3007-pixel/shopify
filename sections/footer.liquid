@@ -1,4 +1,5 @@
 {%- liquid
+  assign guide_id = 'FooterGuide-' | append: section.id
   assign scheme = section.settings.color_scheme | default: 'dark'
   assign brand_text = section.settings.brand_text | default: shop.description
   if brand_text == blank
@@ -50,6 +51,7 @@
               <div class="site-footer__column" {{ block.shopify_attributes }}>
                 <h2 class="site-footer__heading">{{ block.settings.heading | escape }}</h2>
                 <ul class="site-footer__links" role="list">
+                  <li>{% render 'size-guide-trigger', guide_id: guide_id %}</li>
                   {%- if shop.shipping_policy.url != blank -%}
                     <li><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape }}</a></li>
                   {%- endif -%}
@@ -180,6 +182,9 @@
     {%- endif -%}
   </div>
 </footer>
+{%- if care_block -%}
+  {% render 'size-guide', guide_id: guide_id %}
+{%- endif -%}
 
 {% schema %}
 {

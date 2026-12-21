@@ -12,8 +12,8 @@
         "lake": {
           "type": "slide",
           "settings": {
-            "kicker": "The countryside collection",
-            "heading": "A country <em>romance</em>",
+            "kicker": "The English countryside",
+            "heading": "Meadow <em>romance</em>",
             "button_label": "Shop new arrivals",
             "artwork": "garden",
             "use_campaign_video": true,
@@ -43,9 +43,9 @@
         "layout": "grid",
         "color_scheme": "light",
         "eyebrow": "",
-        "heading": "The country <em>wardrobe</em>",
+        "heading": "The <em>edit</em>",
         "text": "",
-        "button_label": "Shop all pieces",
+        "button_label": "Shop all",
         "alignment": "left",
         "heading_tag": "h2",
         "collection": ""
@@ -55,9 +55,9 @@
       "type": "collection-list",
       "settings": {
         "eyebrow": "",
-        "heading": "Explore the <em>collection</em>",
+        "heading": "The <em>collections</em>",
         "text": "",
-        "alignment": "left",
+        "alignment": "center",
         "heading_tag": "h2",
         "columns": "3",
         "image_ratio": "portrait",
@@ -132,8 +132,8 @@
         "image_ratio": "square",
         "color_scheme": "light",
         "eyebrow": "Our story",
-        "heading": "Through the <em>garden gate</em>",
-        "text": "<p>The English countryside is our starting point. Think rambling roses, the faded lining of a vintage dress and an afternoon that stretches into evening. Élan brings that romance to the everyday wardrobe.</p>",
+        "heading": "A little <em>nostalgia</em>",
+        "text": "<p>A velvet ribbon, the scalloped edge of a collar, the last light on a meadow. Élan borrows little details from vintage English wardrobes and gives them a place in everyday dressing.</p>",
         "heading_tag": "h2",
         "button_label": "",
         "button_style": "secondary",
@@ -141,6 +141,12 @@
       },
       "blocks": {},
       "block_order": []
+    },
+    "instagram": {
+      "type": "instagram-stories",
+      "settings": {
+        "heading": "Worn <em>by you</em>"
+      }
     },
     "voucher": {
       "type": "voucher-signup",
@@ -155,6 +161,7 @@
     "collections",
     "look",
     "atelier",
+    "instagram",
     "voucher"
   ]
 }

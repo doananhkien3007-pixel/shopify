@@ -1,6 +1,6 @@
 {%- liquid
   assign scheme = section.settings.color_scheme | default: 'light'
-  assign photos = 'terrace.webp,alba.webp,portico.webp,livia.webp' | split: ','
+  assign photos = 'video-frame-01-wings-sky-portrait.jpg,video-frame-04-lace-bow-detail-portrait.jpg,video-frame-03-meadow-walk-portrait.jpg,video-frame-07-golden-hour-portrait.jpg' | split: ','
   assign layout = section.settings.layout | default: 'editorial'
   assign image_ratio = section.settings.image_ratio | default: 'portrait'
   assign products_per_look = section.settings.products_per_look | default: 3
@@ -62,7 +62,7 @@
                   decoding="async"
                 >
               {%- else -%}
-                <img src="{{ photos[mod] | asset_url }}" width="1122" height="1402" class="look-card__img" alt="" loading="{{ loading }}">
+                <img src="{{ photos[mod] | asset_url }}" width="720" height="900" class="look-card__img" alt="" loading="{{ loading }}">
               {%- endif -%}
               <span class="look-card__veil" aria-hidden="true"></span>
               <div class="look-card__caption">

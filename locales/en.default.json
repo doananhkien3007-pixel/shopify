@@ -119,6 +119,25 @@
       "zoom": "Zoom",
       "color": "Colour"
     },
+    "reviews": {
+      "write": "Write a review",
+      "rating": "Your rating",
+      "body": "How did it fit and feel?",
+      "size": "Size",
+      "note": "We read each review before publishing. Your email stays private.",
+      "submit": "Send review",
+      "success": "Thank you. Your review has been sent to our team."
+    },
+    "sizing": {
+      "conversion": "Approximate women’s size conversions. Check the fit notes for each piece.",
+      "measure": "How to measure",
+      "bust": "Bust",
+      "bust_help": "Measure around the fullest part of your bust, keeping the tape level.",
+      "waist": "Waist",
+      "waist_help": "Measure around your natural waist, just above your navel.",
+      "hips": "Hips",
+      "hips_help": "Stand with your feet together and measure the fullest part of your hips."
+    },
     "voucher": {
       "eyebrow": "First order",
       "heading": "A welcome offer",

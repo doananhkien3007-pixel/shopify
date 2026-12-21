@@ -382,6 +382,23 @@
     ]
   },
   {
+    "name": "Size guide",
+    "settings": [
+      {
+        "type": "page",
+        "id": "size_guide_page",
+        "label": "Shared size guide page",
+        "info": "Used in Quick view, product pages and the footer. Product-specific guides take priority."
+      },
+      {
+        "type": "html",
+        "id": "size_guide_chart",
+        "label": "Default size conversions",
+        "default": "<table><thead><tr><th scope=\"col\">Size</th><th scope=\"col\">US</th><th scope=\"col\">UK</th></tr></thead><tbody><tr><th scope=\"row\">XS</th><td>2</td><td>6</td></tr><tr><th scope=\"row\">S</th><td>4</td><td>8</td></tr><tr><th scope=\"row\">M</th><td>6</td><td>10</td></tr><tr><th scope=\"row\">L</th><td>8</td><td>12</td></tr><tr><th scope=\"row\">XL</th><td>10</td><td>14</td></tr></tbody></table>"
+      }
+    ]
+  },
+  {
     "name": "Cart",
     "settings": [
       {

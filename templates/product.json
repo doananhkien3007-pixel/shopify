@@ -45,7 +45,6 @@
             "eyebrow": "Fit & measurements",
             "heading": "Size guide",
             "description": "<p>Approximate women’s size conversions. Check the fit notes for each piece.</p>",
-            "chart": "<table><thead><tr><th scope=\"col\">Size</th><th scope=\"col\">US</th><th scope=\"col\">UK</th></tr></thead><tbody><tr><th scope=\"row\">XS</th><td>2</td><td>6</td></tr><tr><th scope=\"row\">S</th><td>4</td><td>8</td></tr><tr><th scope=\"row\">M</th><td>6</td><td>10</td></tr><tr><th scope=\"row\">L</th><td>8</td><td>12</td></tr><tr><th scope=\"row\">XL</th><td>10</td><td>14</td></tr></tbody></table>",
             "footnote": "<p>For help choosing a size, contact customer care with your measurements.</p>"
           }
         },
@@ -135,6 +134,19 @@
         "accordion_12"
       ]
     },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "heading": "Customer <em>reviews</em>",
+        "allow_submissions": true
+      }
+    },
+    "instagram": {
+      "type": "instagram-stories",
+      "settings": {
+        "heading": "Worn <em>by you</em>"
+      }
+    },
     "shop_the_look": {
       "type": "shop-the-look",
       "settings": {
@@ -197,6 +209,8 @@
   },
   "order": [
     "main",
+    "reviews",
+    "instagram",
     "shop_the_look",
     "complementary",
     "related",
