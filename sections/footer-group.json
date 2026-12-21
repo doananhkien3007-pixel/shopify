@@ -5,7 +5,7 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "color_scheme": "dark",
+        "color_scheme": "surface",
         "brand_text": "Considered pieces for a modern wardrobe — crafted in limited runs with natural fibres and timeless lines.",
         "show_social": true,
         "show_localization": true,

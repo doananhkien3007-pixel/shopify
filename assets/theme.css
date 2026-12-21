@@ -11833,3 +11833,133 @@ a.mega-promo:hover {
     transform: none !important;
   }
 }
+
+/* Light photographic banner hero */
+
+.hero-atelier--banner {
+  background: #f7f2ea;
+  color: #14110d;
+}
+
+.hero-atelier--banner::after {
+  opacity: 0.08;
+}
+
+.hero-atelier--banner .hero-atelier__banner-bg {
+  background: #f7f2ea;
+}
+
+.hero-atelier--banner .hero-atelier__eyebrow {
+  color: #6a5d50;
+}
+
+.hero-atelier--banner .hero-atelier__eyebrow::before {
+  background: linear-gradient(90deg, rgba(168, 112, 46, 0.12), #a8702e);
+}
+
+.hero-atelier--banner .hero-atelier__title {
+  color: #14110d;
+}
+
+.hero-atelier--banner .hero-atelier__title em {
+  color: #a8702e;
+  animation: none;
+}
+
+.hero-atelier--banner .hero-atelier__text {
+  color: #54473b;
+}
+
+.hero-atelier--banner .hero-atelier__tags {
+  color: #6a5d50;
+}
+
+.hero-atelier--banner .hero-atelier__tags li + li::before {
+  background: #a8702e;
+}
+
+.hero-atelier--banner .hero-atelier__cta.btn--light {
+  background: #14110d;
+  border-color: #14110d;
+  color: #fbf8f3;
+}
+
+.hero-atelier--banner .hero-atelier__cta.btn--light:hover {
+  background: transparent;
+  border-color: #14110d;
+  color: #14110d;
+}
+
+.hero-atelier--banner .hero-atelier__cta.btn--outline-light {
+  border-color: rgba(20, 17, 13, 0.45);
+  color: #14110d;
+}
+
+.hero-atelier--banner .hero-atelier__cta.btn--outline-light:hover {
+  background: #14110d;
+  border-color: #14110d;
+  color: #fbf8f3;
+}
+
+.hero-atelier--banner .hero-atelier__caption {
+  color: rgba(20, 17, 13, 0.52);
+}
+
+.hero-atelier--banner .hero-atelier__spark {
+  color: #a8702e;
+  text-shadow: none;
+}
+
+.hero-atelier--banner .hero-atelier__badge {
+  border-color: rgba(176, 122, 54, 0.55);
+}
+
+.hero-atelier--banner .hero-atelier__scroll {
+  color: rgba(20, 17, 13, 0.6);
+}
+
+.hero-atelier--banner .hero-atelier__scroll:hover {
+  color: #14110d;
+}
+
+.hero-atelier--banner .hero-atelier__scroll-line {
+  background: rgba(20, 17, 13, 0.18);
+}
+
+.hero-atelier--banner .hero-atelier__scroll-line::after {
+  background: #a8702e;
+}
+
+.hero-atelier--banner .hero-atelier__ticker {
+  border-top-color: rgba(20, 17, 13, 0.1);
+  background: rgba(251, 248, 243, 0.78);
+}
+
+.hero-atelier--banner .hero-atelier__ticker-item {
+  color: rgba(20, 17, 13, 0.68);
+}
+
+.hero-atelier--banner .hero-atelier__ticker-sep {
+  color: #a8702e;
+}
+
+.template-index .newsletter--surface .newsletter__title em,
+.template-index .newsletter--light .newsletter__title em {
+  color: #a8702e;
+}
+
+@media (max-width: 749px) {
+  .hero-atelier--banner .hero-atelier__banner-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(250, 247, 242, 0.1) 0%,
+      rgba(250, 247, 242, 0.58) 11%,
+      rgba(250, 247, 242, 0.93) 28%,
+      rgba(250, 247, 242, 0.97) 100%
+    );
+    pointer-events: none;
+  }
+}

@@ -7,7 +7,7 @@
         "show_video_mobile": false,
         "media_aspect": "portrait",
         "overlay_opacity": 35,
-        "text_color": "light",
+        "text_color": "dark",
         "height": "full",
         "content_position": "bottom-left",
         "heading_tag": "h1",
@@ -181,7 +181,7 @@
         "separator": "✦",
         "speed": 30,
         "direction": "left",
-        "color_scheme": "accent",
+        "color_scheme": "surface",
         "pause_on_hover": true
       }
     },
@@ -226,7 +226,7 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "color_scheme": "dark",
+        "color_scheme": "surface",
         "layout": "centered",
         "eyebrow": "Private access",
         "heading": "Join the <em>Elan</em> letter",

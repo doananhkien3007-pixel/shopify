@@ -45,7 +45,7 @@
         "separator": "✦",
         "speed": 26,
         "direction": "left",
-        "color_scheme": "accent",
+        "color_scheme": "surface",
         "pause_on_hover": true
       }
     },

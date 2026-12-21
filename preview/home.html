@@ -58,7 +58,7 @@
   #shopify-section-header .site-header {
     --header-bg: #FFFFFF;
     --header-text: #000000;
-    --header-transparent-text: #FFFFFF;
+    --header-transparent-text: #14110D;
     background: var(--header-bg);
     color: var(--header-text);
   }
@@ -71,7 +71,7 @@
   }
   #shopify-section-header.is-transparent .site-header {
     background: transparent;
-    color: #FFFFFF;
+    color: #14110D;
     border-bottom-color: transparent;
   }
   #shopify-section-header.is-transparent.is-scrolled { position: fixed; top: 0; }
@@ -84,7 +84,7 @@
 </head>
 <body class="template-index" data-cart-type="drawer">
 <div id="shopify-section-announcement" class="shopify-section">
-  <div class="announcement-bar announcement-bar--dark" data-announcement-bar data-rotate-speed="5000">
+  <div class="announcement-bar announcement-bar--surface" data-announcement-bar data-rotate-speed="5000">
     <div class="container announcement-bar__inner">
       <div class="announcement-bar__slides">
         <div class="announcement-bar__slide is-active" data-announcement-slide>
@@ -132,13 +132,13 @@
 
 <main id="MainContent" class="main-content" role="main">
   <!-- Hero -->
-  <section class="hero hero--atelier hero--full hero--text-light">
-    <div class="hero-atelier hero-atelier--video" data-hero-atelier style="--hero-ticker-duration: 38s; --hero-video-scrim: 0.62;">
-      <div class="hero-atelier__video-bg" aria-hidden="true">
-        <video class="hero-atelier__video" autoplay muted loop playsinline preload="metadata" poster="../assets/hero-atelier-video-poster.jpg">
-          <source src="video/hero-banner.mp4" type="video/mp4">
-        </video>
-        <span class="hero-atelier__video-scrim"></span>
+  <section class="hero hero--atelier hero--full hero--text-dark">
+    <div class="hero-atelier hero-atelier--video hero-atelier--banner" data-hero-atelier style="--hero-ticker-duration: 38s; --hero-video-scrim: 0.62;">
+      <div class="hero-atelier__video-bg hero-atelier__banner-bg" aria-hidden="true">
+        <picture class="hero-atelier__banner-picture">
+          <source media="(max-width: 749px)" srcset="../assets/banner-hero-mobile.jpg">
+          <img src="../assets/banner-hero.jpg" width="1920" height="1080" alt="" class="hero-atelier__banner-img" loading="eager" fetchpriority="high">
+        </picture>
       </div>
 
       <div class="container hero-atelier__inner">
@@ -469,7 +469,7 @@
   </section>
 
   <!-- Marquee -->
-  <section class="marquee marquee--dark">
+  <section class="marquee marquee--surface">
     <div class="marquee__track marquee__track--pause" style="--marquee-duration: 30s;">
       <div class="marquee__group">
         <span class="marquee__text">New season — crafted in limited runs</span>
@@ -672,7 +672,7 @@
   </section>
 
   <!-- Newsletter -->
-  <section class="section newsletter newsletter--dark newsletter--centered">
+  <section class="section newsletter newsletter--surface newsletter--centered">
     <div class="container">
       <div class="newsletter__inner">
         <div class="newsletter__content" data-reveal>

@@ -6,7 +6,7 @@
       "type": "announcement-bar",
       "settings": {
         "show_announcement": true,
-        "color_scheme": "dark",
+        "color_scheme": "surface",
         "rotate_speed": 5
       },
       "blocks": {
@@ -51,7 +51,7 @@
         "show_country": true,
         "background_color": "#FFFFFF",
         "text_color": "#000000",
-        "transparent_text_color": "#FFFFFF",
+        "transparent_text_color": "#14110D",
         "secondary_menu": ""
       },
       "blocks": {

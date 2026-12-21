@@ -157,7 +157,7 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "color_scheme": "dark",
+        "color_scheme": "surface",
         "layout": "centered",
         "eyebrow": "Private access",
         "heading": "Join the <em>Elan</em> letter",
