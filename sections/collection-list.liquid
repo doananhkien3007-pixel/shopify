@@ -3,6 +3,7 @@
   assign image_ratio = section.settings.image_ratio | default: 'portrait'
   assign scheme = section.settings.color_scheme | default: 'light'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign fallback_frames = 'video-frame-03-meadow-walk-portrait.jpg,video-frame-02-over-shoulder-portrait.jpg,video-frame-06-lakeside-wings-portrait.jpg,video-frame-07-golden-hour-portrait.jpg' | split: ','
 -%}
 <section class="section collection-list collection-list--{{ scheme }}">
   <div class="container">
@@ -32,6 +33,8 @@
           if forloop.index <= columns
             assign loading = 'eager'
           endif
+          assign frame_index = forloop.index0 | modulo: fallback_frames.size
+          assign fallback_frame = fallback_frames[frame_index]
         -%}
         <article
           class="collection-card"
@@ -49,6 +52,16 @@
                   width="{{ col_image.width }}"
                   height="{{ col_image.height }}"
                   alt="{{ col_image.alt | default: col_title | escape }}"
+                  class="collection-card__img"
+                  loading="{{ loading }}"
+                  decoding="async"
+                >
+              {%- elsif request.page_type == 'index' -%}
+                <img
+                  src="{{ fallback_frame | asset_url }}"
+                  width="720"
+                  height="900"
+                  alt="{{ col_title | escape }}"
                   class="collection-card__img"
                   loading="{{ loading }}"
                   decoding="async"

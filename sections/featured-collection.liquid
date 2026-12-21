@@ -56,7 +56,7 @@
     {%- else -%}
       <div class="product-grid product-grid--cols-{{ columns }}" data-reveal>
         {%- for i in (1..4) -%}
-          {% render 'product-card-placeholder' %}
+          {% render 'product-card-placeholder', index: forloop.index0 %}
         {%- endfor -%}
       </div>
     {%- endif -%}

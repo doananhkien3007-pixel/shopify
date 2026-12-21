@@ -8,6 +8,7 @@
   if journal == blank
     assign header_button_label = ''
   endif
+  assign fallback_journal_frames = 'video-frame-05-hand-in-hand-portrait.jpg,video-frame-07-golden-hour-portrait.jpg,video-frame-08-daisy-closeup-portrait.jpg' | split: ','
 -%}
 <section class="section featured-blog featured-blog--{{ scheme }}">
   <div class="container">
@@ -24,6 +25,8 @@
     {%- if journal != blank and journal.articles.size > 0 -%}
       <div class="journal-grid journal-grid--cols-{{ columns }}">
         {%- for article in journal.articles limit: 3 -%}
+          {%- assign journal_frame_index = forloop.index0 | modulo: fallback_journal_frames.size -%}
+          {%- assign fallback_journal_frame = fallback_journal_frames[journal_frame_index] -%}
           <article class="journal-card" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms;">
             <a href="{{ article.url }}" class="journal-card__media" tabindex="-1" aria-hidden="true">
               {%- if article.image != blank -%}
@@ -39,7 +42,15 @@
                   decoding="async"
                 >
               {%- else -%}
-                {{ 'hero-apparel-2' | placeholder_svg_tag: 'journal-card__placeholder' }}
+                <img
+                  src="{{ fallback_journal_frame | asset_url }}"
+                  width="720"
+                  height="900"
+                  alt="{{ article.title | escape }}"
+                  class="journal-card__img"
+                  loading="lazy"
+                  decoding="async"
+                >
               {%- endif -%}
               <span class="journal-card__index" aria-hidden="true">0{{ forloop.index }}</span>
             </a>
@@ -71,14 +82,45 @@
     {%- else -%}
       <div class="journal-grid journal-grid--cols-{{ columns }}">
         {%- for i in (1..3) -%}
+          {%- assign placeholder_frame_index = forloop.index0 | modulo: fallback_journal_frames.size -%}
+          {%- assign placeholder_frame = fallback_journal_frames[placeholder_frame_index] -%}
           <article class="journal-card journal-card--placeholder" data-reveal style="--reveal-delay: {{ forloop.index0 | times: 70 }}ms;">
             <div class="journal-card__media">
-              {{ 'hero-apparel-2' | placeholder_svg_tag: 'journal-card__placeholder' }}
+              <img
+                src="{{ placeholder_frame | asset_url }}"
+                width="720"
+                height="900"
+                alt=""
+                class="journal-card__img"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="journal-card__index" aria-hidden="true">0{{ forloop.index }}</span>
             </div>
             <div class="journal-card__content">
-              <div class="journal-card__meta"><span>Journal</span></div>
-              <h3 class="journal-card__title">A note from the atelier</h3>
-              <p class="journal-card__excerpt">Stories on craft, considered living and the people behind each collection.</p>
+              {%- case forloop.index -%}
+                {%- when 1 -%}
+                  <div class="journal-card__meta">
+                    <span>12 Nov 2025</span>
+                    <span class="journal-card__tag">Craft</span>
+                  </div>
+                  <h3 class="journal-card__title">In praise of the slow wardrobe</h3>
+                  <p class="journal-card__excerpt">Why fewer, better pieces are the quiet secret to getting dressed well every morning.</p>
+                {%- when 2 -%}
+                  <div class="journal-card__meta">
+                    <span>28 Oct 2025</span>
+                    <span class="journal-card__tag">Atelier</span>
+                  </div>
+                  <h3 class="journal-card__title">Inside the mill: where the silk begins</h3>
+                  <p class="journal-card__excerpt">A morning with the family-run weavers who turn raw mulberry silk into cloth with a life of its own.</p>
+                {%- else -%}
+                  <div class="journal-card__meta">
+                    <span>14 Oct 2025</span>
+                    <span class="journal-card__tag">Style</span>
+                  </div>
+                  <h3 class="journal-card__title">The art of layering for the in-between season</h3>
+                  <p class="journal-card__excerpt">Soft tailoring, fluid silhouettes and the considered extras that carry a look from day to evening.</p>
+              {%- endcase -%}
             </div>
           </article>
         {%- endfor -%}

@@ -25,6 +25,9 @@
   endfor
 
   assign custom_badge = product.metafields.custom.badge.value | strip
+  assign fallback_frames = 'video-frame-03-meadow-walk-portrait.jpg,video-frame-02-over-shoulder-portrait.jpg,video-frame-04-lace-bow-detail-portrait.jpg,video-frame-07-golden-hour-portrait.jpg' | split: ','
+  assign fallback_frame_index = product.id | modulo: fallback_frames.size
+  assign fallback_frame = fallback_frames[fallback_frame_index]
   assign is_new = false
   assign tags_down = product.tags | join: ',' | downcase | split: ','
   if tags_down contains 'new' or tags_down contains 'new in' or tags_down contains 'new-in'
@@ -60,7 +63,15 @@
           >
         {%- endif -%}
       {%- else -%}
-        {{ 'product-apparel-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+        <img
+          src="{{ fallback_frame | asset_url }}"
+          width="720"
+          height="900"
+          alt="{{ product.title | escape }}"
+          class="product-card__img product-card__img--primary"
+          loading="{{ image_loading }}"
+          decoding="async"
+        >
       {%- endif -%}
     </a>
 
