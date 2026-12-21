@@ -2,6 +2,7 @@
   assign scheme = section.settings.color_scheme | default: 'dark'
   assign layout = section.settings.layout | default: 'centered'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign newsletter_highlights = section.settings.highlights | split: ','
 -%}
 <section class="section newsletter newsletter--{{ scheme }} newsletter--{{ layout }}">
   <div class="container">
@@ -30,6 +31,17 @@
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="newsletter__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.highlights != blank -%}
+          <ul class="newsletter__highlights" role="list">
+            {%- for item in newsletter_highlights -%}
+              {%- assign highlight = item | strip -%}
+              {%- if highlight != blank -%}
+                <li>{{ highlight | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
         {%- endif -%}
 
         {%- form 'customer', class: 'newsletter-form newsletter-form--large' -%}
@@ -114,6 +126,12 @@
       "id": "text",
       "label": "Text",
       "default": "<p>Private previews, new arrivals and styling notes — delivered occasionally, never often.</p>"
+    },
+    {
+      "type": "text",
+      "id": "highlights",
+      "label": "Highlights (comma separated)",
+      "default": "Private previews, Early access, Styling notes"
     },
     {
       "type": "text",

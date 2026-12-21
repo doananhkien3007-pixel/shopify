@@ -359,6 +359,16 @@
         </div>
       {%- endif -%}
 
+      <button
+        type="button"
+        class="hero-atelier__scroll"
+        data-scroll-next
+        aria-label="{{ section.settings.scroll_label | default: 'Scroll to explore' | escape }}"
+      >
+        <span class="hero-atelier__scroll-label">{{ section.settings.scroll_label | default: 'Scroll to explore' | escape }}</span>
+        <span class="hero-atelier__scroll-line" aria-hidden="true"></span>
+      </button>
+
       <div class="hero-atelier__ticker" aria-hidden="true">
         <div class="hero-atelier__ticker-track">
           {%- for i in (1..16) -%}
@@ -565,6 +575,12 @@
       "step": 2,
       "unit": "s",
       "default": 38
+    },
+    {
+      "type": "text",
+      "id": "scroll_label",
+      "label": "Scroll cue label",
+      "default": "Scroll to explore"
     },
     {
       "type": "header",

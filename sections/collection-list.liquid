@@ -57,6 +57,7 @@
                 {{ 'hero-apparel-3' | placeholder_svg_tag: 'collection-card__placeholder' }}
               {%- endif -%}
               <span class="collection-card__veil" aria-hidden="true"></span>
+              <span class="collection-card__index" aria-hidden="true">0{{ forloop.index }}</span>
               <div class="collection-card__content">
                 <h3 class="collection-card__title">{{ col_title | escape }}</h3>
                 {%- if col_subtitle != blank -%}

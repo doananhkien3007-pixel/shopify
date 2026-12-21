@@ -5,6 +5,7 @@
   assign heading_tag = section.settings.heading_tag | default: 'h2'
   assign image = section.settings.image
   assign image_secondary = section.settings.image_2
+  assign stat_blocks = section.blocks | where: 'type', 'stat'
 -%}
 <section class="section editorial editorial--{{ scheme }} editorial--media-{{ media_position }}">
   <div class="container">
@@ -24,7 +25,15 @@
               decoding="async"
             >
           {%- else -%}
-            {{ 'hero-apparel-2' | placeholder_svg_tag: 'editorial__placeholder' }}
+            <img
+              src="{{ 'hero-atelier-primary.jpg' | asset_url }}"
+              width="1200"
+              height="1500"
+              alt="Élan atelier editorial — silk wrap midi dress"
+              class="editorial__img"
+              loading="lazy"
+              decoding="async"
+            >
           {%- endif -%}
         </div>
         {%- if image_secondary != blank -%}
@@ -35,6 +44,17 @@
               sizes="(min-width: 990px) 18vw, 36vw"
               width="{{ image_secondary.width }}"
               height="{{ image_secondary.height }}"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        {%- elsif image == blank and request.page_type == 'index' -%}
+          <div class="editorial__secondary" aria-hidden="true">
+            <img
+              src="{{ 'hero-atelier-detail.jpg' | asset_url }}"
+              width="1200"
+              height="1500"
               alt=""
               loading="lazy"
               decoding="async"
@@ -52,6 +72,16 @@
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="editorial__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if stat_blocks.size > 0 -%}
+          <ul class="editorial__stats" role="list">
+            {%- for block in stat_blocks -%}
+              <li class="editorial__stat" {{ block.shopify_attributes }}>
+                <span class="editorial__stat-value">{{ block.settings.value | escape }}</span>
+                <span class="editorial__stat-label">{{ block.settings.label | escape }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
         {%- endif -%}
         {%- if section.settings.button_label != blank or section.settings.button2_label != blank -%}
           <div class="editorial__actions">
@@ -197,6 +227,27 @@
       "default": "secondary"
     }
   ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "12"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Family-run ateliers"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
   "presets": [
     {
       "name": "Image with text"

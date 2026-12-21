@@ -40,13 +40,17 @@
   >
     <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
-    {% sections 'header-group' %}
+    {%- unless template.suffix == 'checkout' -%}
+      {% sections 'header-group' %}
+    {%- endunless -%}
 
     <main id="MainContent" class="main-content" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
-    {% sections 'footer-group' %}
+    {%- unless template.suffix == 'checkout' -%}
+      {% sections 'footer-group' %}
+    {%- endunless -%}
 
     {% section 'cart-drawer' %}
 
@@ -54,6 +58,10 @@
     {% render 'quick-view-modal' %}
     {% render 'zoom-modal' %}
     {% render 'toast' %}
+
+    <button type="button" class="back-to-top" data-back-to-top aria-label="{{ 'general.accessibility.back_to_top' | t }}">
+      {% render 'icon', name: 'arrow-right', size: 18 %}
+    </button>
 
     <script type="application/json" id="ElanStrings">
       {
@@ -69,7 +77,10 @@
         "linkCopied": {{ 'general.blog.link_copied' | t | json }},
         "copyLink": {{ 'general.blog.copy_link' | t | json }},
         "noResults": {{ 'general.search.no_results' | t | json }},
-        "confirmDelete": {{ 'general.account.confirm_delete' | t | json }}
+        "confirmDelete": {{ 'general.account.confirm_delete' | t | json }},
+        "checkoutError": {{ 'general.checkout.error' | t | json }},
+        "checkoutSaving": {{ 'general.checkout.saving' | t | json }},
+        "checkoutDiscountRequired": {{ 'general.checkout.discount_required' | t | json }}
       }
     </script>
   </body>

@@ -41,6 +41,7 @@
               {%- else -%}
                 {{ 'hero-apparel-2' | placeholder_svg_tag: 'journal-card__placeholder' }}
               {%- endif -%}
+              <span class="journal-card__index" aria-hidden="true">0{{ forloop.index }}</span>
             </a>
             <div class="journal-card__content">
               <div class="journal-card__meta">

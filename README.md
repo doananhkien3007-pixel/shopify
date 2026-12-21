@@ -58,6 +58,7 @@ All tokens are editable in **Theme settings** ( colours, typography, sizes, spac
 | Lookbook | `templates/page.lookbook.json` | Page hero, shoppable look, marquee, editorial lookbook grid |
 | Search | `templates/search.json` | Search form, mixed results, empty state, popular searches, recently viewed |
 | Cart | `templates/cart.json` | AJAX cart page, free-shipping progress, notes, summary, cross-sell, recently viewed |
+| Checkout | `templates/page.checkout.json` | Branded information step: contact, delivery, recommended size advisor, order summary, influencer reviews. Saves details as cart attributes and hands off to Shopify's secure hosted checkout for payment. Header/footer groups are hidden when template suffix is `checkout`. |
 | Customer account | `templates/customers/*.liquid` | Login, register, account dashboard, order detail, addresses (edit/add/delete), reset password, activate account |
 | About | `templates/page.about.json` | Split hero, story, stats, craft, process, featured pieces, newsletter |
 | Contact | `templates/page.contact.json` | Contact hero, form + client-care details, FAQ |
@@ -76,6 +77,7 @@ All tokens are editable in **Theme settings** ( colours, typography, sizes, spac
    - `faq` → `page.faq`
    - `shipping-returns` → `page.shipping-returns`
    - `lookbook` → `page.lookbook`
+   - `checkout` → `page.checkout` (Shopify's hosted `/checkout` payment page cannot be replaced by theme code; this template is the branded pre-checkout step and redirects customers to Shopify's secure checkout to pay.)
 3. Add links to these pages in **Navigation** (`main-menu`, `footer`). Until a page exists, the theme falls back to built-in page links where possible.
 
 ---

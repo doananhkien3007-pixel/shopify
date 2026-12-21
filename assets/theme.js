@@ -1962,6 +1962,438 @@
   }
 
   /* ------------------------------------------------------------------------
+     Checkout page (information step, size advisor, reviews)
+     ------------------------------------------------------------------------ */
+
+  function initCheckout() {
+    const page = $('[data-checkout-page]');
+    if (!page) return;
+
+    const form = $('[data-checkout-form]', page);
+    const steps = $$('[data-checkout-step]', page);
+    const isPreview = page.hasAttribute('data-checkout-preview');
+    const reduce = reduceMotion.matches;
+
+    function formatMoney(cents) {
+      const value = (cents / 100).toLocaleString('en-GB', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      return '£' + value;
+    }
+
+    function updateProgress(step) {
+      const progress = $$('[data-progress-step]', page);
+      if (!progress.length || !step) return;
+      const stepName = step.dataset.step || '';
+      const currentKey = stepName === 'payment' ? 'payment' : 'details';
+      const order = ['bag', 'details', 'payment'];
+      const currentPos = order.indexOf(currentKey);
+      progress.forEach(function (item) {
+        const name = item.dataset.progressStep;
+        if (name === 'bag') return;
+        const pos = order.indexOf(name);
+        item.classList.toggle('is-current', pos === currentPos);
+        item.classList.toggle('is-complete', pos < currentPos);
+      });
+    }
+
+    function openStep(step, options) {
+      if (!step) return;
+      const opts = options || {};
+      steps.forEach(function (other) {
+        const isOpen = other === step;
+        other.classList.toggle('is-open', isOpen);
+        const toggle = $('[data-step-toggle]', other);
+        if (toggle) toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      updateProgress(step);
+      if (opts.scroll) {
+        window.requestAnimationFrame(function () {
+          step.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        });
+      }
+    }
+
+    function validateStep(step) {
+      if (!step) return true;
+      const fields = $$('input[required], select[required], textarea[required]', step);
+      let firstInvalid = null;
+      fields.forEach(function (field) {
+        const panel = field.closest('[data-payment-panel]');
+        if (panel && !panel.classList.contains('is-active')) return;
+        if (field.type === 'radio') {
+          const group = $$('input[type="radio"][name="' + field.name + '"]', step);
+          const valid = group.some(function (radio) {
+            return radio.checked;
+          });
+          if (!valid && !firstInvalid) firstInvalid = field;
+          return;
+        }
+        if (!field.checkValidity()) {
+          field.setAttribute('aria-invalid', 'true');
+          if (!firstInvalid) firstInvalid = field;
+        } else {
+          field.removeAttribute('aria-invalid');
+        }
+      });
+      if (firstInvalid) {
+        if (firstInvalid.type !== 'radio' && typeof firstInvalid.focus === 'function') {
+          firstInvalid.focus();
+          if (typeof firstInvalid.reportValidity === 'function') firstInvalid.reportValidity();
+        }
+        return false;
+      }
+      return true;
+    }
+
+    function markComplete(step) {
+      step.classList.add('is-complete');
+      const hint = $('[data-step-hint]', step);
+      if (!hint) return;
+      const stepName = step.dataset.step;
+      if (stepName === 'contact') {
+        const email = $('[name="email"]', step);
+        hint.textContent = email ? email.value.trim() : '';
+      } else if (stepName === 'delivery') {
+        const address = $('[name="address1"]', step);
+        const city = $('[name="city"]', step);
+        const country = $('[name="country"]', step);
+        const parts = [];
+        if (address && address.value.trim()) parts.push(address.value.trim());
+        if (city && city.value.trim()) parts.push(city.value.trim());
+        if (country && country.value) parts.push(country.value);
+        hint.textContent = parts.join(', ');
+      }
+    }
+
+    steps.forEach(function (step) {
+      const toggle = $('[data-step-toggle]', step);
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          if (step.classList.contains('is-open')) {
+            step.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+          } else {
+            openStep(step);
+          }
+        });
+      }
+      const nextButton = $('[data-step-next]', step);
+      if (nextButton) {
+        nextButton.addEventListener('click', function () {
+          if (!validateStep(step)) return;
+          markComplete(step);
+          const index = steps.indexOf(step);
+          const nextStep = steps[index + 1];
+          if (nextStep) openStep(nextStep, { scroll: true });
+        });
+      }
+    });
+
+    if (form) {
+      form.addEventListener('input', function (event) {
+        const target = event.target;
+        if (target instanceof Element && target.hasAttribute('aria-invalid')) {
+          target.removeAttribute('aria-invalid');
+        }
+      });
+    }
+
+    /* Radio card selection */
+    $$('.checkout-option input[type="radio"]', page).forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        $$('input[type="radio"][name="' + radio.name + '"]', page).forEach(function (other) {
+          const label = other.closest('.checkout-option');
+          if (label) label.classList.toggle('is-selected', other.checked);
+        });
+      });
+    });
+
+    /* Mobile order summary toggle */
+    const summary = $('[data-checkout-summary]', page);
+    const summaryToggle = $('[data-summary-toggle]', page);
+    if (summary && summaryToggle) {
+      summaryToggle.addEventListener('click', function () {
+        const isOpen = summary.classList.toggle('is-open');
+        summaryToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+
+    /* Preview-only cart calculations */
+    let previewSubtotal = 0;
+    if (isPreview) {
+      const subtotalEl = $('[data-checkout-subtotal]', page);
+      previewSubtotal = subtotalEl ? parseInt(subtotalEl.dataset.cents || '0', 10) || 0 : 0;
+    }
+    let previewDiscountRate = 0;
+    let previewDiscountCode = '';
+    let previewShipping = 0;
+
+    function updatePreviewTotals() {
+      if (!isPreview) return;
+      const shippingEl = $('[data-checkout-shipping]', page);
+      const discountRow = $('[data-checkout-discount-row]', page);
+      const discountAmountEl = $('[data-checkout-discount-amount]', page);
+      const discountLabelEl = $('[data-checkout-discount-label]', page);
+      const totalEls = $$('[data-checkout-total]', page);
+      const discountCents = Math.round(previewSubtotal * previewDiscountRate);
+      const totalCents = Math.max(0, previewSubtotal - discountCents + previewShipping);
+      if (shippingEl) {
+        shippingEl.textContent =
+          previewShipping > 0 ? formatMoney(previewShipping) : shippingEl.dataset.freeLabel || 'Complimentary';
+      }
+      if (discountRow) discountRow.hidden = discountCents <= 0;
+      if (discountAmountEl) discountAmountEl.textContent = '−' + formatMoney(discountCents);
+      if (discountLabelEl) {
+        discountLabelEl.textContent = previewDiscountCode ? 'Discount (' + previewDiscountCode + ')' : 'Discount';
+      }
+      totalEls.forEach(function (el) {
+        el.textContent = formatMoney(totalCents);
+      });
+    }
+
+    $$('[data-delivery-option]', page).forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        previewShipping = parseInt(radio.dataset.deliveryPrice || '0', 10) || 0;
+        updatePreviewTotals();
+      });
+    });
+
+    /* Payment method tabs (preview) */
+    $$('[data-payment-method]', page).forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        $$('[data-payment-panel]', page).forEach(function (panel) {
+          panel.classList.toggle('is-active', panel.dataset.paymentPanel === radio.value);
+        });
+      });
+    });
+
+    /* Card field formatting (preview) */
+    $$('[data-card-number]', page).forEach(function (input) {
+      input.addEventListener('input', function () {
+        const digits = input.value.replace(/\D/g, '').slice(0, 19);
+        const groups = digits.match(/.{1,4}/g);
+        input.value = groups ? groups.join(' ') : '';
+      });
+    });
+    $$('[data-card-expiry]', page).forEach(function (input) {
+      input.addEventListener('input', function () {
+        const digits = input.value.replace(/\D/g, '').slice(0, 4);
+        input.value = digits.length > 2 ? digits.slice(0, 2) + ' / ' + digits.slice(2) : digits;
+      });
+    });
+    $$('[data-card-cvc]', page).forEach(function (input) {
+      input.addEventListener('input', function () {
+        input.value = input.value.replace(/\D/g, '').slice(0, 4);
+      });
+    });
+
+    /* Discount code */
+    const discountForm = $('[data-checkout-discount-form]', page);
+    if (discountForm) {
+      const discountInput = $('[data-checkout-discount-input]', discountForm);
+      const discountMessage = $('[data-checkout-discount-message]', page);
+      function setDiscountMessage(message, isError) {
+        if (!discountMessage) return;
+        discountMessage.textContent = message;
+        discountMessage.classList.toggle('is-error', Boolean(isError));
+        discountMessage.hidden = !message;
+      }
+      discountForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const code = discountInput ? discountInput.value.trim() : '';
+        if (!code) {
+          setDiscountMessage(strings.checkoutDiscountRequired || 'Enter a discount code.', true);
+          return;
+        }
+        if (isPreview) {
+          const normalized = code.toUpperCase();
+          if (normalized === 'ELAN10') {
+            previewDiscountRate = 0.1;
+            previewDiscountCode = 'ELAN10';
+            if (discountInput) discountInput.value = 'ELAN10';
+            setDiscountMessage('ELAN10 applied — 10% off your order.', false);
+          } else {
+            previewDiscountRate = 0;
+            previewDiscountCode = '';
+            setDiscountMessage("That code isn't valid. Try ELAN10.", true);
+          }
+          updatePreviewTotals();
+          return;
+        }
+        const redirect = window.location.pathname + window.location.search;
+        window.location.href =
+          window.location.origin + '/discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(redirect);
+      });
+    }
+
+    /* Recommended size advisor */
+    const fit = $('[data-checkout-fit]', page);
+    if (fit) {
+      const fitToggle = $('[data-fit-toggle]', fit);
+      const fitPanel = $('[data-fit-panel]', fit);
+      const fitForm = $('[data-fit-form]', fit);
+      const fitSize = $('[data-fit-size]', fit);
+      const fitMeta = $('[data-fit-meta]', fit);
+      const fitLabel = fitToggle ? $('[data-fit-toggle-label]', fitToggle) : null;
+      const adjustLabel = fitLabel ? fitLabel.textContent : 'Adjust';
+
+      if (fitToggle && fitPanel) {
+        fitToggle.addEventListener('click', function () {
+          const willOpen = fitPanel.hidden;
+          fitPanel.hidden = !willOpen;
+          fitToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (fitLabel) fitLabel.textContent = willOpen ? 'Close' : adjustLabel;
+        });
+      }
+
+      function recommendSize(height, preference) {
+        const sizes = ['XS', 'S', 'M', 'L', 'XL'];
+        let index;
+        if (height < 160) index = 0;
+        else if (height <= 170) index = 1;
+        else if (height <= 177) index = 2;
+        else if (height <= 184) index = 3;
+        else index = 4;
+        if (preference === 'relaxed' && index < sizes.length - 1) index += 1;
+        return sizes[index];
+      }
+
+      if (fitForm) {
+        fitForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          const heightInput = $('[data-fit-height]', fitForm);
+          const preferenceSelect = $('[data-fit-preference]', fitForm);
+          let height = parseInt(heightInput ? heightInput.value : '168', 10);
+          if (!height || height < 140) height = 140;
+          if (height > 210) height = 210;
+          if (heightInput) heightInput.value = String(height);
+          const preference = preferenceSelect ? preferenceSelect.value : 'true';
+          let preferenceLabel = preference;
+          if (preferenceSelect && preferenceSelect.options[preferenceSelect.selectedIndex]) {
+            const selectedOption = preferenceSelect.options[preferenceSelect.selectedIndex];
+            preferenceLabel = (selectedOption.dataset.fitLabel || selectedOption.textContent).trim();
+          }
+          const size = recommendSize(height, preference);
+          if (fitSize) fitSize.textContent = size;
+          if (fitMeta) {
+            const template = fit.dataset.fitMetaTemplate || 'Based on {height} cm, {fit} fit';
+            fitMeta.textContent =
+              '· ' + template.replace('{height}', String(height)).replace('{fit}', preferenceLabel.toLowerCase());
+          }
+          if (fitPanel && fitToggle) {
+            fitPanel.hidden = true;
+            fitToggle.setAttribute('aria-expanded', 'false');
+            if (fitLabel) fitLabel.textContent = adjustLabel;
+          }
+        });
+      }
+    }
+
+    /* Submit */
+    if (form) {
+      const submitButton = $('[data-checkout-submit]', form);
+      const submitLabel = $('[data-checkout-submit-label]', form);
+      const initialSubmitLabel = submitLabel ? submitLabel.textContent : '';
+      const errorBox = $('[data-checkout-error]', page);
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        for (let i = 0; i < steps.length; i += 1) {
+          if (!validateStep(steps[i])) {
+            openStep(steps[i], { scroll: true });
+            return;
+          }
+        }
+
+        if (isPreview) {
+          const successNote = $('[data-checkout-success]', page);
+          if (successNote) {
+            successNote.textContent =
+              'Preview mode — validation passed. Connect this template to Shopify checkout to accept payment.';
+            successNote.hidden = false;
+            successNote.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        if (errorBox) errorBox.hidden = true;
+        if (submitButton) submitButton.disabled = true;
+        if (submitLabel) submitLabel.textContent = strings.checkoutSaving || 'Redirecting to secure payment…';
+
+        const attributes = {};
+        $$('[data-cart-attribute]', form).forEach(function (field) {
+          const key = field.dataset.cartAttribute;
+          if (!key) return;
+          if (field.type === 'radio') {
+            if (field.checked) attributes[key] = field.value;
+            return;
+          }
+          if (field.type === 'checkbox') {
+            attributes[key] = field.checked ? 'Yes' : 'No';
+            return;
+          }
+          const value = field.value.trim();
+          if (value) attributes[key] = value;
+        });
+
+        try {
+          const response = await fetch(cartUpdateUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ attributes: attributes }),
+          });
+          if (!response.ok) throw new Error('Cart update failed');
+          window.location.href = rootUrl + 'checkout';
+        } catch (error) {
+          if (errorBox) {
+            errorBox.textContent = strings.checkoutError || "We couldn't save your details. Please try again.";
+            errorBox.hidden = false;
+          }
+          if (submitButton) submitButton.disabled = false;
+          if (submitLabel) submitLabel.textContent = initialSubmitLabel;
+        }
+      });
+    }
+
+    if (isPreview) updatePreviewTotals();
+  }
+
+  /* ------------------------------------------------------------------------
+     Homepage helpers — scroll cue & back to top
+     ------------------------------------------------------------------------ */
+
+  function initScrollNext() {
+    $$('[data-scroll-next]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const section = button.closest('section');
+        const target = section ? section.nextElementSibling : null;
+        if (!target) return;
+        target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  function initBackToTop() {
+    const button = $('[data-back-to-top]');
+    if (!button) return;
+
+    function updateVisibility() {
+      button.classList.toggle('is-visible', window.scrollY > 640);
+    }
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    button.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
 
@@ -1970,12 +2402,15 @@
     safe('toast', initToast);
     safe('dialog backdrops', initDialogBackdrops);
     safe('hero atelier', initHeroAtelier);
+    safe('scroll next', initScrollNext);
+    safe('back to top', initBackToTop);
     safe('announcement', initAnnouncement);
     safe('header', initHeader);
     safe('localization', initLocalization);
     safe('address countries', initAddressCountries);
     safe('search', initSearch);
     safe('cart', initCart);
+    safe('checkout', initCheckout);
     safe('products', initAllProducts);
     safe('product submit', initProductSubmit);
     safe('quick view', initQuickView);

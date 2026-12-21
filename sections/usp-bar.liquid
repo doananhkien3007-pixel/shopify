@@ -5,11 +5,15 @@
   <div class="container">
     <ul class="usp-bar__list" role="list">
       {%- for block in section.blocks -%}
+        {%- assign item_icon = block.settings.icon | default: 'sparkle' -%}
         <li class="usp-bar__item" {{ block.shopify_attributes }}>
-          <span class="usp-bar__title">{{ block.settings.title | escape }}</span>
-          {%- if block.settings.text != blank -%}
-            <span class="usp-bar__text">{{ block.settings.text | escape }}</span>
-          {%- endif -%}
+          <span class="usp-bar__icon" aria-hidden="true">{% render 'icon', name: item_icon, size: 19 %}</span>
+          <span class="usp-bar__body">
+            <span class="usp-bar__title">{{ block.settings.title | escape }}</span>
+            {%- if block.settings.text != blank -%}
+              <span class="usp-bar__text">{{ block.settings.text | escape }}</span>
+            {%- endif -%}
+          </span>
         </li>
       {%- endfor -%}
     </ul>
@@ -39,6 +43,21 @@
       "name": "Highlight",
       "settings": [
         {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Delivery truck" },
+            { "value": "return", "label": "Returns arrow" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "lock", "label": "Secure lock" },
+            { "value": "sparkle", "label": "Sparkle" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "truck"
+        },
+        {
           "type": "text",
           "id": "title",
           "label": "Title",
@@ -58,9 +77,9 @@
     {
       "name": "Service highlights",
       "blocks": [
-        { "type": "item" },
-        { "type": "item", "settings": { "title": "30-day returns", "text": "Complimentary returns within 30 days" } },
-        { "type": "item", "settings": { "title": "Considered craft", "text": "Natural fibres, made in limited runs" } }
+        { "type": "item", "settings": { "icon": "truck" } },
+        { "type": "item", "settings": { "icon": "return", "title": "30-day returns", "text": "Complimentary returns within 30 days" } },
+        { "type": "item", "settings": { "icon": "leaf", "title": "Considered craft", "text": "Natural fibres, made in limited runs" } }
       ]
     }
   ]

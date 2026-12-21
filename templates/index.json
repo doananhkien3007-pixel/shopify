@@ -37,6 +37,7 @@
         "item_1": {
           "type": "item",
           "settings": {
+            "icon": "truck",
             "title": "Complimentary shipping",
             "text": "On all orders over £200"
           }
@@ -44,6 +45,7 @@
         "item_2": {
           "type": "item",
           "settings": {
+            "icon": "return",
             "title": "30-day returns",
             "text": "Complimentary returns within 30 days"
           }
@@ -51,6 +53,7 @@
         "item_3": {
           "type": "item",
           "settings": {
+            "icon": "leaf",
             "title": "Considered craft",
             "text": "Natural fibres, made in limited runs"
           }
@@ -67,6 +70,7 @@
       "settings": {
         "eyebrow": "Explore",
         "heading": "Shop by <em>edit</em>",
+        "text": "<p>Three considered edits, curated by the atelier.</p>",
         "alignment": "left",
         "heading_tag": "h2",
         "columns": "3",
@@ -118,6 +122,7 @@
         "color_scheme": "light",
         "eyebrow": "New arrivals",
         "heading": "The latest <em>arrivals</em>",
+        "text": "<p>Fluid silks, soft tailoring and pieces made to be worn on repeat.</p>",
         "button_label": "View all pieces",
         "alignment": "left",
         "heading_tag": "h2",
@@ -137,7 +142,35 @@
         "button_label": "Explore the collection",
         "button_style": "secondary",
         "button2_style": "secondary"
-      }
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "12",
+            "label": "Family-run ateliers"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "Natural fibres"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "120",
+            "label": "Pieces per limited run"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3"
+      ]
     },
     "marquee": {
       "type": "marquee",
@@ -168,7 +201,8 @@
         "show_numbers": true,
         "show_product_list": true,
         "hide_if_empty": true,
-        "collection": "all"
+        "collection": "all",
+        "button_label": "Explore the collection"
       }
     },
     "journal": {
@@ -176,6 +210,7 @@
       "settings": {
         "eyebrow": "The journal",
         "heading": "Notes on <em>craft & living</em>",
+        "text": "<p>Considered reading on cloth, craft and the slower rhythms of getting dressed.</p>",
         "button_label": "All stories",
         "show_excerpt": true,
         "show_date": true,
@@ -194,6 +229,7 @@
         "eyebrow": "Private access",
         "heading": "Join the <em>Elan</em> letter",
         "text": "<p>Private previews, new arrivals and styling notes — delivered occasionally, never often.</p>",
+        "highlights": "Private previews, Early access, Styling notes",
         "button_label": "Subscribe",
         "note": "<p>By subscribing you agree to our Privacy Policy. Unsubscribe at any time.</p>",
         "heading_tag": "h2"
