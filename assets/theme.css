@@ -10234,6 +10234,32 @@ a.mega-promo:hover {
   text-align: center;
 }
 
+.checkout-direct-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  align-self: center;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid currentColor;
+  color: var(--color-muted);
+  font-family: var(--font-subheading--family);
+  font-size: 0.62rem;
+  font-weight: var(--font-subheading--weight);
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  transition:
+    color var(--dur-fast) var(--ease),
+    gap var(--dur) var(--ease-out);
+}
+
+.checkout-direct-link:hover {
+  gap: 0.75rem;
+  color: var(--color-text);
+}
+
 /* Order summary */
 
 .checkout-summary {

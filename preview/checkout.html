@@ -309,87 +309,37 @@
             </button>
             <div class="checkout-step__panel" id="CheckoutStepPayment" data-step-panel>
               <div class="checkout-step__content">
-                <div class="checkout-payment">
-                  <p class="checkout-step__subheading" style="margin-top:0;padding-top:0;border-top:0;">Payment method</p>
-                  <div class="checkout-options" role="radiogroup" aria-label="Payment method">
-                    <label class="checkout-option is-selected">
-                      <input type="radio" name="payment_method" value="card" data-payment-method checked>
-                      <span class="checkout-option__control" aria-hidden="true"></span>
-                      <span class="checkout-option__body">
-                        <span class="checkout-option__label">Credit / debit card</span>
-                      </span>
-                      <span class="checkout-brands" aria-hidden="true">
-                        <span class="checkout-brand">Visa</span>
-                        <span class="checkout-brand">MC</span>
-                        <span class="checkout-brand">Amex</span>
-                      </span>
-                    </label>
-                    <label class="checkout-option">
-                      <input type="radio" name="payment_method" value="paypal" data-payment-method>
-                      <span class="checkout-option__control" aria-hidden="true"></span>
-                      <span class="checkout-option__body">
-                        <span class="checkout-option__label">PayPal</span>
-                      </span>
-                      <span class="checkout-brands" aria-hidden="true">
-                        <span class="checkout-brand">PayPal</span>
-                      </span>
-                    </label>
-                    <label class="checkout-option">
-                      <input type="radio" name="payment_method" value="klarna" data-payment-method>
-                      <span class="checkout-option__control" aria-hidden="true"></span>
-                      <span class="checkout-option__body">
-                        <span class="checkout-option__label">Klarna</span>
-                        <span class="checkout-option__text">Pay in 3 interest-free instalments</span>
-                      </span>
-                      <span class="checkout-brands" aria-hidden="true">
-                        <span class="checkout-brand">Klarna</span>
-                      </span>
-                    </label>
+                <p class="checkout-step__subheading" style="margin-top:0;padding-top:0;border-top:0;">Payment method</p>
+                <div class="checkout-accepted">
+                  <div class="checkout-accepted__icons" aria-label="Accepted payment methods">
+                    <span class="checkout-brands" aria-hidden="true">
+                      <span class="checkout-brand">Visa</span>
+                      <span class="checkout-brand">MC</span>
+                      <span class="checkout-brand">Amex</span>
+                      <span class="checkout-brand">PayPal</span>
+                      <span class="checkout-brand">Shop Pay</span>
+                      <span class="checkout-brand">Apple Pay</span>
+                    </span>
                   </div>
-
-                  <div class="checkout-payment__panel is-active" data-payment-panel="card">
-                    <div class="field">
-                      <label class="field__label" for="CheckoutCardNumber">Card number</label>
-                      <input type="text" id="CheckoutCardNumber" class="field__input" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" data-card-number>
-                    </div>
-                    <div class="checkout-form__row">
-                      <div class="field">
-                        <label class="field__label" for="CheckoutCardExpiry">Expiry date</label>
-                        <input type="text" id="CheckoutCardExpiry" class="field__input" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" data-card-expiry>
-                      </div>
-                      <div class="field">
-                        <label class="field__label" for="CheckoutCardCvc">Security code</label>
-                        <input type="text" id="CheckoutCardCvc" class="field__input" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" data-card-cvc>
-                      </div>
-                    </div>
-                    <div class="field">
-                      <label class="field__label" for="CheckoutCardName">Name on card</label>
-                      <input type="text" id="CheckoutCardName" class="field__input" autocomplete="cc-name" placeholder="Camille Moreau">
-                    </div>
-                    <label class="checkbox-field" for="CheckoutBillingSame">
-                      <input type="checkbox" id="CheckoutBillingSame" checked>
-                      <span>Billing address same as delivery</span>
-                    </label>
-                  </div>
-
-                  <div class="checkout-payment__panel" data-payment-panel="paypal">
-                    <p>You'll be redirected to PayPal to complete your purchase securely.</p>
-                  </div>
-
-                  <div class="checkout-payment__panel" data-payment-panel="klarna">
-                    <p>Split your purchase into three interest-free payments. You'll complete your application with Klarna before payment.</p>
-                  </div>
+                  <p class="checkout-accepted__note">
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+                    <span>Payment is completed securely on Shopify's checkout with Shopify Payments, Shop Pay, PayPal or your preferred method. You'll review shipping, taxes and payment before placing your order.</span>
+                  </p>
                 </div>
 
                 <div class="checkout-step__actions checkout-step__actions--full">
                   <button type="submit" class="btn btn--primary btn--large btn--full" data-checkout-submit>
-                    <span data-checkout-submit-label>Complete order</span>
+                    <span data-checkout-submit-label>Continue to secure payment</span>
                     <span class="btn__price" data-checkout-total>£491.00</span>
                   </button>
                   <p class="checkout-secure-note">
                     <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-                    <span>Secure checkout · Taxes and duties confirmed before payment</span>
+                    <span>Secure checkout powered by Shopify · Taxes and duties confirmed before payment</span>
                   </p>
+                  <a href="#" class="checkout-direct-link" data-checkout-direct-link>
+                    <span>Or continue directly to Shopify secure checkout</span>
+                    <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+                  </a>
                   <div class="form-message form-message--success checkout-preview-note" data-checkout-success role="status" hidden></div>
                 </div>
               </div>

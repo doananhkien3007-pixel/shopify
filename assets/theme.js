@@ -2314,7 +2314,7 @@
           const successNote = $('[data-checkout-success]', page);
           if (successNote) {
             successNote.textContent =
-              'Preview mode — validation passed. Connect this template to Shopify checkout to accept payment.';
+              'Preview mode — validation passed. On the live Shopify store this button opens Shopify\'s secure checkout for payment.';
             successNote.hidden = false;
             successNote.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
           }
@@ -2341,6 +2341,8 @@
           if (value) attributes[key] = value;
         });
 
+        const checkoutUrl = form.dataset.checkoutUrl || rootUrl + 'checkout';
+
         try {
           const response = await fetch(cartUpdateUrl, {
             method: 'POST',
@@ -2348,7 +2350,7 @@
             body: JSON.stringify({ attributes: attributes }),
           });
           if (!response.ok) throw new Error('Cart update failed');
-          window.location.href = rootUrl + 'checkout';
+          window.location.assign(checkoutUrl);
         } catch (error) {
           if (errorBox) {
             errorBox.textContent = strings.checkoutError || "We couldn't save your details. Please try again.";

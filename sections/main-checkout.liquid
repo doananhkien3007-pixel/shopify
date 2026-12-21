@@ -157,6 +157,7 @@
             method="post"
             novalidate
             data-checkout-form
+            data-checkout-url="{{ routes.cart_url | remove: 'cart' }}checkout"
           >
             {%- comment -%} Step 01 — Contact {%- endcomment -%}
             <div class="checkout-card checkout-step is-open" data-checkout-step data-step="contact">
@@ -460,6 +461,10 @@
                       {% render 'icon', name: 'lock', size: 13 %}
                       <span>{{ 'general.checkout.secure_note' | t }}</span>
                     </p>
+                    <a href="{{ routes.cart_url | remove: 'cart' }}checkout" class="checkout-direct-link" data-checkout-direct-link>
+                      <span>{{ 'general.checkout.direct_checkout' | t }}</span>
+                      {% render 'icon', name: 'arrow-right', size: 15 %}
+                    </a>
                     <div class="form-message form-message--error checkout-preview-note" data-checkout-error role="alert" hidden></div>
                   </div>
                 </div>
