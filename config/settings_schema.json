@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Elan",
-    "theme_version": "1.1.1",
+    "theme_version": "1.2.0",
     "theme_author": "Elan Studio",
     "theme_documentation_url": "https://elan-theme.dev/docs",
     "theme_support_url": "https://elan-theme.dev/support"
@@ -128,7 +128,7 @@
         "id": "monochrome_home_images",
         "label": "Black and white homepage photography",
         "info": "Applies to the collection slideshow, collection list and image with text. Product photos keep their original colours.",
-        "default": true
+        "default": false
       }
     ]
   },

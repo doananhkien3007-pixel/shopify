@@ -27,6 +27,7 @@
       "breadcrumbs": "Breadcrumb",
       "pagination": "Pagination",
       "play_video": "Play video",
+      "pause_video": "Pause video",
       "zoom_image": "Zoom image",
       "view_product": "View {{ title }}",
       "open_filter": "Open filters",

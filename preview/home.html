@@ -34,7 +34,6 @@
     --color-sale: #101010;
     --color-success: #406546;
     --color-error: #AB2626;
-      --home-photo-filter: grayscale(1) brightness(1.08) contrast(1.04);
     /* Layout */
     --page-width: 1440px;
     --section-space: 72px;
@@ -291,11 +290,47 @@
 </dialog>
 </div>
 <main id="MainContent" class="main-content"><div class="shopify-section" id="shopify-section-hero"><section class="campaign" data-campaign aria-label="Seasonal collections"
-    style="--campaign-shade: 0.3; --campaign-height: 65svh;">
+    style="--campaign-shade: 0.45; --campaign-height: 65svh;">
     <div class="campaign__slides" aria-live="polite"><div class="campaign__slide" data-campaign-slide  >
-          <picture class="campaign__media"><img src="../assets/riviera.webp" width="1902" height="827" alt="" loading="eager" fetchpriority="high" style="--focal: 70% 0%; --mobile-focal: 76% 50%;"></picture>
-          <div class="container campaign__inner">
-            <div class="campaign__copy"><p class="eyebrow">The summer collection</p><h1 class="campaign__heading">Riviera <em>Days</em></h1><a class="btn btn--light campaign__button" href="collection.html?sort_by=created-descending">Shop new arrivals<svg
+          <picture class="campaign__media"><img src="../assets/golden-hour-poster.webp" width="1280" height="710" alt=""
+                loading="eager" fetchpriority="high" style="--mobile-focal: 56% center;"></picture><video class="campaign__video" data-campaign-video muted playsinline loop preload="none" aria-hidden="true">
+              <source data-src="../assets/golden-hour.webm" type="video/webm">
+              <source data-src="../assets/golden-hour.mp4" type="video/mp4">
+            </video>
+            <button class="campaign__video-toggle" type="button" data-campaign-video-toggle
+              data-play-label="Play video"
+              data-pause-label="Pause video"
+              aria-label="Play video" hidden>
+              <span data-play-icon><svg
+  class="icon icon--play "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+</span>
+              <span data-pause-icon hidden><svg
+  class="icon icon--pause "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M9 5v14M15 5v14" /></svg>
+</span>
+            </button><div class="container campaign__inner">
+            <div class="campaign__copy"><p class="eyebrow">Occasionwear</p><h1 class="campaign__heading">Golden <em>Hour</em></h1><a class="btn btn--light campaign__button" href="collection.html">Shop the collection<svg
   class="icon icon--arrow-right "
   width="18"
   height="18"
@@ -310,10 +345,8 @@
 ><path d="M4 12h16M14 6l6 6-6 6"/></svg>
 </a></div></div>
         </div><div class="campaign__slide" data-campaign-slide hidden >
-          <picture class="campaign__media"><source media="(max-width: 749px)" srcset="../assets/video-frame-06-lakeside-wings-portrait.jpg">
-                  <img src="../assets/video-frame-06-lakeside-wings.jpg" width="1600" height="900" alt="" loading="lazy" fetchpriority="auto"></picture>
-          <div class="container campaign__inner">
-            <div class="campaign__copy"><p class="eyebrow">Occasionwear</p><h2 class="campaign__heading">Golden <em>Hour</em></h2><a class="btn btn--light campaign__button" href="collection.html">Shop the collection<svg
+          <picture class="campaign__media"><img src="../assets/riviera.webp" width="1902" height="827" alt="" loading="lazy" fetchpriority="auto" style="--focal: 70% 0%; --mobile-focal: 76% 50%;"></picture><div class="container campaign__inner">
+            <div class="campaign__copy"><p class="eyebrow">The summer collection</p><h2 class="campaign__heading">Riviera <em>Days</em></h2><a class="btn btn--light campaign__button" href="collection.html?sort_by=created-descending">Shop new arrivals<svg
   class="icon icon--arrow-right "
   width="18"
   height="18"
@@ -329,8 +362,7 @@
 </a></div></div>
         </div><div class="campaign__slide" data-campaign-slide hidden >
           <picture class="campaign__media"><source media="(max-width: 749px)" srcset="../assets/video-frame-04-lace-bow-detail-portrait.jpg">
-                  <img src="../assets/video-frame-04-lace-bow-detail.jpg" width="1600" height="900" alt="" loading="lazy" fetchpriority="auto"></picture>
-          <div class="container campaign__inner">
+                  <img src="../assets/video-frame-04-lace-bow-detail.jpg" width="1600" height="900" alt="" loading="lazy" fetchpriority="auto"></picture><div class="container campaign__inner">
             <div class="campaign__copy"><p class="eyebrow">A closer look</p><h2 class="campaign__heading">In <em>Bloom</em></h2><a class="btn btn--light campaign__button" href="collection.html">Explore all pieces<svg
   class="icon icon--arrow-right "
   width="18"
@@ -1142,7 +1174,40 @@
 ><path d="M5 5l14 14M19 5 5 19"/></svg>
   </button>
   <div class="zoom-modal__content">
-    <img alt="" data-zoom-image width="1600" height="2000">
+    <button type="button" data-zoom-toggle aria-pressed="false" aria-label="Zoom image">
+      <img alt="" data-zoom-image width="1600" height="2000">
+    </button>
+  </div>
+  <div class="zoom-modal__nav" data-zoom-nav hidden>
+    <button type="button" data-zoom-prev aria-label="Previous"><svg
+  class="icon icon--arrow-left "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+</button>
+    <span data-zoom-count aria-live="polite"></span>
+    <button type="button" data-zoom-next aria-label="Next"><svg
+  class="icon icon--arrow-right "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+</button>
   </div>
 </dialog>
 

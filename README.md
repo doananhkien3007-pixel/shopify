@@ -2,7 +2,7 @@
 
 A complete Online Store 2.0 fashion theme built for UK, EU and US boutiques. Élan pairs a quiet-luxury editorial art direction (bright white, black, Playfair Display and Inter) with a conversion-focused commerce layer: mega menu, quick view, quick add, AJAX cart drawer, colour swatches, size guide, sticky add to bag, predictive search, filtering, recently viewed, recommendations, cross-sell and shop-the-look.
 
-- **Version:** 1.1.1
+- **Version:** 1.2.0
 - **Shopify Online Store 2.0:** JSON templates, sections everywhere, theme app blocks
 - **No build step, no external JavaScript libraries:** one CSS file + one deferred JS file
 - **Markets ready:** language and country/currency selectors (header, mobile drawer, footer)
@@ -12,7 +12,8 @@ A complete Online Store 2.0 fashion theme built for UK, EU and US boutiques. Él
 ## Quick start
 
 - Open [the storefront preview](preview/home.html), [collection](preview/collection.html), [product](preview/index.html) or [bag](preview/checkout.html) directly in a browser. These local snapshots use sample products, system fonts and a simulated cart. They do not send orders, addresses, payments or newsletter signups.
-- Upload `Elan-1.1.1.zip` as an unpublished theme. Only the Shopify directories belong in the archive. Store settings, products and menus come from Shopify.
+- Upload `Elan-1.2.0.zip` as an unpublished theme. Only the Shopify directories belong in the archive. Store settings, products and menus come from Shopify.
+- **Golden Hour** opens the homepage slideshow with a short campaign film. Use **Play Golden Hour campaign film** in the slide settings to show a still image instead.
 - In **Collection slideshow**, choose images, links and an optional matching product for each slide. The original **Hero banner** remains available for video. In **Featured collection**, select a collection sorted newest first. The default uses the full catalogue.
 - In **Collection list**, select your own collections and update the titles. Unassigned starter cards open the catalogue sorted by date, sales or the shop default. The header uses your existing main menu.
 - Confirm the sample shipping threshold, returns period, care instructions, size chart, contact information and marketing copy before publishing. The progress bar is a display setting. Configure shipping rates and eligible markets in Shopify.
@@ -52,7 +53,7 @@ The supplied export was audited before any code was written.
 | Radius | Square by default (0 px), adjustable for cards, buttons and inputs |
 | Motion | Slow fade-and-rise reveals, soft image zoom, marquee, drawer/modal entrances; fully disabled for `prefers-reduced-motion` |
 
-Change the palette in **Theme settings → Colors**. Turn off **Black and white homepage photography** to restore the original colours in the slideshow, collection tiles and image-with-text sections. Product photos and colour swatches always retain their original colours.
+Change the palette in **Theme settings → Colors**. The slideshow, collection tiles and image-with-text sections use the original photos in colour by default.
 
 ---
 

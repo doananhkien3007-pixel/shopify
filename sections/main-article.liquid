@@ -14,36 +14,39 @@
       {% render 'breadcrumbs' %}
     {%- endif -%}
 
-    <header class="article-header" data-reveal>
-      <div class="journal-card__meta article-header__meta">
-        {%- if section.settings.show_date -%}
-          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d %B %Y' }}</time>
-        {%- endif -%}
-        {%- if section.settings.show_author and article.author != blank -%}
-          <span>{{ article.author }}</span>
-        {%- endif -%}
-        {%- if article.tags.size > 0 -%}
-          <span class="journal-card__tag">{{ article.tags.first }}</span>
-        {%- endif -%}
-      </div>
-      <h1 class="article-header__title">{{ article.title }}</h1>
-    </header>
+    <div class="article-heading">
+      <header class="article-header" data-reveal>
+        <div class="journal-card__meta article-header__meta">
+          {%- if section.settings.show_date -%}
+            <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d %B %Y' }}</time>
+          {%- endif -%}
+          {%- if section.settings.show_author and article.author != blank -%}
+            <span>{{ article.author }}</span>
+          {%- endif -%}
+          {%- if article.tags.size > 0 -%}
+            <span class="journal-card__tag">{{ article.tags.first }}</span>
+          {%- endif -%}
+        </div>
+        <h1 class="article-header__title">{{ article.title }}</h1>
+      </header>
 
-    {%- if section.settings.show_featured_image and article.image != blank -%}
-      <div class="article-hero" data-reveal>
-        <img
-          src="{{ article.image | image_url: width: 1600 }}"
-          srcset="{{ article.image | image_url: width: 750 }} 750w, {{ article.image | image_url: width: 1100 }} 1100w, {{ article.image | image_url: width: 1500 }} 1500w, {{ article.image | image_url: width: 2000 }} 2000w, {{ article.image | image_url: width: 2600 }} 2600w"
-          sizes="(min-width: 1500px) 1400px, 100vw"
-          width="{{ article.image.width }}"
-          height="{{ article.image.height }}"
-          alt="{{ article.image.alt | default: article.title | escape }}"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        >
-      </div>
-    {%- endif -%}
+      {%- if section.settings.show_featured_image and article.image != blank -%}
+        <div class="article-hero" data-reveal>
+          <img
+            src="{{ article.image | image_url: width: 1600 }}"
+            srcset="{{ article.image | image_url: width: 750 }} 750w, {{ article.image | image_url: width: 1100 }} 1100w, {{ article.image | image_url: width: 1500 }} 1500w, {{ article.image | image_url: width: 2000 }} 2000w, {{ article.image | image_url: width: 2600 }} 2600w"
+            sizes="(min-width: 1500px) 710px, (min-width: 990px) 52vw, 100vw"
+            width="{{ article.image.width }}"
+            height="{{ article.image.height }}"
+            alt="{{ article.image.alt | default: article.title | escape }}"
+            style="object-position: {{ article.image.presentation.focal_point | default: 'center' }};"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </div>
+      {%- endif -%}
+    </div>
 
     <div class="article-layout">
       <div class="article-body rte" data-reveal>

@@ -17,6 +17,10 @@
           endif
           assign loading = 'lazy'
           assign priority = 'auto'
+          assign show_campaign_video = false
+          if block.settings.use_campaign_video
+            assign show_campaign_video = true
+          endif
           if forloop.first and section.index == 1
             assign loading = 'eager'
             assign priority = 'high'
@@ -24,7 +28,10 @@
         -%}
         <div class="campaign__slide" data-campaign-slide {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
           <picture class="campaign__media">
-            {%- if photo != blank -%}
+            {%- if show_campaign_video and photo == blank -%}
+              <img src="{{ 'golden-hour-poster.webp' | asset_url }}" width="1280" height="710" alt=""
+                loading="{{ loading }}" fetchpriority="{{ priority }}" style="--mobile-focal: 56% center;">
+            {%- elsif photo != blank -%}
               {%- if mobile != blank -%}
                 <source media="(max-width: 749px)" sizes="100vw"
                   srcset="{{ mobile | image_url: width: 500 }} 500w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1200 }} 1200w">
@@ -46,6 +53,19 @@
               {%- endcase -%}
             {%- endif -%}
           </picture>
+          {%- if show_campaign_video -%}
+            <video class="campaign__video" data-campaign-video muted playsinline loop preload="none" aria-hidden="true">
+              <source data-src="{{ 'golden-hour.webm' | asset_url }}" type="video/webm">
+              <source data-src="{{ 'golden-hour.mp4' | asset_url }}" type="video/mp4">
+            </video>
+            <button class="campaign__video-toggle" type="button" data-campaign-video-toggle
+              data-play-label="{{ 'general.accessibility.play_video' | t | escape }}"
+              data-pause-label="{{ 'general.accessibility.pause_video' | t | escape }}"
+              aria-label="{{ 'general.accessibility.play_video' | t | escape }}" hidden>
+              <span data-play-icon>{% render 'icon', name: 'play', size: 16 %}</span>
+              <span data-pause-icon hidden>{% render 'icon', name: 'pause', size: 16 %}</span>
+            </button>
+          {%- endif -%}
           <div class="container campaign__inner">
             <div class="campaign__copy">
               {%- if block.settings.kicker != blank -%}
@@ -104,6 +124,7 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Desktop image" },
         { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        { "type": "checkbox", "id": "use_campaign_video", "label": "Play Golden Hour campaign film", "default": false },
         { "type": "select", "id": "artwork", "label": "Photo when no image is selected", "default": "riviera", "options": [
           { "value": "riviera", "label": "Riviera" },
           { "value": "garden", "label": "Lakeside" },

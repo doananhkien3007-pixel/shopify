@@ -18,6 +18,12 @@
         {{ 'general.cart.title' | t }}
         <span class="cart-page__count" data-cart-page-count>({{ cart.item_count }})</span>
       </h1>
+      {%- if cart.item_count > 0 -%}
+        <a href="{{ routes.all_products_collection_url }}" class="link-arrow cart-summary__continue">
+          {% render 'icon', name: 'arrow-left', size: 17 %}
+          <span>{{ 'general.cart.continue_shopping' | t }}</span>
+        </a>
+      {%- endif -%}
     </header>
 
     {%- if cart.item_count == 0 -%}
@@ -79,10 +85,6 @@
             </div>
           {%- endif -%}
 
-          <a href="{{ routes.all_products_collection_url }}" class="link-arrow cart-summary__continue">
-            <span>{{ 'general.cart.continue_shopping' | t }}</span>
-            {% render 'icon', name: 'arrow-right', size: 17 %}
-          </a>
           {%- if section.settings.show_express_checkout and additional_checkout_buttons -%}
             <div class="cart-page__express">{{ content_for_additional_checkout_buttons }}</div>
           {%- endif -%}

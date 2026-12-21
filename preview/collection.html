@@ -34,7 +34,6 @@
     --color-sale: #101010;
     --color-success: #406546;
     --color-error: #AB2626;
-      --home-photo-filter: grayscale(1) brightness(1.08) contrast(1.04);
     /* Layout */
     --page-width: 1440px;
     --section-space: 72px;
@@ -1163,7 +1162,40 @@
 ><path d="M5 5l14 14M19 5 5 19"/></svg>
   </button>
   <div class="zoom-modal__content">
-    <img alt="" data-zoom-image width="1600" height="2000">
+    <button type="button" data-zoom-toggle aria-pressed="false" aria-label="Zoom image">
+      <img alt="" data-zoom-image width="1600" height="2000">
+    </button>
+  </div>
+  <div class="zoom-modal__nav" data-zoom-nav hidden>
+    <button type="button" data-zoom-prev aria-label="Previous"><svg
+  class="icon icon--arrow-left "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+</button>
+    <span data-zoom-count aria-live="polite"></span>
+    <button type="button" data-zoom-next aria-label="Next"><svg
+  class="icon icon--arrow-right "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+</button>
   </div>
 </dialog>
 

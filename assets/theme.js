@@ -2094,9 +2094,73 @@
   function initCampaigns(scope) {
     $$('[data-campaign]', scope).forEach(function (banner) {
       const slides = $$('[data-campaign-slide]', banner);
-      if (slides.length < 2 || banner.dataset.ready) return;
+      if (!slides.length || banner.dataset.ready) return;
       banner.dataset.ready = 'true';
       let index = 0;
+      let inView = !('IntersectionObserver' in window);
+      const films = slides.flatMap(function (slide) {
+        const video = $('[data-campaign-video]', slide);
+        if (!video) return [];
+        const button = $('[data-campaign-video-toggle]', slide);
+        const film = { slide, video, preference: null };
+        function updateButton() {
+          const playing = !video.paused;
+          button.setAttribute('aria-label', playing ? button.dataset.pauseLabel : button.dataset.playLabel);
+          $('[data-play-icon]', button).hidden = playing;
+          $('[data-pause-icon]', button).hidden = !playing;
+        }
+        button.hidden = false;
+        button.addEventListener('click', function () {
+          film.preference = video.paused;
+          syncFilms();
+        });
+        video.addEventListener('playing', function () {
+          video.classList.add('is-ready');
+          updateButton();
+        });
+        video.addEventListener('pause', updateButton);
+        video.addEventListener('error', function () {
+          video.classList.remove('is-ready');
+          button.hidden = true;
+        });
+        return [film];
+      });
+
+      function syncFilms() {
+        films.forEach(function ({ slide, video, preference }) {
+          if (slide.hidden || !inView || !(preference ?? !reduceMotion.matches)) {
+            video.pause();
+            return;
+          }
+          if (!video.dataset.loaded) {
+            video.dataset.loaded = 'true';
+            $$('source', video).forEach(function (source) {
+              source.src = source.dataset.src;
+            });
+            video.load();
+          }
+          video.play().catch(function () {
+            // The still image remains visible if autoplay or decoding is unavailable.
+          });
+        });
+      }
+
+      if (films.length) {
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(function ([entry]) {
+            if (!banner.isConnected) {
+              observer.disconnect();
+              return;
+            }
+            inView = entry.isIntersecting;
+            syncFilms();
+          }, { threshold: 0.2 });
+          observer.observe(banner);
+        } else {
+          syncFilms();
+        }
+      }
+      if (slides.length < 2) return;
 
       function show(next) {
         index = (next + slides.length) % slides.length;
@@ -2105,6 +2169,7 @@
         });
         banner.style.setProperty('--page', index);
         $('[data-campaign-current]', banner).textContent = String(index + 1).padStart(2, '0');
+        syncFilms();
       }
 
       $('[data-campaign-back]', banner).addEventListener('click', () => show(index - 1));

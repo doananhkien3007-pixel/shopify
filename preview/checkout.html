@@ -34,7 +34,6 @@
     --color-sale: #101010;
     --color-success: #406546;
     --color-error: #AB2626;
-      --home-photo-filter: grayscale(1) brightness(1.08) contrast(1.04);
     /* Layout */
     --page-width: 1440px;
     --section-space: 72px;
@@ -302,8 +301,22 @@
       <h1 class="cart-page__title">
         Your bag
         <span class="cart-page__count" data-cart-page-count>(1)</span>
-      </h1>
-    </header><div class="cart-page__layout">
+      </h1><a href="collection.html" class="link-arrow cart-summary__continue">
+          <svg
+  class="icon icon--arrow-left "
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+          <span>Continue shopping</span>
+        </a></header><div class="cart-page__layout">
         <form action="checkout.html" method="post" class="cart-page__items" data-cart-form id="CartForm-main"><div class="cart-item" data-cart-line data-line-key="101:preview">
   <a href="index.html?piece=livia" class="cart-item__media" tabindex="-1" aria-hidden="true"><img
         src="../assets/livia.webp"
@@ -476,22 +489,7 @@
   focusable="false"
 ><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
             <span>Secure checkout with Shopify</span>
-          </p><a href="collection.html" class="link-arrow cart-summary__continue">
-            <span>Continue shopping</span>
-            <svg
-  class="icon icon--arrow-right "
-  width="17"
-  height="17"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"
-  focusable="false"
-><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-          </a></aside>
+          </p></aside>
       </div></div>
 </section>
 </div></main>
@@ -863,7 +861,40 @@
 ><path d="M5 5l14 14M19 5 5 19"/></svg>
   </button>
   <div class="zoom-modal__content">
-    <img alt="" data-zoom-image width="1600" height="2000">
+    <button type="button" data-zoom-toggle aria-pressed="false" aria-label="Zoom image">
+      <img alt="" data-zoom-image width="1600" height="2000">
+    </button>
+  </div>
+  <div class="zoom-modal__nav" data-zoom-nav hidden>
+    <button type="button" data-zoom-prev aria-label="Previous"><svg
+  class="icon icon--arrow-left "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+</button>
+    <span data-zoom-count aria-live="polite"></span>
+    <button type="button" data-zoom-next aria-label="Next"><svg
+  class="icon icon--arrow-right "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+</button>
   </div>
 </dialog>
 

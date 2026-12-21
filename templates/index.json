@@ -5,7 +5,7 @@
       "settings": {
         "main_heading": true,
         "height": 65,
-        "shade": 30,
+        "shade": 45,
         "label": "Seasonal collections"
       },
       "blocks": {
@@ -25,7 +25,8 @@
             "kicker": "Occasionwear",
             "heading": "Golden <em>Hour</em>",
             "button_label": "Shop the collection",
-            "artwork": "garden"
+            "artwork": "garden",
+            "use_campaign_video": true
           }
         },
         "floral": {
@@ -39,8 +40,8 @@
         }
       },
       "block_order": [
-        "coast",
         "lake",
+        "coast",
         "floral"
       ]
     },
