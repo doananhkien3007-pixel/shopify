@@ -1,0 +1,110 @@
+{%- liquid
+  assign form_id = 'VoucherSignup-' | append: section.id
+  assign heading_id = form_id | append: '-heading'
+  assign email_id = form_id | append: '-email'
+  assign consent_id = form_id | append: '-consent'
+  assign status_id = form_id | append: '-status'
+  assign voucher_enabled = section.settings.voucher_email_active
+  assign heading = 'general.voucher.newsletter_heading' | t
+  assign description = 'general.voucher.newsletter_description' | t
+  assign button_label = 'general.voucher.subscribe' | t
+  if voucher_enabled
+    assign heading = 'general.voucher.heading' | t
+    assign description = 'general.voucher.description' | t
+    assign button_label = 'general.voucher.submit' | t
+    assign heading = section.settings.offer_heading | default: heading
+    assign description = section.settings.offer_description | default: description
+  endif
+-%}
+
+<section class="section voucher-signup" aria-labelledby="{{ heading_id }}">
+  <div class="container voucher-signup__grid">
+    <div class="voucher-signup__copy">
+      {%- if voucher_enabled -%}
+        <p class="eyebrow voucher-signup__eyebrow">
+          {% render 'icon', name: 'gift', size: 18 %}
+          {{ 'general.voucher.eyebrow' | t }}
+        </p>
+      {%- endif -%}
+      <h2 id="{{ heading_id }}" class="voucher-signup__title">{{ heading | escape }}</h2>
+      <p class="voucher-signup__description">{{ description | escape }}</p>
+    </div>
+
+    {%- form 'customer', id: form_id, class: 'newsletter-form voucher-signup__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,home-signup{% if voucher_enabled %},welcome-voucher{% endif %}">
+      {%- if form.posted_successfully? -%}
+        <p id="{{ status_id }}" class="voucher-signup__success" role="status" tabindex="-1" autofocus>
+          {% render 'icon', name: 'check', size: 22 %}
+          {%- if voucher_enabled -%}
+            {{ 'general.voucher.success' | t }}
+          {%- else -%}
+            {{ 'general.newsletter.success' | t }}
+          {%- endif -%}
+        </p>
+      {%- else -%}
+        <label class="voucher-signup__label" for="{{ email_id }}">{{ 'general.voucher.email_label' | t }}</label>
+        <div class="voucher-signup__fields">
+          <input
+            id="{{ email_id }}"
+            class="field__input voucher-signup__input"
+            type="email"
+            name="contact[email]"
+            value="{{ form.email | escape }}"
+            placeholder="{{ 'general.newsletter.placeholder' | t | escape }}"
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby="{{ consent_id }}{% if form.errors %} {{ status_id }}{% endif %}"
+            {% if form.errors %}aria-invalid="true" autofocus{% endif %}
+            required
+          >
+          <button type="submit" class="btn btn--primary">
+            {{ button_label }}
+            {% render 'icon', name: 'arrow-right', size: 18 %}
+          </button>
+        </div>
+        {%- if form.errors -%}
+          <div class="form-message form-message--error" id="{{ status_id }}" role="alert">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+        <p class="voucher-signup__consent" id="{{ consent_id }}">
+          {{ 'general.voucher.consent' | t }}
+          {%- if shop.privacy_policy.url != blank %}
+            <a href="{{ shop.privacy_policy.url }}">{{ 'general.voucher.privacy' | t }}</a>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Voucher signup",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "voucher_email_active",
+      "label": "Show the welcome voucher offer",
+      "info": "Turn this on after activating Welcome new subscribers with a discount email in Shopify Messaging.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "offer_heading",
+      "label": "Voucher headline",
+      "default": "A welcome offer"
+    },
+    {
+      "type": "textarea",
+      "id": "offer_description",
+      "label": "Voucher details",
+      "default": "Sign up for emails and receive a welcome voucher in your inbox."
+    }
+  ],
+  "presets": [
+    { "name": "Voucher signup" }
+  ]
+}
+{% endschema %}

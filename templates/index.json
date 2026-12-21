@@ -218,6 +218,12 @@
         "item_3"
       ]
     },
+    "voucher": {
+      "type": "voucher-signup",
+      "settings": {
+        "voucher_email_active": false
+      }
+    },
     "newsletter": {
       "type": "newsletter",
       "settings": {
@@ -243,6 +249,7 @@
     "journal",
     "marquee",
     "service",
+    "voucher",
     "newsletter"
   ]
 }

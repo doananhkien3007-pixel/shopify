@@ -118,6 +118,19 @@
       "zoom": "Zoom",
       "color": "Colour"
     },
+    "voucher": {
+      "eyebrow": "First order",
+      "heading": "A welcome offer",
+      "description": "Sign up for emails and receive a welcome voucher in your inbox.",
+      "newsletter_heading": "Join the Élan list",
+      "newsletter_description": "Hear about new collections, shop updates and offers.",
+      "email_label": "Email address",
+      "submit": "Get my voucher",
+      "subscribe": "Sign me up",
+      "consent": "By signing up, you agree to receive marketing emails from us. Unsubscribe at any time.",
+      "privacy": "Privacy policy",
+      "success": "Thanks for signing up. Check your inbox for a confirmation email or your welcome voucher."
+    },
     "newsletter": {
       "heading": "Join the list",
       "placeholder": "Email address",
