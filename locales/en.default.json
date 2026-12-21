@@ -36,7 +36,7 @@
       "back_to_top": "Back to top"
     },
     "meta": {
-      "default_description": "Considered pieces for a modern wardrobe — crafted in limited runs with natural fibres and timeless lines."
+      "default_description": "Discover romantic womenswear inspired by English gardens, vintage silhouettes and the colours of the countryside."
     },
     "search": {
       "title": "Search",
@@ -102,7 +102,8 @@
       "view_all": "View all",
       "from": "From",
       "save": "Save {{ percent }}%",
-      "in_stock": "In stock — ready to ship",
+      "in_stock": "Available",
+      "view_policy": "View {{ policy }} policy",
       "low_stock": "Only a few left",
       "size_guide": "Size guide",
       "select_options": "Please select your options.",

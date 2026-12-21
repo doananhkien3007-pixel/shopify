@@ -1187,7 +1187,7 @@
 
       if (statusEl) {
         let state = 'in-stock';
-        let text = strings.inStock || 'In stock — ready to ship';
+        let text = strings.inStock || 'Available';
         if (!currentVariant.available) {
           state = 'sold-out';
           text = strings.soldOut || 'Sold out';
@@ -1306,6 +1306,8 @@
       sticky.dataset.observed = 'true';
       const mainButton = $('[data-main-atc]', productRoot);
       if (mainButton && 'IntersectionObserver' in window) {
+        // Include the page below the viewport so a jump past the button still crosses the top edge.
+        const pageHeight = document.documentElement.scrollHeight;
         const stickyObserver = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (entry) {
@@ -1314,7 +1316,7 @@
               sticky.setAttribute('aria-hidden', pastMainButton ? 'false' : 'true');
             });
           },
-          { threshold: 0, rootMargin: '-8% 0px 0px 0px' }
+          { rootMargin: '0px 0px ' + pageHeight + 'px 0px' }
         );
         stickyObserver.observe(mainButton);
       }

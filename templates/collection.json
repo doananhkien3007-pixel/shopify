@@ -5,8 +5,8 @@
       "settings": {
         "color_scheme": "light",
         "show_banner": true,
-        "eyebrow": "Collection",
-        "banner_style": "minimal",
+        "eyebrow": "",
+        "banner_style": "image",
         "products_per_page": 24,
         "columns_desktop": "4",
         "enable_filtering": true,

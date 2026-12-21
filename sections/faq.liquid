@@ -40,6 +40,11 @@
           </summary>
           <div class="faq__answer rte">
             {{ block.settings.answer }}
+            {%- if block.settings.policy == 'shipping' and shop.shipping_policy.url != blank -%}
+              <a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape }}</a>
+            {%- elsif block.settings.policy == 'refund' and shop.refund_policy.url != blank -%}
+              <a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a>
+            {%- endif -%}
           </div>
         </details>
       {%- endfor -%}
@@ -189,10 +194,21 @@
           "default": "How do I choose the right size?"
         },
         {
+          "type": "select",
+          "id": "policy",
+          "label": "Include store policy link",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "refund", "label": "Returns" }
+          ]
+        },
+        {
           "type": "richtext",
           "id": "answer",
           "label": "Answer",
-          "default": "<p>Each product page includes a size guide with garment measurements. If you are between sizes, we recommend sizing up for relaxed tailoring or contacting our client care team for personal advice.</p>"
+          "default": "<p>Open the size guide on the product page or contact customer care with your measurements for advice.</p>"
         }
       ]
     }
@@ -203,8 +219,8 @@
       "name": "FAQ",
       "blocks": [
         { "type": "question" },
-        { "type": "question", "settings": { "question": "When will my order arrive?", "answer": "<p>Standard delivery takes 3–5 business days. Express delivery arrives within 1–2 business days. You will receive tracking details as soon as your order leaves our atelier.</p>" } },
-        { "type": "question", "settings": { "question": "What is your returns policy?", "answer": "<p>We accept returns of unworn items with original tags within 30 days of delivery. Complimentary returns are available for all orders. Made-to-order and altered pieces are final sale.</p>" } }
+        { "type": "question", "settings": { "question": "When will my order arrive?", "answer": "<p>Check your order status link for the latest delivery details.</p>" } },
+        { "type": "question", "settings": { "question": "What is your returns policy?", "policy": "refund", "answer": "<p>Contact customer care with your order number for help with return eligibility and instructions.</p>" } }
       ]
     }
   ]

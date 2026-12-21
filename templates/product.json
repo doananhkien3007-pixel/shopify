@@ -44,9 +44,9 @@
             "label": "Size guide",
             "eyebrow": "Fit & measurements",
             "heading": "Size guide",
-            "description": "<p>Our pieces are cut to a relaxed, true-to-size fit. Compare the garment measurements below with a piece you already own.</p>",
-            "chart": "<table><thead><tr><th>Size</th><th>UK</th><th>EU</th><th>US</th><th>Bust (cm)</th><th>Waist (cm)</th><th>Hip (cm)</th></tr></thead><tbody><tr><td>XS</td><td>6</td><td>34</td><td>2</td><td>80–84</td><td>62–66</td><td>88–92</td></tr><tr><td>S</td><td>8</td><td>36</td><td>4</td><td>84–88</td><td>66–70</td><td>92–96</td></tr><tr><td>M</td><td>10</td><td>38</td><td>6</td><td>88–94</td><td>70–76</td><td>96–102</td></tr><tr><td>L</td><td>12</td><td>40</td><td>8</td><td>94–100</td><td>76–82</td><td>102–108</td></tr><tr><td>XL</td><td>14</td><td>42</td><td>10</td><td>100–106</td><td>82–88</td><td>108–114</td></tr></tbody></table>",
-            "footnote": "<p>Between sizes? Size up for a relaxed fit or contact our client care team for personal advice.</p>"
+            "description": "<p>Approximate women’s size conversions. Check the fit notes for each piece.</p>",
+            "chart": "<table><thead><tr><th scope=\"col\">Size</th><th scope=\"col\">US</th><th scope=\"col\">UK</th></tr></thead><tbody><tr><th scope=\"row\">XS</th><td>2</td><td>6</td></tr><tr><th scope=\"row\">S</th><td>4</td><td>8</td></tr><tr><th scope=\"row\">M</th><td>6</td><td>10</td></tr><tr><th scope=\"row\">L</th><td>8</td><td>12</td></tr><tr><th scope=\"row\">XL</th><td>10</td><td>14</td></tr></tbody></table>",
+            "footnote": "<p>For help choosing a size, contact customer care with your measurements.</p>"
           }
         },
         "buy_buttons_6": {
@@ -63,16 +63,18 @@
           "type": "trust",
           "settings": {
             "icon": "truck",
-            "title": "Free shipping",
-            "text": "On orders over £200"
+            "title": "Shipping",
+            "text": "Rates at checkout",
+            "policy": "shipping"
           }
         },
         "trust_8": {
           "type": "trust",
           "settings": {
             "icon": "return",
-            "title": "Free returns",
-            "text": "Within 30 days"
+            "title": "Returns",
+            "text": "Contact us for help",
+            "policy": "refund"
           }
         },
         "description_10": {
@@ -80,7 +82,7 @@
           "settings": {
             "heading": "",
             "use_product_description": true,
-            "text": "<p>Considered design, natural fibres and a fit made to be lived in.</p>",
+            "text": "",
             "compact": true
           }
         },
@@ -92,7 +94,7 @@
             "use_metafield": true,
             "metafield_namespace": "custom",
             "metafield_key": "materials",
-            "content": "<p>Dry clean only. Store folded in a cool, dry place and air between wears to keep natural fibres at their best.</p>"
+            "content": "<p>Follow the care instructions on the garment label.</p>"
           }
         },
         "accordion_12": {
@@ -103,7 +105,7 @@
             "use_metafield": true,
             "metafield_namespace": "custom",
             "metafield_key": "shipping",
-            "content": "<p>Complimentary standard shipping on orders over £200. Express delivery is available at checkout. Returns are complimentary within 30 days — pieces must be unworn with original tags.</p>"
+            "content": ""
           }
         },
         "accordion_13": {
@@ -114,7 +116,7 @@
             "use_metafield": true,
             "metafield_namespace": "custom",
             "metafield_key": "size_fit",
-            "content": "<p>Compare your measurements with the size guide before choosing your size.</p>"
+            "content": ""
           }
         }
       },
@@ -139,9 +141,9 @@
         "layout": "image_left",
         "image_ratio": "portrait",
         "color_scheme": "light",
-        "eyebrow": "Styled by the atelier",
+        "eyebrow": "",
         "heading": "Shop the <em>look</em>",
-        "text": "<p>Complete the look with pieces chosen by our stylists. Select a marker to discover each item.</p>",
+        "text": "",
         "heading_tag": "h2",
         "button_style": "secondary",
         "source": "metafield",

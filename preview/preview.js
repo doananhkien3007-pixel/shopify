@@ -52,13 +52,6 @@
     }
     find('[data-cart-note]', shell).textContent = note;
     find('[data-cart-subtotal]', shell).textContent = money(total) + ' GBP';
-    const progress = Math.min(100, total / 200);
-    find('.shipping-bar__fill', shell).style.width = progress + '%';
-    find('[role="progressbar"]', shell).setAttribute('aria-valuenow', progress);
-    find('.shipping-bar', shell).classList.toggle('shipping-bar--unlocked', progress === 100);
-    find('.shipping-bar__text', shell).textContent = progress === 100
-      ? 'You have unlocked complimentary shipping.'
-      : 'You are ' + money(20000 - total) + ' away from complimentary shipping.';
     return shell.outerHTML;
   }
 

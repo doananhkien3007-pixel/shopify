@@ -5,14 +5,14 @@
   - heading: {String} optional heading
 {%- endcomment -%}
 {%- liquid
-  assign upsell_collection = collection
+  assign upsell_products = collection.products | default: cart.items.first.product.metafields.custom.look_products.value
   assign upsell_heading = heading | default: settings.cart_upsell_heading
   assign upsell_limit = limit | default: 3
 -%}
-{%- if upsell_collection != blank and upsell_collection.products_count > 0 -%}
+{%- if upsell_products != blank -%}
   {%- capture upsell_items -%}
     {%- assign shown = 0 -%}
-    {%- for product in upsell_collection.products limit: 12 -%}
+    {%- for product in upsell_products limit: 12 -%}
       {%- assign in_cart = false -%}
       {%- for item in cart.items -%}
         {%- if item.product_id == product.id -%}

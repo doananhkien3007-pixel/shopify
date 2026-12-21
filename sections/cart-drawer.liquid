@@ -33,11 +33,7 @@
             {% render 'cart-item', item: item %}
           {%- endfor -%}
         </div>
-        {%- if settings.cart_upsell_collection != blank -%}
-          <div class="cart-drawer__upsell">
-            {% render 'cart-upsell', collection: settings.cart_upsell_collection, limit: 2 %}
-          </div>
-        {%- endif -%}
+        {% render 'cart-upsell', collection: settings.cart_upsell_collection, limit: 2 %}
         {%- if settings.show_cart_note -%}
           <details class="cart-note">
             <summary class="cart-note__summary">

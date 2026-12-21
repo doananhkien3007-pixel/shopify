@@ -19,8 +19,8 @@
     "faq": {
       "type": "faq",
       "settings": {
-        "eyebrow": "Good to know",
-        "heading": "Your questions, <em>answered</em>",
+        "eyebrow": "",
+        "heading": "",
         "alignment": "center",
         "heading_tag": "h2",
         "color_scheme": "light",
@@ -34,71 +34,41 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "How do I choose the right size?",
-            "answer": "<p>Each product page includes a detailed size guide with UK, EU and US conversions alongside garment measurements. If you are between sizes, we recommend sizing up for a relaxed fit in tailoring and outerwear. Our client care team is always happy to advise personally.</p>"
+            "question": "How do I choose a size?",
+            "answer": "<p>Open the size guide beside the size selector for US and UK conversions. If you are between sizes, send us your measurements and the name of the piece.</p>",
+            "policy": "none"
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "How long will my order take to arrive?",
-            "answer": "<p>Standard delivery takes 3–5 business days and is complimentary on orders over £200. Express delivery arrives within 1–2 business days for £12. Orders placed before 1pm GMT are dispatched the same day. You will receive tracking details by email as soon as your parcel leaves our atelier.</p>"
+            "question": "How much does delivery cost?",
+            "answer": "<p>Enter your delivery address at checkout to see the available shipping options and prices before placing your order.</p>",
+            "policy": "shipping"
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Do you ship internationally?",
-            "answer": "<p>Yes. We deliver to the UK, EU, US and selected destinations worldwide. Available countries and currencies are shown in the selector at the top of every page. Delivery times and costs are confirmed at checkout.</p>"
+            "question": "How do I request a return?",
+            "answer": "<p>Please contact us with your order number and the items you would like to return. We can help with eligibility, timing and the return address.</p>",
+            "policy": "refund"
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "Are duties and taxes included?",
-            "answer": "<p>Prices include UK VAT where applicable. For EU and US orders, any applicable duties and import taxes are calculated and shown at checkout before you pay, so there are no surprises on delivery.</p>"
+            "question": "Where is my order?",
+            "answer": "<p>Open the order status link in your confirmation email for updates. If you need help, send us your order number.</p>",
+            "policy": "none"
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "How do I return or exchange an item?",
-            "answer": "<p>We accept returns and exchanges of unworn pieces with original tags attached within 30 days of delivery. Start your return by replying to your order confirmation or contacting us with your order number. We will email a prepaid label and instructions. Complimentary returns are available on all orders.</p>"
-          }
-        },
-        "question_6": {
-          "type": "question",
-          "settings": {
-            "question": "When will I receive my refund?",
-            "answer": "<p>Returns are inspected within 2 business days of arriving at our atelier. Once approved, your refund is issued to the original payment method; please allow 5–10 business days for your bank to process it. Exchanges are dispatched as soon as your return is received.</p>"
-          }
-        },
-        "question_7": {
-          "type": "question",
-          "settings": {
             "question": "How should I care for my pieces?",
-            "answer": "<p>Care instructions are listed on every product page and on the garment label. As a rule, wash natural fibres less often, air between wears, use a gentle detergent and dry flat away from direct heat. Our team can recommend specialist care for silk, cashmere and tailoring.</p>"
-          }
-        },
-        "question_8": {
-          "type": "question",
-          "settings": {
-            "question": "Do you offer repairs?",
-            "answer": "<p>Yes. We believe the most sustainable piece is the one you keep. Complimentary repairs are available for life on Elan garments — from a loose button to a worn hem. Contact our client care team with photographs and we will arrange collection or repair at our atelier.</p>"
-          }
-        },
-        "question_9": {
-          "type": "question",
-          "settings": {
-            "question": "Can I book a private styling appointment?",
-            "answer": "<p>Private appointments are available at our London atelier and by video. Enjoy one-to-one advice on fit, styling and building a considered wardrobe, with no obligation to purchase. Contact us with your preferred date and time to arrange your visit.</p>"
-          }
-        },
-        "question_10": {
-          "type": "question",
-          "settings": {
-            "question": "What payment methods do you accept?",
-            "answer": "<p>We accept Visa, Mastercard, American Express, Apple Pay, Google Pay, PayPal and Klarna where available. All payments are processed securely and your card details are never stored by us.</p>"
+            "answer": "<p>Check the care label before washing, ironing or dry cleaning. For advice about a specific fabric, include the product name when contacting us.</p>",
+            "policy": "none"
           }
         }
       },
@@ -107,12 +77,7 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5",
-        "question_6",
-        "question_7",
-        "question_8",
-        "question_9",
-        "question_10"
+        "question_5"
       ]
     }
   },

@@ -5,7 +5,7 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "show_announcement": true,
+        "show_announcement": false,
         "color_scheme": "accent",
         "rotate_speed": 5
       },
@@ -13,7 +13,7 @@
         "message_1": {
           "type": "message",
           "settings": {
-            "text": "Complimentary shipping on orders over £200"
+            "text": "Explore the countryside collection"
           }
         }
       },
@@ -26,15 +26,15 @@
       "settings": {
         "menu": "main-menu",
         "sticky_header": true,
-        "transparent_on_home": false,
+        "transparent_on_home": true,
         "show_search": true,
         "show_account": true,
         "show_localization": true,
         "show_language": true,
         "show_country": true,
-        "background_color": "#FFFFFF",
-        "text_color": "#101010",
-        "transparent_text_color": "#FFFFFF",
+        "background_color": "#F8F5EE",
+        "text_color": "#354B34",
+        "transparent_text_color": "#F8F5EE",
         "secondary_menu": ""
       },
       "blocks": {},

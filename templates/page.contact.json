@@ -12,7 +12,7 @@
         "button_style": "primary",
         "eyebrow": "Contact",
         "heading": "We'd love to <em>hear</em> from you",
-        "text": "<p>Questions about an order, a piece or a private appointment? Our client care team is here to help.</p>",
+        "text": "",
         "button_label": ""
       }
     },
@@ -21,43 +21,14 @@
       "settings": {
         "eyebrow": "Client care",
         "heading": "Send us a <em>note</em>",
-        "text": "<p>Questions about sizing, styling, an order or a repair? Send us a note and our client care team will reply within one business day.</p>",
+        "text": "<p>For order enquiries, include your order number. For sizing advice, tell us which piece you have in mind.</p>",
         "alignment": "left",
         "heading_tag": "h2",
         "info_position": "left",
         "color_scheme": "light"
       },
-      "blocks": {
-        "info_1": {
-          "type": "info",
-          "settings": {
-            "icon": "email",
-            "label": "Email",
-            "value": "<p><a href=\"mailto:hello@example.com\">hello@example.com</a></p>"
-          }
-        },
-        "info_2": {
-          "type": "info",
-          "settings": {
-            "icon": "clock",
-            "label": "Client care hours",
-            "value": "<p>Monday–Friday<br>9:00 – 18:00 GMT</p>"
-          }
-        },
-        "info_3": {
-          "type": "info",
-          "settings": {
-            "icon": "pin",
-            "label": "Atelier",
-            "value": "<p>London · Paris · New York</p>"
-          }
-        }
-      },
-      "block_order": [
-        "info_1",
-        "info_2",
-        "info_3"
-      ]
+      "blocks": {},
+      "block_order": []
     },
     "faq": {
       "type": "faq",
@@ -77,37 +48,32 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "Where is my order?",
-            "answer": "<p>As soon as your order leaves our atelier you will receive an email with tracking details. Standard delivery takes 3–5 business days and express delivery arrives within 1–2 business days.</p>"
+            "question": "How do I choose a size?",
+            "answer": "<p>Open the size guide beside the size selector for US and UK conversions. If you are between sizes, send us your measurements and the name of the piece.</p>",
+            "policy": "none"
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "Can you help me choose a size?",
-            "answer": "<p>Of course. Every product page includes a size guide with garment measurements. Share your measurements and the piece you are considering and our team will gladly advise.</p>"
+            "question": "Where is my order?",
+            "answer": "<p>Open the order status link in your confirmation email for updates. If you need help, send us your order number.</p>",
+            "policy": "none"
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "How do I start a return?",
-            "answer": "<p>Simply reply to your order confirmation or contact us with your order number. We will send a prepaid return label and guide you through the next steps.</p>"
-          }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Do you offer private appointments?",
-            "answer": "<p>Yes — private styling appointments are available at our London atelier and by video. Contact us with your preferred date and time and we will arrange the details.</p>"
+            "question": "How do I request a return?",
+            "answer": "<p>Please contact us with your order number and the items you would like to return. We can help with eligibility, timing and the return address.</p>",
+            "policy": "refund"
           }
         }
       },
       "block_order": [
         "question_1",
         "question_2",
-        "question_3",
-        "question_4"
+        "question_3"
       ]
     }
   },

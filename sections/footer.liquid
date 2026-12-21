@@ -45,6 +45,24 @@
       <div class="site-footer__columns">
         {%- for block in section.blocks -%}
           {%- case block.type -%}
+            {%- when 'customer_care' -%}
+              {%- assign support_url = block.settings.contact_link | default: pages.contact.url -%}
+              <div class="site-footer__column" {{ block.shopify_attributes }}>
+                <h2 class="site-footer__heading">{{ block.settings.heading | escape }}</h2>
+                <ul class="site-footer__links" role="list">
+                  {%- if shop.shipping_policy.url != blank -%}
+                    <li><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape }}</a></li>
+                  {%- endif -%}
+                  {%- if shop.refund_policy.url != blank -%}
+                    <li><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></li>
+                  {%- endif -%}
+                  {%- if support_url != blank -%}
+                    <li><a href="{{ support_url | escape }}">{{ 'general.navigation.contact' | t }}</a></li>
+                  {%- elsif shop.email != blank -%}
+                    <li><a href="mailto:{{ shop.email | escape }}">{{ 'general.navigation.contact' | t }}</a></li>
+                  {%- endif -%}
+                </ul>
+              </div>
             {%- when 'menu' -%}
               {%- assign footer_menu = linklists[block.settings.menu] -%}
               <div class="site-footer__column" {{ block.shopify_attributes }}>
@@ -133,9 +151,12 @@
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
       </p>
 
+      {%- assign care_block = section.blocks | where: 'type', 'customer_care' | first -%}
       {%- if shop.policies.size > 0 -%}
         <ul class="site-footer__policies" role="list">
           {%- for policy in shop.policies -%}
+            {%- if care_block and policy.url == shop.shipping_policy.url -%}{%- continue -%}{%- endif -%}
+            {%- if care_block and policy.url == shop.refund_policy.url -%}{%- continue -%}{%- endif -%}
             {%- if policy != blank -%}
               <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
             {%- endif -%}
@@ -202,6 +223,15 @@
     }
   ],
   "blocks": [
+    {
+      "type": "customer_care",
+      "name": "Customer care",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Customer care" },
+        { "type": "url", "id": "contact_link", "label": "Contact page" }
+      ]
+    },
     {
       "type": "menu",
       "name": "Menu",

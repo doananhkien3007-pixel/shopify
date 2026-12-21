@@ -58,8 +58,16 @@
     assign look_count = block_count
   endif
 
+  assign catalog_fallback = false
+  if section.settings.show_catalog and look_count == 0 and collections.all.all_products_count > 0
+    assign catalog_fallback = true
+    assign look_collection = collections.all
+    assign use_collection = true
+    assign look_count = look_collection.all_products_count | at_most: max_products
+  endif
+
   assign look_image = section.settings.image
-  if look_image == blank and look_collection != blank
+  if look_image == blank and look_collection != blank and catalog_fallback == false
     assign look_image = look_collection.featured_image | default: look_collection.image
   endif
   if look_image == blank and product != blank
@@ -100,7 +108,7 @@
               >
             {%- endif -%}
 
-            {%- if look_count > 0 -%}
+            {%- if look_count > 0 and catalog_fallback == false -%}
               {%- assign hot_index = 0 -%}
               {%- if use_metafield -%}
                 {%- for item in mf_products limit: max_products -%}
@@ -174,7 +182,11 @@
                 {%- for item in look_collection.products limit: max_products -%}
                   <li class="look__list-item">
                     <a href="{{ item.url }}">
-                      <span class="look__list-num">0{{ forloop.index }}</span>
+                      {%- if catalog_fallback and item.featured_image != blank -%}
+                        <img class="look__thumbnail" src="{{ item.featured_image | image_url: width: 96 }}" width="48" height="60" loading="lazy" alt="">
+                      {%- elsif catalog_fallback == false -%}
+                        <span class="look__list-num">0{{ forloop.index }}</span>
+                      {%- endif -%}
                       <span class="look__list-title">{{ item.title }}</span>
                       {% render 'price', product: item %}
                     </a>
@@ -201,7 +213,7 @@
           {%- if section.settings.button_label != blank -%}
             <div class="look__actions">
               <a
-                href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+                href="{{ section.settings.button_link | default: look_collection.url | default: routes.all_products_collection_url }}"
                 class="btn btn--{{ section.settings.button_style | default: 'secondary' }}"
               >
                 {{ section.settings.button_label | escape }}
@@ -358,6 +370,13 @@
       "id": "show_product_list",
       "label": "Show product list alongside the image",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_catalog",
+      "label": "Show catalogue picks until a look is styled",
+      "info": "Shows product links without assigning markers to the editorial photo.",
+      "default": false
     },
     {
       "type": "checkbox",

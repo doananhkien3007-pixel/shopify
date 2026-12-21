@@ -4,44 +4,34 @@
       "type": "campaign",
       "settings": {
         "main_heading": true,
-        "height": 65,
-        "shade": 45,
-        "label": "Seasonal collections"
+        "height": 80,
+        "shade": 40,
+        "label": "The countryside collection"
       },
       "blocks": {
-        "coast": {
-          "type": "slide",
-          "settings": {
-            "kicker": "The summer collection",
-            "heading": "Riviera <em>Days</em>",
-            "button_label": "Shop new arrivals",
-            "artwork": "riviera",
-            "newest_first": true
-          }
-        },
         "lake": {
           "type": "slide",
           "settings": {
-            "kicker": "Occasionwear",
-            "heading": "Golden <em>Hour</em>",
-            "button_label": "Shop the collection",
+            "kicker": "The countryside collection",
+            "heading": "A country <em>romance</em>",
+            "button_label": "Shop new arrivals",
             "artwork": "garden",
-            "use_campaign_video": true
+            "use_campaign_video": true,
+            "newest_first": true
           }
         },
         "floral": {
           "type": "slide",
           "settings": {
-            "kicker": "A closer look",
-            "heading": "In <em>Bloom</em>",
-            "button_label": "Explore all pieces",
+            "kicker": "Lace & ribbon",
+            "heading": "Tied with <em>a bow</em>",
+            "button_label": "Explore the collection",
             "artwork": "detail"
           }
         }
       },
       "block_order": [
         "lake",
-        "coast",
         "floral"
       ]
     },
@@ -53,19 +43,19 @@
         "layout": "grid",
         "color_scheme": "light",
         "eyebrow": "",
-        "heading": "New arrivals",
+        "heading": "The country <em>wardrobe</em>",
         "text": "",
-        "button_label": "Shop all",
+        "button_label": "Shop all pieces",
         "alignment": "left",
         "heading_tag": "h2",
-        "collection": "all"
+        "collection": ""
       }
     },
     "collections": {
       "type": "collection-list",
       "settings": {
         "eyebrow": "",
-        "heading": "Shop by collection",
+        "heading": "Explore the <em>collection</em>",
         "text": "",
         "alignment": "left",
         "heading_tag": "h2",
@@ -89,7 +79,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "title_override": "Bestsellers",
+            "title_override": "Best sellers",
             "subtitle": "",
             "link_label": "Shop now",
             "fallback_sort": "best-selling"
@@ -99,7 +89,7 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "title_override": "Shop all",
+            "title_override": "All pieces",
             "subtitle": "",
             "link_label": "Shop now",
             "fallback_sort": "default"
@@ -112,144 +102,59 @@
         "collection_3"
       ]
     },
+    "look": {
+      "type": "shop-the-look",
+      "settings": {
+        "layout": "image_right",
+        "image_ratio": "portrait",
+        "color_scheme": "surface",
+        "eyebrow": "The lookbook",
+        "heading": "An afternoon <em>in lace</em>",
+        "text": "<p>A ribbon at the waist, a little lace at the collar. Our countryside edit takes its cue from the light on a late-summer meadow.</p>",
+        "heading_tag": "h2",
+        "button_style": "secondary",
+        "source": "blocks",
+        "metafield_namespace": "custom",
+        "metafield_key": "look_products",
+        "max_products": 3,
+        "show_numbers": true,
+        "show_product_list": true,
+        "hide_if_empty": false,
+        "collection": "",
+        "button_label": "Explore all pieces",
+        "show_catalog": true
+      }
+    },
     "atelier": {
       "type": "image-with-text",
       "settings": {
         "media_position": "left",
         "image_ratio": "square",
-        "color_scheme": "surface",
-        "eyebrow": "The atelier",
-        "heading": "In the <em>details</em>",
-        "text": "<p>Scalloped edges, a narrow ribbon, a row of covered buttons. Look closer at the finishing touches on our summer pieces.</p>",
+        "color_scheme": "light",
+        "eyebrow": "Our story",
+        "heading": "Through the <em>garden gate</em>",
+        "text": "<p>The English countryside is our starting point. Think rambling roses, the faded lining of a vintage dress and an afternoon that stretches into evening. Élan brings that romance to the everyday wardrobe.</p>",
         "heading_tag": "h2",
-        "button_label": "Discover the collection",
+        "button_label": "",
         "button_style": "secondary",
         "button2_style": "secondary"
       },
       "blocks": {},
       "block_order": []
     },
-    "look": {
-      "type": "shop-the-look",
-      "settings": {
-        "layout": "image_left",
-        "image_ratio": "portrait",
-        "color_scheme": "surface",
-        "eyebrow": "The edit",
-        "heading": "Shop the <em>look</em>",
-        "text": "<p>Layer the season's key pieces as styled by our atelier. Select a marker to discover each piece.</p>",
-        "heading_tag": "h2",
-        "button_style": "secondary",
-        "source": "collection",
-        "metafield_namespace": "custom",
-        "metafield_key": "look_products",
-        "max_products": 3,
-        "show_numbers": true,
-        "show_product_list": true,
-        "hide_if_empty": true,
-        "collection": "all",
-        "button_label": "Explore the collection"
-      },
-      "disabled": true
-    },
-    "journal": {
-      "type": "featured-blog",
-      "settings": {
-        "eyebrow": "The journal",
-        "heading": "Notes on <em>craft & living</em>",
-        "text": "<p>Considered reading on cloth, craft and the slower rhythms of getting dressed.</p>",
-        "button_label": "All stories",
-        "show_excerpt": true,
-        "show_date": true,
-        "columns": "3",
-        "alignment": "left",
-        "heading_tag": "h2",
-        "color_scheme": "light",
-        "blog": "news"
-      },
-      "disabled": true
-    },
-    "marquee": {
-      "type": "marquee",
-      "settings": {
-        "text": "New season — crafted in limited runs",
-        "separator": "✦",
-        "speed": 30,
-        "direction": "left",
-        "color_scheme": "surface",
-        "pause_on_hover": true
-      },
-      "disabled": true
-    },
-    "service": {
-      "type": "usp-bar",
-      "settings": {
-        "color_scheme": "light"
-      },
-      "blocks": {
-        "item_1": {
-          "type": "item",
-          "settings": {
-            "icon": "truck",
-            "title": "Complimentary shipping",
-            "text": "On all orders over £200"
-          }
-        },
-        "item_2": {
-          "type": "item",
-          "settings": {
-            "icon": "return",
-            "title": "Easy returns",
-            "text": "Return your order within 30 days"
-          }
-        },
-        "item_3": {
-          "type": "item",
-          "settings": {
-            "icon": "lock",
-            "title": "Secure checkout",
-            "text": "Powered by Shopify"
-          }
-        }
-      },
-      "block_order": [
-        "item_1",
-        "item_2",
-        "item_3"
-      ]
-    },
     "voucher": {
       "type": "voucher-signup",
       "settings": {
         "voucher_email_active": false
       }
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "settings": {
-        "color_scheme": "surface",
-        "layout": "centered",
-        "eyebrow": "Private access",
-        "heading": "Join the <em>Elan</em> letter",
-        "text": "<p>Private previews, new arrivals and styling notes — delivered occasionally, never often.</p>",
-        "highlights": "Private previews, Early access, Styling notes",
-        "button_label": "Subscribe",
-        "note": "<p>By subscribing you agree to our Privacy Policy. Unsubscribe at any time.</p>",
-        "heading_tag": "h2"
-      },
-      "disabled": true
     }
   },
   "order": [
     "hero",
     "featured",
     "collections",
-    "atelier",
     "look",
-    "journal",
-    "marquee",
-    "service",
-    "voucher",
-    "newsletter"
+    "atelier",
+    "voucher"
   ]
 }

@@ -55,67 +55,67 @@
         "type": "color",
         "id": "color_background",
         "label": "Page background",
-        "default": "#FFFFFF"
+        "default": "#F8F5EE"
       },
       {
         "type": "color",
         "id": "color_surface",
         "label": "Surface",
-        "default": "#F6F6F6"
+        "default": "#EEECE2"
       },
       {
         "type": "color",
         "id": "color_text",
         "label": "Primary text",
-        "default": "#101010"
+        "default": "#27372A"
       },
       {
         "type": "color",
         "id": "color_text_muted",
         "label": "Muted text",
-        "default": "#606060"
+        "default": "#62564B"
       },
       {
         "type": "color",
         "id": "color_border",
         "label": "Borders and dividers",
-        "default": "#E2E2E2"
+        "default": "#D8D2C4"
       },
       {
         "type": "color",
         "id": "color_accent",
         "label": "Accent",
-        "default": "#000000"
+        "default": "#354B34"
       },
       {
         "type": "color",
         "id": "color_accent_text",
         "label": "Text on accent",
-        "default": "#FFFFFF"
+        "default": "#F8F5EE"
       },
       {
         "type": "color",
         "id": "color_dark_background",
         "label": "Dark section background",
-        "default": "#0D0D0D"
+        "default": "#354B34"
       },
       {
         "type": "color",
         "id": "color_dark_text",
         "label": "Dark section text",
-        "default": "#FFFFFF"
+        "default": "#F8F5EE"
       },
       {
         "type": "color",
         "id": "color_sale",
         "label": "Sale price",
-        "default": "#101010"
+        "default": "#7A414A"
       },
       {
         "type": "color",
         "id": "color_success",
         "label": "Success / in stock",
-        "default": "#406546"
+        "default": "#354B34"
       },
       {
         "type": "color",
@@ -124,11 +124,22 @@
         "default": "#AB2626"
       },
       {
-        "type": "checkbox",
-        "id": "monochrome_home_images",
-        "label": "Black and white homepage photography",
-        "info": "Applies to the collection slideshow, collection list and image with text. Product photos keep their original colours.",
-        "default": false
+        "type": "color",
+        "id": "color_sage",
+        "label": "Sage",
+        "default": "#8D9C82"
+      },
+      {
+        "type": "color",
+        "id": "color_rose",
+        "label": "Dusty rose",
+        "default": "#D6B4B6"
+      },
+      {
+        "type": "color",
+        "id": "color_wood",
+        "label": "Warm brown",
+        "default": "#826B55"
       }
     ]
   },
@@ -136,10 +147,17 @@
     "name": "Typography",
     "settings": [
       {
+        "type": "checkbox",
+        "id": "use_garamond",
+        "label": "Use Cormorant Garamond for headings",
+        "info": "Uses the included font files. Turn off to use the Shopify heading font below.",
+        "default": true
+      },
+      {
         "type": "font_picker",
         "id": "type_heading_font",
-        "label": "Heading font",
-        "default": "playfair_display_n4"
+        "label": "Shopify heading font",
+        "default": "cormorant_n4"
       },
       {
         "type": "font_picker",
@@ -220,7 +238,7 @@
         "type": "checkbox",
         "id": "button_uppercase",
         "label": "Uppercase buttons and labels",
-        "default": true
+        "default": false
       },
       {
         "type": "range",
@@ -229,7 +247,7 @@
         "min": 0,
         "max": 20,
         "step": 1,
-        "default": 10
+        "default": 2
       }
     ]
   },
@@ -254,7 +272,7 @@
         "max": 144,
         "step": 8,
         "unit": "px",
-        "default": 72
+        "default": 80
       },
       {
         "type": "range",
@@ -264,7 +282,7 @@
         "max": 40,
         "step": 4,
         "unit": "px",
-        "default": 20
+        "default": 24
       },
       {
         "type": "range",
@@ -380,7 +398,7 @@
         "type": "checkbox",
         "id": "free_shipping_enabled",
         "label": "Show free shipping progress bar",
-        "default": true
+        "default": false
       },
       {
         "type": "range",

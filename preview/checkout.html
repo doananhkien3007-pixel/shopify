@@ -2,15 +2,28 @@
 <html lang="en" class="js" data-animations="true"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your bag · Élan preview</title>
-<style>:root {
+<link rel="preload" as="font" href="../assets/cormorant-garamond.woff2" type="font/woff2" crossorigin><style>@font-face {
+      font-family: "Cormorant Garamond";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("../assets/cormorant-garamond.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("../assets/cormorant-garamond-italic.woff2") format("woff2");
+    }:root {
     /* Typography */
-    --font-heading--family: Georgia, serif;
+    --font-heading--family: "Cormorant Garamond", Garamond, Georgia, serif;
     --font-heading--weight: 400;
     --font-heading--style: normal;
-    --font-body--family: "Helvetica Neue", Arial, sans-serif;
+    --font-body--family: Inter, "Helvetica Neue", Arial, sans-serif;
     --font-body--weight: 400;
     --font-body--style: normal;
-    --font-subheading--family: "Helvetica Neue", Arial, sans-serif;
+    --font-subheading--family: Inter, "Helvetica Neue", Arial, sans-serif;
     --font-subheading--weight: 500;
     --font-subheading--style: normal;
     --font-size-base: 16px;
@@ -19,25 +32,28 @@
     --font-size-h3: 32px;
     --heading-tracking: -0.02em;
     --body-leading: 1.6;
-    --button-transform: uppercase;
-    --button-tracking: 0.1em;
+    --button-transform: none;
+    --button-tracking: 0.02em;
     /* Color system */
-    --color-bg: #FFFFFF;
-    --color-surface: #F6F6F6;
-    --color-text: #101010;
-    --color-muted: #606060;
-    --color-border: #E2E2E2;
-    --color-accent: #000000;
-    --color-accent-text: #FFFFFF;
-    --color-dark-bg: #0D0D0D;
-    --color-dark-text: #FFFFFF;
-    --color-sale: #101010;
-    --color-success: #406546;
+    --color-bg: #F8F5EE;
+    --color-surface: #EEECE2;
+    --color-text: #27372A;
+    --color-muted: #62564B;
+    --color-border: #D8D2C4;
+    --color-accent: #354B34;
+    --color-accent-text: #F8F5EE;
+    --color-dark-bg: #354B34;
+    --color-dark-text: #F8F5EE;
+    --color-sale: #7A414A;
+    --color-success: #354B34;
     --color-error: #AB2626;
+    --color-sage: #8D9C82;
+    --color-rose: #D6B4B6;
+    --color-wood: #826B55;
     /* Layout */
     --page-width: 1440px;
-    --section-space: 72px;
-    --grid-gutter: 20px;
+    --section-space: 80px;
+    --grid-gutter: 24px;
     --gutter: clamp(1rem, 4vw, 3rem);
     --radius-card: 0px;
     --radius-button: 0px;
@@ -64,18 +80,7 @@
 <script src="store.js" defer></script><script src="preview.js" defer></script><script src="../assets/theme.js" defer></script>
 </head>
 <body class="template-cart" data-cart-type="drawer">
-<div class="shopify-section" id="shopify-section-announcement"><div
-    class="announcement-bar announcement-bar--accent"
-    data-announcement-bar
-    data-rotate-speed="5000"
-  >
-    <div class="container announcement-bar__inner">
-      <div class="announcement-bar__slides" data-announcement-slides aria-live="polite"><div
-            class="announcement-bar__slide is-active"
-            data-announcement-slide
-          >
-            <span>Complimentary shipping on orders over £200</span></div></div></div>
-  </div></div>
+<div class="shopify-section" id="shopify-section-announcement"></div>
 <div class="shopify-section" id="shopify-section-header"><style>
   #shopify-section-header {
     z-index: 90;
@@ -83,9 +88,9 @@
       top: 0;
   }
   #shopify-section-header .site-header {
-    --header-bg: #FFFFFF;
-    --header-text: #101010;
-    --header-transparent-text: #FFFFFF;
+    --header-bg: #F8F5EE;
+    --header-text: #354B34;
+    --header-transparent-text: #F8F5EE;
     --logo-width: 150px;
     --logo-width-mobile: 120px;
     background: var(--header-bg);
@@ -437,19 +442,6 @@
             </details></form>
         <aside class="cart-summary" aria-label="Order summary">
           <h2 class="cart-summary__title">Order summary</h2>
-          <div class="shipping-bar" data-free-shipping>
-    <p class="shipping-bar__text"><span>You are £32.00 away from complimentary shipping.</span></p>
-    <div
-      class="shipping-bar__track"
-      role="progressbar"
-      aria-label="Complimentary shipping progress"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="84"
-    >
-      <span class="shipping-bar__fill" style="width: 84%;"></span>
-    </div>
-  </div>
           <div class="cart-summary__row" aria-live="polite">
   <span>Estimated total</span>
   <span data-cart-subtotal>£168.00 GBP</span>
@@ -497,37 +489,10 @@
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a href="home.html" class="site-footer__logo" aria-label="Élan — Home"><span class="site-footer__logo-text">Élan</span></a><div class="site-footer__tagline rte">Womenswear for long days by the sea and evenings in the city.</div></div>
-      <div class="site-footer__columns"><div class="site-footer__column" ><h2 class="site-footer__heading">Explore</h2><ul class="site-footer__links" role="list"><li><a href="collection.html">New in</a></li><li><a href="collection.html?category=Dresses">Dresses</a></li><li><a href="collection.html?category=Tops">Tops</a></li><li><a href="collection.html?category=Trousers">Trousers</a></li><li><a href="home.html#shopify-section-atelier">Our story</a></li></ul></div><div class="site-footer__column site-footer__column--newsletter" ><h2 class="site-footer__heading">Letters from Élan</h2><div class="site-footer__text rte"><p>New collections, styling notes and early access to private sales.</p></div><form class="newsletter-form newsletter-form--footer">
-                  <input type="hidden" name="contact[tags]" value="newsletter">
-                  <div class="newsletter-form__field">
-                    <label class="visually-hidden" for="FooterNewsletterEmail-newsletter_3">Email address</label>
-                    <input
-                      id="FooterNewsletterEmail-newsletter_3"
-                      type="email"
-                      name="contact[email]"
-                      class="newsletter-form__input"
-                      value=""
-                      placeholder="Email address"
-                      autocomplete="email"
-                      required
-                    >
-                    <button type="submit" class="newsletter-form__submit" aria-label="Subscribe">
-                      <svg
-  class="icon icon--arrow-right "
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"
-  focusable="false"
-><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-                    </button>
-                  </div></form>
+        <a href="home.html" class="site-footer__logo" aria-label="Élan — Home"><span class="site-footer__logo-text">Élan</span></a><div class="site-footer__tagline rte">Romantic womenswear inspired by English gardens and the details of a vintage wardrobe.</div></div>
+      <div class="site-footer__columns"><div class="site-footer__column" ><h2 class="site-footer__heading">Explore</h2><ul class="site-footer__links" role="list"><li><a href="collection.html">New in</a></li><li><a href="collection.html?category=Dresses">Dresses</a></li><li><a href="collection.html?category=Tops">Tops</a></li><li><a href="collection.html?category=Trousers">Trousers</a></li><li><a href="home.html#shopify-section-atelier">Our story</a></li></ul></div><div class="site-footer__column" >
+                <h2 class="site-footer__heading">Customer care</h2>
+                <ul class="site-footer__links" role="list"><li><a href="mailto:care@example.com">Contact</a></li></ul>
               </div></div>
     </div>
     <div class="site-footer__bottom">
@@ -563,19 +528,7 @@
 ><path d="M5 5l14 14M19 5 5 19"/></svg>
       </button>
     </div>
-    <div class="cart-drawer__body" data-cart-drawer-body><div class="shipping-bar" data-free-shipping>
-    <p class="shipping-bar__text"><span>You are £32.00 away from complimentary shipping.</span></p>
-    <div
-      class="shipping-bar__track"
-      role="progressbar"
-      aria-label="Complimentary shipping progress"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="84"
-    >
-      <span class="shipping-bar__fill" style="width: 84%;"></span>
-    </div>
-  </div>
+    <div class="cart-drawer__body" data-cart-drawer-body>
         <div class="cart-drawer__items"><div class="cart-item" data-cart-line data-line-key="101:preview">
   <a href="index.html?piece=livia" class="cart-item__media" tabindex="-1" aria-hidden="true"><img
         src="../assets/livia.webp"
@@ -667,7 +620,8 @@
     </div>
   </div>
 </div>
-</div><details class="cart-note">
+</div>
+        <details class="cart-note">
             <summary class="cart-note__summary">
               <span>Add an order note</span>
               <svg

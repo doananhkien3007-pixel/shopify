@@ -11,8 +11,8 @@
         "show_breadcrumbs": true,
         "button_style": "primary",
         "eyebrow": "Lookbook",
-        "heading": "The <em>Edit</em>",
-        "text": "<p>Quiet silhouettes, natural fibres and the ease of pieces designed to be layered, lived in and kept.</p>",
+        "heading": "The meadow <em>lookbook</em>",
+        "text": "<p>Ribbon, lace and the colours of an English summer.</p>",
         "button_label": ""
       }
     },
@@ -22,97 +22,26 @@
         "layout": "image_left",
         "image_ratio": "portrait",
         "color_scheme": "light",
-        "eyebrow": "Look 01",
-        "heading": "The summer <em>wardrobe</em>",
-        "text": "<p>Select a marker to explore each piece.</p>",
+        "eyebrow": "",
+        "heading": "At the <em>water’s edge</em>",
+        "text": "<p>Soft silhouettes for the last light of the afternoon.</p>",
         "heading_tag": "h2",
         "button_style": "secondary",
-        "source": "collection",
+        "source": "blocks",
         "metafield_namespace": "custom",
         "metafield_key": "look_products",
-        "max_products": 4,
+        "max_products": 3,
         "show_numbers": true,
         "show_product_list": true,
-        "hide_if_empty": true,
+        "hide_if_empty": false,
         "button_label": "Shop all pieces",
-        "collection": "all"
+        "collection": "",
+        "show_catalog": true
       }
-    },
-    "marquee": {
-      "type": "marquee",
-      "settings": {
-        "text": "The Edit — Spring / Summer 2026",
-        "separator": "✦",
-        "speed": 26,
-        "direction": "left",
-        "color_scheme": "surface",
-        "pause_on_hover": true
-      }
-    },
-    "looks": {
-      "type": "lookbook-grid",
-      "settings": {
-        "eyebrow": "Lookbook",
-        "heading": "The season in <em>focus</em>",
-        "alignment": "left",
-        "heading_tag": "h2",
-        "layout": "editorial",
-        "image_ratio": "portrait",
-        "show_products": true,
-        "products_per_look": 3,
-        "color_scheme": "surface",
-        "text": "<p>From crisp linen in the morning to satin after sunset.</p>"
-      },
-      "blocks": {
-        "look_1": {
-          "type": "look",
-          "settings": {
-            "subtitle": "Look 01",
-            "link_label": "Discover",
-            "title": "The Tailored Edit",
-            "collection": ""
-          }
-        },
-        "look_2": {
-          "type": "look",
-          "settings": {
-            "subtitle": "Look 02",
-            "link_label": "Discover",
-            "title": "Soft Layers",
-            "collection": ""
-          }
-        },
-        "look_3": {
-          "type": "look",
-          "settings": {
-            "subtitle": "Look 03",
-            "link_label": "Discover",
-            "title": "After Dark",
-            "collection": ""
-          }
-        },
-        "look_4": {
-          "type": "look",
-          "settings": {
-            "subtitle": "Look 04",
-            "link_label": "Discover",
-            "title": "Weekend Ease",
-            "collection": ""
-          }
-        }
-      },
-      "block_order": [
-        "look_1",
-        "look_2",
-        "look_3",
-        "look_4"
-      ]
     }
   },
   "order": [
     "hero",
-    "look_1",
-    "marquee",
-    "looks"
+    "look_1"
   ]
 }

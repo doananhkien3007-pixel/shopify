@@ -30,7 +30,7 @@
 
       {%- if section.settings.show_banner -%}
         {%- if banner_style == 'image' and collection.image != blank -%}
-          <header class="collection-hero collection-hero--image" data-reveal>
+          <header class="collection-hero collection-hero--image">
             <img
               src="{{ collection.image | image_url: width: 2000 }}"
               srcset="{{ collection.image | image_url: width: 750 }} 750w, {{ collection.image | image_url: width: 1100 }} 1100w, {{ collection.image | image_url: width: 1500 }} 1500w, {{ collection.image | image_url: width: 2000 }} 2000w, {{ collection.image | image_url: width: 2600 }} 2600w"
@@ -43,18 +43,22 @@
             >
             <span class="collection-hero__veil" aria-hidden="true"></span>
             <div class="collection-hero__content collection-hero__content--overlay">
-              <p class="eyebrow">{{ section.settings.eyebrow | default: 'Collection' | escape }}</p>
-              <h1 class="collection-hero__title">{{ collection.title }}</h1>
+              {%- if section.settings.eyebrow != blank -%}
+                <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+              {%- endif -%}
+              <h1 class="collection-hero__title">{{ collection.title | escape }}</h1>
               {%- if collection.description != blank -%}
                 <p class="collection-hero__description">{{ collection.description | strip_html | truncatewords: 32 }}</p>
               {%- endif -%}
             </div>
           </header>
         {%- else -%}
-          <header class="collection-hero collection-hero--minimal" data-reveal>
+          <header class="collection-hero collection-hero--minimal">
             <div class="collection-hero__content">
-              <p class="eyebrow">{{ section.settings.eyebrow | default: 'Collection' | escape }}</p>
-              <h1 class="collection-hero__title">{{ collection.title }}</h1>
+              {%- if section.settings.eyebrow != blank -%}
+                <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+              {%- endif -%}
+              <h1 class="collection-hero__title">{{ collection.title | escape }}</h1>
             </div>
             {%- if collection.description != blank -%}
               <div class="collection-hero__description rte">{{ collection.description }}</div>
@@ -62,7 +66,7 @@
           </header>
         {%- endif -%}
       {%- else -%}
-        <h1 class="visually-hidden">{{ collection.title }}</h1>
+        <h1 class="visually-hidden">{{ collection.title | escape }}</h1>
       {%- endif -%}
 
       <form id="FacetFilterForm" class="facets" data-facets-form>

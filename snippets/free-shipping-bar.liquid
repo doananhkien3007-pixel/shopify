@@ -1,4 +1,4 @@
-{%- if settings.free_shipping_enabled -%}
+{%- if settings.free_shipping_enabled and settings.free_shipping_threshold > 0 and cart.currency.iso_code == shop.currency -%}
   {%- liquid
     assign threshold = settings.free_shipping_threshold | times: 100
     assign cart_total = cart.total_price

@@ -130,13 +130,17 @@
       <a href="{{ product.url }}">{{ product.title | escape }}</a>
     </h3>
     {% render 'price', product: product %}
-    {%- if settings.show_card_swatches and color_option != nil and color_option.values.size > 1 -%}
+    {%- if settings.show_card_swatches and color_option != nil and color_option.values.size > 0 -%}
       <div class="product-card__swatches" aria-label="{{ 'general.products.color' | t }}">
         {%- for value in color_option.values limit: 4 -%}
           {%- capture swatch_style -%}{% render 'swatch-style', value: value %}{%- endcapture -%}
-          <span class="product-card__swatch" style="{{ swatch_style }}" title="{{ value.name | escape }}"></span>
+          <span class="product-card__swatch" style="{{ swatch_style }}" title="{{ value.name | escape }}">
+            <span class="visually-hidden">{{ value.name | escape }}</span>
+          </span>
         {%- endfor -%}
-        {%- if color_option.values.size > 4 -%}
+        {%- if color_option.values.size == 1 -%}
+          <span class="product-card__colour">{{ color_option.values.first.name | escape }}</span>
+        {%- elsif color_option.values.size > 4 -%}
           <span class="product-card__swatch-more">+{{ color_option.values.size | minus: 4 }}</span>
         {%- endif -%}
       </div>

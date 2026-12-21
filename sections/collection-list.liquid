@@ -3,7 +3,7 @@
   assign image_ratio = section.settings.image_ratio | default: 'portrait'
   assign scheme = section.settings.color_scheme | default: 'light'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
-  assign fallback_frames = 'terrace.webp,portico.webp,video-frame-03-meadow-walk-portrait.jpg,video-frame-06-lakeside-wings-portrait.jpg' | split: ','
+  assign fallback_frames = 'video-frame-03-meadow-walk-portrait.jpg,video-frame-04-lace-bow-detail-portrait.jpg,video-frame-02-over-shoulder-portrait.jpg,video-frame-06-lakeside-wings-portrait.jpg' | split: ','
 -%}
 <section class="section collection-list collection-list--{{ scheme }}">
   <div class="container">
@@ -65,8 +65,8 @@
               {%- elsif request.page_type == 'index' -%}
                 <img
                   src="{{ fallback_frame | asset_url }}"
-                  width="{% if frame_index < 2 %}1122{% else %}720{% endif %}"
-                  height="{% if frame_index < 2 %}1402{% else %}900{% endif %}"
+                  width="720"
+                  height="900"
                   alt="{{ col_title | escape }}"
                   class="collection-card__img"
                   loading="{{ loading }}"

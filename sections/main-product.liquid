@@ -219,12 +219,36 @@
           {%- for block in section.blocks -%}
             {%- case block.type -%}
               {%- when 'trust' -%}
-                {%- assign trust_icon = block.settings.icon | default: 'truck' -%}
+                {%- liquid
+                  assign trust_icon = block.settings.icon | default: 'truck'
+                  assign policy_url = ''
+                  case block.settings.policy
+                    when 'shipping'
+                      assign policy_url = shop.shipping_policy.url
+                    when 'refund'
+                      assign policy_url = shop.refund_policy.url
+                      if policy_url == blank
+                        assign policy_url = pages.contact.url
+                        if policy_url == blank and shop.email != blank
+                          assign policy_url = 'mailto:' | append: shop.email
+                        endif
+                      endif
+                  endcase
+                -%}
                 <div class="product-trust" {{ block.shopify_attributes }}>
                   <span class="product-trust__icon">{% render 'icon', name: trust_icon, size: 18 %}</span>
                   <span class="product-trust__text">
                     <span class="product-trust__title">{{ block.settings.title | escape }}</span>
-                    {%- if block.settings.text != blank -%}
+                    {%- if policy_url != blank -%}
+                      <a class="product-trust__sub" href="{{ policy_url | escape }}">
+                        {%- if block.settings.policy == 'refund' and shop.refund_policy.url == blank -%}
+                          {{ 'general.navigation.contact' | t }}
+                        {%- else -%}
+                          {%- assign policy_name = block.settings.title | downcase -%}
+                          {{ 'general.products.view_policy' | t: policy: policy_name | escape }}
+                        {%- endif -%}
+                      </a>
+                    {%- elsif block.settings.text != blank -%}
                       <span class="product-trust__sub">{{ block.settings.text | escape }}</span>
                     {%- endif -%}
                   </span>
@@ -271,6 +295,10 @@
 
               {%- when 'size_guide' -%}
                 {%- assign guide_page = block.settings.page -%}
+                {%- assign size_guide = product.metafields.custom.size_guide -%}
+                {%- if size_guide.type == 'page_reference' and size_guide.value.content != blank -%}
+                  {%- assign guide_page = size_guide.value -%}
+                {%- endif -%}
                 {%- unless size_position -%}
                   <div class="product-info__block size-guide-trigger-wrap">{{ guide_button }}</div>
                 {%- endunless -%}
@@ -284,13 +312,17 @@
                         <p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>
                       {%- endif -%}
                       <h2 class="size-guide__title">{{ block.settings.heading | default: 'Size guide' | escape }}</h2>
-                      {%- if block.settings.description != blank -%}
-                        <div class="size-guide__description rte">{{ block.settings.description }}</div>
-                      {%- endif -%}
-                      {%- if guide_page != blank -%}
+                      {%- if size_guide.type == 'rich_text_field' and size_guide.value != blank -%}
+                        <div class="size-guide__table rte">{{ size_guide | metafield_tag }}</div>
+                      {%- elsif guide_page.content != blank -%}
                         <div class="size-guide__table rte">{{ guide_page.content }}</div>
-                      {%- elsif block.settings.chart != blank -%}
-                        <div class="size-guide__table rte">{{ block.settings.chart }}</div>
+                      {%- else -%}
+                        {%- if block.settings.description != blank -%}
+                          <div class="size-guide__description rte">{{ block.settings.description }}</div>
+                        {%- endif -%}
+                        {%- if block.settings.chart != blank -%}
+                          <div class="size-guide__table rte">{{ block.settings.chart }}</div>
+                        {%- endif -%}
                       {%- endif -%}
                       {%- if block.settings.footnote != blank -%}
                         <div class="size-guide__footnote rte">{{ block.settings.footnote }}</div>
@@ -692,25 +724,25 @@
           "type": "richtext",
           "id": "description",
           "label": "Description",
-          "default": "<p>Our pieces are cut to a relaxed, true-to-size fit. Compare the garment measurements below with a piece you already own.</p>"
+          "default": "<p>Approximate women’s size conversions. Check the fit notes for each piece.</p>"
         },
         {
           "type": "html",
           "id": "chart",
           "label": "Size chart (HTML table)",
-          "default": "<table><thead><tr><th>Size</th><th>UK</th><th>EU</th><th>US</th><th>Bust (cm)</th><th>Waist (cm)</th><th>Hip (cm)</th></tr></thead><tbody><tr><td>XS</td><td>6</td><td>34</td><td>2</td><td>80–84</td><td>62–66</td><td>88–92</td></tr><tr><td>S</td><td>8</td><td>36</td><td>4</td><td>84–88</td><td>66–70</td><td>92–96</td></tr><tr><td>M</td><td>10</td><td>38</td><td>6</td><td>88–94</td><td>70–76</td><td>96–102</td></tr><tr><td>L</td><td>12</td><td>40</td><td>8</td><td>94–100</td><td>76–82</td><td>102–108</td></tr><tr><td>XL</td><td>14</td><td>42</td><td>10</td><td>100–106</td><td>82–88</td><td>108–114</td></tr></tbody></table>"
+          "default": "<table><thead><tr><th scope=\"col\">Size</th><th scope=\"col\">US</th><th scope=\"col\">UK</th></tr></thead><tbody><tr><th scope=\"row\">XS</th><td>2</td><td>6</td></tr><tr><th scope=\"row\">S</th><td>4</td><td>8</td></tr><tr><th scope=\"row\">M</th><td>6</td><td>10</td></tr><tr><th scope=\"row\">L</th><td>8</td><td>12</td></tr><tr><th scope=\"row\">XL</th><td>10</td><td>14</td></tr></tbody></table>"
         },
         {
           "type": "page",
           "id": "page",
           "label": "Page override (optional)",
-          "info": "If selected, the page content replaces the size chart above."
+          "info": "Overrides the chart. A product’s custom.size_guide page reference or rich text takes priority."
         },
         {
           "type": "richtext",
           "id": "footnote",
           "label": "Footnote",
-          "default": "<p>Between sizes? Size up for a relaxed fit or contact our client care team for personal advice.</p>"
+          "default": "<p>For help choosing a size, contact customer care with your measurements.</p>"
         }
       ]
     },
@@ -778,13 +810,24 @@
           "type": "text",
           "id": "title",
           "label": "Title",
-          "default": "Complimentary shipping"
+          "default": "Shipping"
         },
         {
           "type": "text",
           "id": "text",
           "label": "Text",
-          "default": "On orders over £200"
+          "default": "Rates at checkout"
+        },
+        {
+          "type": "select",
+          "id": "policy",
+          "label": "Link to shop policy",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "Text only" },
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "refund", "label": "Refunds and returns" }
+          ]
         }
       ]
     },

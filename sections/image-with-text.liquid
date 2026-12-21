@@ -26,10 +26,13 @@
             >
           {%- else -%}
             <img
-              src="{{ 'video-frame-01-wings-sky-portrait.jpg' | asset_url }}"
-              width="720"
-              height="900"
-              alt="Élan atelier editorial — winged figure under an open sky"
+              src="{{ 'country-garden.webp' | asset_url }}"
+              srcset="{{ 'country-garden-small.webp' | asset_url }} 648w, {{ 'country-garden.webp' | asset_url }} 1296w"
+              sizes="(min-width: 990px) 52vw, 100vw"
+              width="1296"
+              height="864"
+              alt="An ivory dress beside a rose-covered English garden gate"
+              style="object-position: 36% center"
               class="editorial__img"
               loading="lazy"
               decoding="async"
@@ -44,17 +47,6 @@
               sizes="(min-width: 990px) 18vw, 36vw"
               width="{{ image_secondary.width }}"
               height="{{ image_secondary.height }}"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            >
-          </div>
-        {%- elsif image == blank and request.page_type == 'index' -%}
-          <div class="editorial__secondary" aria-hidden="true">
-            <img
-              src="{{ 'video-frame-04-lace-bow-detail-portrait.jpg' | asset_url }}"
-              width="720"
-              height="900"
               alt=""
               loading="lazy"
               decoding="async"
