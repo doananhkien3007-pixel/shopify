@@ -29,7 +29,7 @@
         <div class="campaign__slide" data-campaign-slide {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
           <picture class="campaign__media">
             {%- if show_campaign_video and photo == blank -%}
-              <img src="{{ 'golden-hour-poster.webp' | asset_url }}" width="1280" height="710" alt=""
+              <img src="{{ 'golden-hour-lookbook-poster.webp' | asset_url }}" width="1280" height="710" alt=""
                 loading="{{ loading }}" fetchpriority="{{ priority }}" style="--mobile-focal: 56% center;">
             {%- elsif photo != blank -%}
               {%- if mobile != blank -%}
@@ -55,8 +55,8 @@
           </picture>
           {%- if show_campaign_video -%}
             <video class="campaign__video" data-campaign-video muted playsinline loop preload="none" aria-hidden="true">
-              <source data-src="{{ 'golden-hour.webm' | asset_url }}" type="video/webm">
-              <source data-src="{{ 'golden-hour.mp4' | asset_url }}" type="video/mp4">
+              <source data-src="{{ 'golden-hour-lookbook.webm' | asset_url }}" type="video/webm">
+              <source data-src="{{ 'golden-hour-lookbook.mp4' | asset_url }}" type="video/mp4">
             </video>
             <button class="campaign__video-toggle" type="button" data-campaign-video-toggle
               data-play-label="{{ 'general.accessibility.play_video' | t | escape }}"
