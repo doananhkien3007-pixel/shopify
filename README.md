@@ -1,8 +1,8 @@
 # Élan — Editorial Fashion Theme for Shopify
 
-A complete Online Store 2.0 fashion theme built for UK, EU and US boutiques. Élan pairs a quiet-luxury editorial art direction (warm ivory, wine red, Playfair Display and Inter) with a conversion-focused commerce layer: mega menu, quick view, quick add, AJAX cart drawer, colour swatches, size guide, sticky add to bag, predictive search, filtering, recently viewed, recommendations, cross-sell and shop-the-look.
+A complete Online Store 2.0 fashion theme built for UK, EU and US boutiques. Élan pairs a quiet-luxury editorial art direction (bright white, black, Playfair Display and Inter) with a conversion-focused commerce layer: mega menu, quick view, quick add, AJAX cart drawer, colour swatches, size guide, sticky add to bag, predictive search, filtering, recently viewed, recommendations, cross-sell and shop-the-look.
 
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **Shopify Online Store 2.0:** JSON templates, sections everywhere, theme app blocks
 - **No build step, no external JavaScript libraries:** one CSS file + one deferred JS file
 - **Markets ready:** language and country/currency selectors (header, mobile drawer, footer)
@@ -12,7 +12,7 @@ A complete Online Store 2.0 fashion theme built for UK, EU and US boutiques. Él
 ## Quick start
 
 - Open [the storefront preview](preview/home.html), [collection](preview/collection.html), [product](preview/index.html) or [bag](preview/checkout.html) directly in a browser. These local snapshots use sample products, system fonts and a simulated cart. They do not send orders, addresses, payments or newsletter signups.
-- Upload `Elan-1.1.0.zip` as an unpublished theme. Only the Shopify directories belong in the archive. Store settings, products and menus come from Shopify.
+- Upload `Elan-1.1.1.zip` as an unpublished theme. Only the Shopify directories belong in the archive. Store settings, products and menus come from Shopify.
 - In **Collection slideshow**, choose images, links and an optional matching product for each slide. The original **Hero banner** remains available for video. In **Featured collection**, select a collection sorted newest first. The default uses the full catalogue.
 - In **Collection list**, select your own collections and update the titles. Unassigned starter cards open the catalogue sorted by date, sales or the shop default. The header uses your existing main menu.
 - Confirm the sample shipping threshold, returns period, care instructions, size chart, contact information and marketing copy before publishing. The progress bar is a display setting. Configure shipping rates and eligible markets in Shopify.
@@ -40,19 +40,19 @@ The supplied export was audited before any code was written.
 
 | Token | Value / control |
 | --- | --- |
-| Page background | `#FFFDF9` |
-| Soft surface | `#F4EFE9` |
-| Text | `#28201F` |
-| Accent | `#702534` |
-| Dark sections | `#331A20` / `#FFF9F0` |
-| Sale price | `#962535` |
+| Page background | `#FFFFFF` |
+| Soft surface | `#F6F6F6` |
+| Text | `#101010` |
+| Accent | `#000000` |
+| Dark sections | `#0D0D0D` / `#FFFFFF` |
+| Sale price | `#101010` |
 | Headings | Playfair Display regular (theme setting) |
 | Body / labels | Inter regular / medium (theme settings) |
 | Layout | 1440 px content max, fluid gutters, generous editorial spacing |
 | Radius | Square by default (0 px), adjustable for cards, buttons and inputs |
 | Motion | Slow fade-and-rise reveals, soft image zoom, marquee, drawer/modal entrances; fully disabled for `prefers-reduced-motion` |
 
-All tokens are editable in **Theme settings** ( colours, typography, sizes, spacing, corner radii, motion, product cards, cart, search, social links).
+Change the palette in **Theme settings → Colors**. Turn off **Black and white homepage photography** to restore the original colours in the slideshow, collection tiles and image-with-text sections. Product photos and colour swatches always retain their original colours.
 
 ---
 

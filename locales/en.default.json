@@ -87,6 +87,8 @@
       "shipping_notice": "Shipping and taxes confirmed at checkout."
     },
     "products": {
+      "read_more": "Read more",
+      "read_less": "Show less",
       "add_to_bag": "Add to bag",
       "adding": "Adding…",
       "added": "Added to bag",

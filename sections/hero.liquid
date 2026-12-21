@@ -17,11 +17,11 @@
   #shopify-section-{{ section.id }} .hero {
     --hero-overlay-opacity: {{ overlay_opacity }};
     {% if text_color == 'dark' %}
-      --hero-overlay-color: 247 244 239;
+      --hero-overlay-color: 255 255 255;
       --hero-text: var(--color-text);
     {% else %}
-      --hero-overlay-color: 15 13 11;
-      --hero-text: #FBF8F3;
+      --hero-overlay-color: 0 0 0;
+      --hero-text: #fff;
     {% endif %}
   }
 {% endstyle %}
@@ -671,7 +671,7 @@
       "id": "text_color",
       "label": "Text color over media",
       "options": [
-        { "value": "light", "label": "Light (ivory)" },
+        { "value": "light", "label": "Light (white)" },
         { "value": "dark", "label": "Dark (ink)" }
       ],
       "default": "light"
@@ -747,8 +747,8 @@
       "label": "Primary button style",
       "options": [
         { "value": "primary", "label": "Ink (dark)" },
-        { "value": "accent", "label": "Oxblood accent" },
-        { "value": "light", "label": "Ivory" },
+        { "value": "accent", "label": "Accent" },
+        { "value": "light", "label": "White" },
         { "value": "secondary", "label": "Outline (dark text)" },
         { "value": "outline-light", "label": "Outline (light text)" }
       ],
@@ -771,8 +771,8 @@
       "label": "Secondary button style",
       "options": [
         { "value": "primary", "label": "Ink (dark)" },
-        { "value": "accent", "label": "Oxblood accent" },
-        { "value": "light", "label": "Ivory" },
+        { "value": "accent", "label": "Accent" },
+        { "value": "light", "label": "White" },
         { "value": "secondary", "label": "Outline (dark text)" },
         { "value": "outline-light", "label": "Outline (light text)" }
       ],

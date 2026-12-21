@@ -66,6 +66,10 @@
     --color-dark-text: {{ settings.color_dark_text }};
     --color-sale: {{ settings.color_sale }};
     --color-success: {{ settings.color_success }};
+    --color-error: {{ settings.color_error }};
+    {% if settings.monochrome_home_images %}
+      --home-photo-filter: grayscale(1) brightness(1.08) contrast(1.04);
+    {% endif %}
 
     /* Layout */
     --page-width: {{ settings.page_width }}px;

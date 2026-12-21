@@ -20,9 +20,45 @@
   assign gallery_fit = section.settings.media_fit | default: 'cover'
   assign gallery_ratio = section.settings.media_ratio | default: 'portrait'
   assign thumbs_position = section.settings.thumbnails_position | default: 'below'
-  assign media_count_padded = media_count | prepend: '0' | slice: -2, 2
+  assign media_count_padded = media_count
+  if media_count < 10
+    assign media_count_padded = media_count | prepend: '0'
+  endif
+  assign paired_gallery = false
+  if thumbs_position == 'paired'
+    assign thumbs_position = 'none'
+    assign image_count = product.media | where: 'media_type', 'image' | size
+    if media_count > 1 and image_count == media_count and gallery_ratio != 'adapt'
+      assign paired_gallery = true
+    endif
+  endif
+
+  assign guide = section.blocks | where: 'type', 'size_guide' | first
+  assign picker = section.blocks | where: 'type', 'variant_picker' | first
+  assign guide_id = 'SizeGuide-' | append: section.id
+  if guide and picker and product.has_only_default_variant == false
+    for option in product.options_with_values
+      assign option_name = option.name | downcase
+      if option_name contains 'size' or option_name == 'taille' or option_name == 'kích thước' or option_name == 'talla' or option_name == 'größe' or option_name == 'taglia'
+        assign size_position = option.position
+        break
+      endif
+    endfor
+  endif
 
 -%}
+
+{%- if guide -%}
+  {%- capture guide_button -%}
+    <button type="button" class="size-guide__trigger" data-size-guide-open
+      data-size-guide-target="{{ guide_id }}" aria-haspopup="dialog" aria-controls="{{ guide_id }}" {{ guide.shopify_attributes }}>
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M1 6h18v8H1zM4 6v3m3-3v5m3-5v3m3-3v5m3-5v3"/>
+      </svg>
+      <span>{{ guide.settings.label | default: 'Size guide' | escape }}</span>
+    </button>
+  {%- endcapture -%}
+{%- endif -%}
 
 <section class="product-page product-page--{{ scheme }}" data-product-section>
   <div class="container">
@@ -33,7 +69,7 @@
     {%- endif -%}
 
     <div
-      class="product-page__grid product-page__grid--media-{{ section.settings.media_position | default: 'left' }} product-page__grid--media-{{ section.settings.media_size | default: 'large' }}"
+      class="product-page__grid{% if paired_gallery %} product-page__grid--paired{% endif %} product-page__grid--media-{{ section.settings.media_position | default: 'left' }} product-page__grid--media-{{ section.settings.media_size | default: 'large' }}"
       data-product-root
       data-product-handle="{{ product.handle }}"
       data-product-id="{{ product.id }}"
@@ -49,7 +85,7 @@
             <div class="product-gallery__stage" data-gallery-stage>
               {%- for media in product.media -%}
                 <div
-                  class="product-gallery__slide{% if forloop.first %} is-active{% endif %}"
+                  class="product-gallery__slide{% if forloop.first %} is-active{% elsif forloop.index == 2 and paired_gallery %} is-adjacent{% endif %}"
                   data-media-id="{{ media.id }}"
                   data-media-type="{{ media.media_type }}"
                 >
@@ -67,13 +103,13 @@
                           <img
                             src="{{ media | image_url: width: 1000 }}"
                             srcset="{{ media | image_url: width: 500 }} 500w, {{ media | image_url: width: 750 }} 750w, {{ media | image_url: width: 1000 }} 1000w, {{ media | image_url: width: 1300 }} 1300w, {{ media | image_url: width: 1600 }} 1600w, {{ media | image_url: width: 2000 }} 2000w"
-                            sizes="(min-width: 990px) 56vw, 100vw"
+                            sizes="{% if paired_gallery %}(min-width: 1100px) 32vw, {% endif %}(min-width: 990px) 56vw, 100vw"
                             width="{{ media.width }}"
                             height="{{ media.height }}"
                             alt="{{ media.alt | escape }}"
                             class="product-gallery__img"
                             style="object-position: {{ media.preview_image.presentation.focal_point | default: 'center' }};"
-                            loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                            loading="{% if forloop.first or paired_gallery and forloop.index == 2 %}eager{% else %}lazy{% endif %}"
                             {% if forloop.first %}fetchpriority="high"{% endif %}
                             decoding="async"
                           >
@@ -83,13 +119,13 @@
                         <img
                           src="{{ media | image_url: width: 1000 }}"
                           srcset="{{ media | image_url: width: 500 }} 500w, {{ media | image_url: width: 750 }} 750w, {{ media | image_url: width: 1000 }} 1000w, {{ media | image_url: width: 1300 }} 1300w, {{ media | image_url: width: 1600 }} 1600w, {{ media | image_url: width: 2000 }} 2000w"
-                          sizes="(min-width: 990px) 56vw, 100vw"
+                          sizes="{% if paired_gallery %}(min-width: 1100px) 32vw, {% endif %}(min-width: 990px) 56vw, 100vw"
                           width="{{ media.width }}"
                           height="{{ media.height }}"
                           alt="{{ media.alt | escape }}"
                           class="product-gallery__img"
                           style="object-position: {{ media.preview_image.presentation.focal_point | default: 'center' }};"
-                          loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                          loading="{% if forloop.first or paired_gallery and forloop.index == 2 %}eager{% else %}lazy{% endif %}"
                           {% if forloop.first %}fetchpriority="high"{% endif %}
                           decoding="async"
                         >
@@ -200,7 +236,15 @@
                 {%- endif -%}
 
               {%- when 'title' -%}
-                <h1 class="product-info__title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+                <div class="product-info__heading-row" {{ block.shopify_attributes }}>
+                  <h1 class="product-info__title">{{ product.title | escape }}</h1>
+                  {%- if section.settings.show_share -%}
+                    <button type="button" class="product-info__share" data-share-native data-share-title="{{ product.title | escape }}"
+                      aria-label="{{ 'general.blog.share' | t }}" title="{{ 'general.blog.share' | t }}">
+                      {% render 'icon', name: 'share', size: 19 %}
+                    </button>
+                  {%- endif -%}
+                </div>
 
               {%- when 'price' -%}
                 <div class="product-info__price" {{ block.shopify_attributes }}>
@@ -220,27 +264,16 @@
                   current_variant: current_variant,
                   swatch_trigger: block.settings.swatch_trigger,
                   show_selected: block.settings.show_selected,
+                  size_position: size_position,
+                  guide_button: guide_button,
                   attributes: block.shopify_attributes
                 %}
 
               {%- when 'size_guide' -%}
-                {%- liquid
-                  assign guide_id = 'SizeGuide-' | append: section.id
-                  assign guide_page = block.settings.page
-                -%}
-                <div class="product-info__block size-guide-trigger-wrap" {{ block.shopify_attributes }}>
-                  <button
-                    type="button"
-                    class="size-guide__trigger link-arrow"
-                    data-size-guide-open
-                    data-size-guide-target="{{ guide_id }}"
-                    aria-haspopup="dialog"
-                  >
-                    {% render 'icon', name: 'info', size: 17 %}
-                    <span>{{ block.settings.label | default: 'Size guide' | escape }}</span>
-                  </button>
-                </div>
-
+                {%- assign guide_page = block.settings.page -%}
+                {%- unless size_position -%}
+                  <div class="product-info__block size-guide-trigger-wrap">{{ guide_button }}</div>
+                {%- endunless -%}
                 <dialog class="modal size-guide-modal" id="{{ guide_id }}" aria-label="{{ block.settings.heading | default: 'Size guide' | escape }}">
                   <div class="modal__panel size-guide__panel">
                     <button type="button" class="modal__close" data-size-guide-close aria-label="{{ 'general.accessibility.close' | t }}">
@@ -311,6 +344,7 @@
                         data-main-atc
                         {% unless current_variant.available %}disabled{% endunless %}
                       >
+                        {% render 'icon', name: 'bag', size: 18 %}
                         <span data-add-to-cart-text>
                           {%- if current_variant.available -%}
                             {{ add_label | escape }}
@@ -346,7 +380,19 @@
                     {%- if block.settings.heading != blank -%}
                       <h2 class="product-info__heading">{{ block.settings.heading | escape }}</h2>
                     {%- endif -%}
-                    <div class="product-description__content rte">{{ description_content }}</div>
+                    {%- assign plain_description = description_content | strip_html | strip -%}
+                    {%- if block.settings.compact and plain_description.size > 190 -%}
+                      <details class="product-description__expand">
+                        <summary>
+                          <span class="product-description__excerpt">{{ plain_description | truncate: 165 | escape }}</span>
+                          <span class="product-description__more">{{ 'general.products.read_more' | t }}</span>
+                          <span class="product-description__less">{{ 'general.products.read_less' | t }}</span>
+                        </summary>
+                        <div class="product-description__content rte">{{ description_content }}</div>
+                      </details>
+                    {%- else -%}
+                      <div class="product-description__content rte">{{ description_content }}</div>
+                    {%- endif -%}
                   </div>
                 {%- endif -%}
 
@@ -393,7 +439,7 @@
     </div>
   </div>
 
-  {%- if section.settings.enable_sticky_atc -%}
+  {%- if section.settings.enable_sticky_atc and buy_block -%}
     <div class="sticky-atc" data-sticky-atc aria-hidden="true">
       <div class="container sticky-atc__inner">
         <div class="sticky-atc__product">
@@ -473,7 +519,7 @@
       "label": "Color scheme",
       "options": [
         { "value": "light", "label": "Page background" },
-        { "value": "surface", "label": "Sand" }
+        { "value": "surface", "label": "Surface" }
       ],
       "default": "light"
     },
@@ -481,6 +527,12 @@
       "type": "checkbox",
       "id": "show_breadcrumbs",
       "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share button by title",
       "default": true
     },
     {
@@ -532,8 +584,10 @@
     {
       "type": "select",
       "id": "thumbnails_position",
-      "label": "Thumbnails position (desktop)",
+      "label": "Desktop gallery",
+      "info": "The pair layout uses a single frame for mixed media, adaptive ratios and smaller screens.",
       "options": [
+        { "value": "paired", "label": "Two photos side by side" },
         { "value": "below", "label": "Below media" },
         { "value": "left", "label": "Left of media" },
         { "value": "none", "label": "Hide thumbnails" }
@@ -695,7 +749,7 @@
           "label": "Button style",
           "options": [
             { "value": "primary", "label": "Ink (dark)" },
-            { "value": "accent", "label": "Oxblood accent" }
+            { "value": "accent", "label": "Accent" }
           ],
           "default": "primary"
         }
@@ -744,6 +798,12 @@
           "id": "heading",
           "label": "Heading",
           "default": "Details"
+        },
+        {
+          "type": "checkbox",
+          "id": "compact",
+          "label": "Collapse long descriptions",
+          "default": true
         },
         {
           "type": "checkbox",

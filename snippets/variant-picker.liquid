@@ -1,6 +1,6 @@
 {%- comment -%}
   Renders variant option pickers (color swatches + text pills) and stock status.
-  Accepts: product, current_variant, swatch_trigger, show_selected, attributes
+  Accepts: product, current_variant, swatch_trigger, show_selected, attributes, size_position, guide_button
 {%- endcomment -%}
 {%- liquid
   assign vp_product = product
@@ -41,6 +41,9 @@
           <span class="variant-option__label">{{ option.name }}</span>
           {%- if vp_show_selected -%}
             <span class="variant-option__selected" data-selected-value="{{ option_index }}">{{ option.selected_value }}</span>
+          {%- endif -%}
+          {%- if size_position == option.position and guide_button != blank -%}
+            {{ guide_button }}
           {%- endif -%}
         </legend>
         <div class="variant-option__values{% if is_color_option %} variant-option__values--swatches{% endif %}" role="radiogroup" aria-label="{{ option.name | escape }}">

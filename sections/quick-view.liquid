@@ -160,6 +160,7 @@
               data-add-to-cart
               {% unless current_variant.available %}disabled{% endunless %}
             >
+              {% render 'icon', name: 'bag', size: 18 %}
               <span data-add-to-cart-text>
                 {%- if current_variant.available -%}{{ add_label | escape }}{%- else -%}{{ 'general.products.sold_out' | t }}{%- endif -%}
               </span>
@@ -178,7 +179,7 @@
         </div>
       {%- endif -%}
 
-      <a href="{{ product.url }}" class="link-arrow quick-view__link">
+      <a href="{{ product.url }}" class="link-arrow quick-view__link" data-full-details>
         <span>{{ 'general.products.view_full_details' | t }}</span>
         {% render 'icon', name: 'arrow-right', size: 17 %}
       </a>

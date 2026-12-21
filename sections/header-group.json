@@ -32,8 +32,8 @@
         "show_localization": true,
         "show_language": true,
         "show_country": true,
-        "background_color": "#FFFDF9",
-        "text_color": "#28201F",
+        "background_color": "#FFFFFF",
+        "text_color": "#101010",
         "transparent_text_color": "#FFFFFF",
         "secondary_menu": ""
       },

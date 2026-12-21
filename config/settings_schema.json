@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Elan",
-    "theme_version": "1.1.0",
+    "theme_version": "1.1.1",
     "theme_author": "Elan Studio",
     "theme_documentation_url": "https://elan-theme.dev/docs",
     "theme_support_url": "https://elan-theme.dev/support"
@@ -55,37 +55,37 @@
         "type": "color",
         "id": "color_background",
         "label": "Page background",
-        "default": "#FFFDF9"
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "color_surface",
         "label": "Surface",
-        "default": "#F4EFE9"
+        "default": "#F6F6F6"
       },
       {
         "type": "color",
         "id": "color_text",
         "label": "Primary text",
-        "default": "#28201F"
+        "default": "#101010"
       },
       {
         "type": "color",
         "id": "color_text_muted",
         "label": "Muted text",
-        "default": "#6A605B"
+        "default": "#606060"
       },
       {
         "type": "color",
         "id": "color_border",
         "label": "Borders and dividers",
-        "default": "#E1DAD2"
+        "default": "#E2E2E2"
       },
       {
         "type": "color",
         "id": "color_accent",
         "label": "Accent",
-        "default": "#702534"
+        "default": "#000000"
       },
       {
         "type": "color",
@@ -97,25 +97,38 @@
         "type": "color",
         "id": "color_dark_background",
         "label": "Dark section background",
-        "default": "#331A20"
+        "default": "#0D0D0D"
       },
       {
         "type": "color",
         "id": "color_dark_text",
         "label": "Dark section text",
-        "default": "#FFF9F0"
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "color_sale",
         "label": "Sale price",
-        "default": "#962535"
+        "default": "#101010"
       },
       {
         "type": "color",
         "id": "color_success",
         "label": "Success / in stock",
         "default": "#406546"
+      },
+      {
+        "type": "color",
+        "id": "color_error",
+        "label": "Errors and stock warnings",
+        "default": "#AB2626"
+      },
+      {
+        "type": "checkbox",
+        "id": "monochrome_home_images",
+        "label": "Black and white homepage photography",
+        "info": "Applies to the collection slideshow, collection list and image with text. Product photos keep their original colours.",
+        "default": true
       }
     ]
   },

@@ -9,10 +9,11 @@
         "media_size": "large",
         "media_ratio": "portrait",
         "media_fit": "cover",
-        "thumbnails_position": "left",
+        "thumbnails_position": "paired",
         "enable_zoom": true,
         "enable_video_loop": false,
-        "enable_sticky_atc": true
+        "enable_sticky_atc": true,
+        "show_share": true
       },
       "blocks": {
         "vendor_1": {
@@ -62,7 +63,7 @@
           "type": "trust",
           "settings": {
             "icon": "truck",
-            "title": "Complimentary shipping",
+            "title": "Free shipping",
             "text": "On orders over £200"
           }
         },
@@ -70,16 +71,17 @@
           "type": "trust",
           "settings": {
             "icon": "return",
-            "title": "30-day returns",
-            "text": "Complimentary returns within 30 days"
+            "title": "Free returns",
+            "text": "Within 30 days"
           }
         },
         "description_10": {
           "type": "description",
           "settings": {
-            "heading": "Details",
+            "heading": "",
             "use_product_description": true,
-            "text": "<p>Considered design, natural fibres and a fit made to be lived in.</p>"
+            "text": "<p>Considered design, natural fibres and a fit made to be lived in.</p>",
+            "compact": true
           }
         },
         "accordion_11": {
@@ -120,15 +122,15 @@
         "vendor_1",
         "title_2",
         "price_3",
+        "description_10",
         "variant_picker_4",
         "size_guide_5",
         "buy_buttons_6",
         "trust_7",
         "trust_8",
-        "description_10",
         "accordion_11",
-        "accordion_12",
-        "accordion_13"
+        "accordion_13",
+        "accordion_12"
       ]
     },
     "shop_the_look": {

@@ -903,6 +903,7 @@
     const counter = $('[data-gallery-counter]', galleryEl);
     const stage = $('[data-gallery-stage]', galleryEl);
     const thumbsWrap = $('[data-gallery-thumbs]', galleryEl);
+    const paired = galleryEl.closest('.product-page__grid--paired');
     let activeIndex = Math.max(
       0,
       slides.findIndex(function (slide) {
@@ -926,6 +927,7 @@
 
       slides.forEach(function (slide, i) {
         slide.classList.toggle('is-active', i === activeIndex);
+        if (paired) slide.classList.toggle('is-adjacent', i === (activeIndex + 1) % slides.length);
       });
       pauseVideos(activeSlide);
 
@@ -1057,6 +1059,7 @@
     if (!Array.isArray(variants) || variants.length === 0) return;
 
     const isQuickView = Boolean(productRoot.closest('dialog'));
+    const detailLinks = isQuickView ? $$('[data-full-details], .quick-view__title a', productRoot) : [];
     const form = $('[data-product-form]', productRoot);
     const idInput = $('[data-variant-id]', productRoot);
     if (idInput) idInput.disabled = false;
@@ -1171,6 +1174,7 @@
             button.setAttribute('aria-checked', isSelected ? 'true' : 'false');
             button.classList.toggle('is-unavailable', !hasAvailable && !isSelected);
             button.disabled = !hasAvailable && !isSelected;
+            button.tabIndex = isSelected ? 0 : -1;
           });
         });
       }
@@ -1208,6 +1212,12 @@
 
       updateSticky(currentVariant);
 
+      detailLinks.forEach(function (link) {
+        const url = new URL(link.href);
+        url.searchParams.set('variant', currentVariant.id);
+        link.href = url.href;
+      });
+
       if (opts.updateMedia !== false && gallery && currentVariant.media_id) {
         gallery.setActiveById(currentVariant.media_id, { scrollThumb: true });
       }
@@ -1224,6 +1234,18 @@
     }
 
     if (picker) {
+      picker.addEventListener('keydown', function (event) {
+        const direction = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+        const current = event.target.closest('[data-option-value]');
+        if (!direction || !current) return;
+        const choices = getOptionButtons(current.dataset.optionPosition).filter(button => !button.disabled);
+        const target = choices[(choices.indexOf(current) + direction + choices.length) % choices.length];
+        if (!target) return;
+        event.preventDefault();
+        target.click();
+        target.focus();
+      });
+
       picker.addEventListener('click', function (event) {
         const button = event.target.closest ? event.target.closest('[data-option-value]') : null;
         if (!button || button.disabled) return;
@@ -1462,15 +1484,55 @@
     const dialog = $('[data-zoom-modal]');
     if (!dialog) return;
     const image = $('[data-zoom-image]', dialog);
+    const viewport = $('.zoom-modal__content', dialog);
+    const toggle = $('[data-zoom-toggle]', dialog);
+    const nav = $('[data-zoom-nav]', dialog);
+    const counter = $('[data-zoom-count]', dialog);
+    let items = [];
+    let active = 0;
+
+    function resetZoom() {
+      toggle.setAttribute('aria-pressed', 'false');
+      viewport.scrollTo(0, 0);
+    }
+
+    function showPhoto(index) {
+      resetZoom();
+      active = (index + items.length) % items.length;
+      image.src = items[active].dataset.zoomSrc;
+      image.alt = items[active].dataset.zoomAlt || '';
+      nav.hidden = items.length < 2;
+      counter.textContent = (active + 1) + ' / ' + items.length;
+    }
+
+    toggle.addEventListener('click', function (event) {
+      if (toggle.getAttribute('aria-pressed') === 'true') {
+        resetZoom();
+        return;
+      }
+      const rect = image.getBoundingClientRect();
+      const x = event.detail ? (event.clientX - rect.left) / rect.width : 0.5;
+      const y = event.detail ? (event.clientY - rect.top) / rect.height : 0.5;
+      toggle.setAttribute('aria-pressed', 'true');
+      viewport.scrollTo(x * image.clientWidth - viewport.clientWidth / 2,
+                        y * image.clientHeight - viewport.clientHeight / 2);
+    });
+
+    $('[data-zoom-prev]', dialog).addEventListener('click', () => showPhoto(active - 1));
+    $('[data-zoom-next]', dialog).addEventListener('click', () => showPhoto(active + 1));
+    dialog.addEventListener('keydown', function (event) {
+      if (items.length < 2 || toggle.getAttribute('aria-pressed') === 'true') return;
+      if (event.key === 'ArrowLeft') showPhoto(active - 1);
+      if (event.key === 'ArrowRight') showPhoto(active + 1);
+    });
 
     doc.addEventListener('click', function (event) {
       const trigger = event.target.closest ? event.target.closest('[data-zoom]') : null;
       if (!trigger) return;
-      if (image) {
-        image.src = trigger.dataset.zoomSrc || '';
-        image.alt = trigger.dataset.zoomAlt || '';
-      }
+      const gallery = trigger.closest('[data-product-gallery]');
+      items = gallery ? $$('[data-zoom]', gallery) : [trigger];
       openDialog(dialog);
+      showPhoto(items.indexOf(trigger));
     });
 
     $$('[data-zoom-close]', dialog).forEach(function (button) {
@@ -1480,6 +1542,7 @@
     });
 
     dialog.addEventListener('close', function () {
+      items = [];
       if (image) {
         image.removeAttribute('src');
         image.alt = '';
@@ -1823,8 +1886,12 @@
 
   async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        /* Some browsers restrict clipboard writes. Use the selection fallback. */
+      }
     }
     const textarea = doc.createElement('textarea');
     textarea.value = text;
