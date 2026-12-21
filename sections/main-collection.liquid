@@ -69,7 +69,7 @@
         <div class="facets__bar">
           <div class="facets__bar-left">
             {%- if has_filters -%}
-              <button type="button" class="facets__toggle" data-filter-open aria-label="{{ 'general.accessibility.open_filter' | t }}">
+              <button type="button" class="facets__toggle" data-filter-open aria-expanded="false" aria-controls="Filters-{{ section.id }}" aria-label="{{ 'general.accessibility.open_filter' | t }}">
                 {% render 'icon', name: 'filter', size: 18 %}
                 <span>{{ 'general.collections.filters' | t }}</span>
                 <span class="facets__count" data-active-count {% if active_filter_count == 0 %}hidden{% endif %}>{{ active_filter_count }}</span>
@@ -80,20 +80,31 @@
             {%- endif -%}
           </div>
 
-          {%- if enable_sorting -%}
-            <div class="facets__sort">
-              <label for="SortBy-{{ section.id }}" class="facets__sort-label">{{ 'general.collections.sort_by' | t }}</label>
-              <div class="select-wrap select-wrap--minimal">
-                <select id="SortBy-{{ section.id }}" name="sort_by" class="facets__sort-select" data-auto-submit>
-                  {%- for option in collection.sort_options -%}
-                    <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
-                  {%- endfor -%}
-                </select>
-                {% render 'icon', name: 'chevron-down', size: 14 %}
+          <div class="facets__tools">
+            {%- if columns > 2 -%}
+              <div class="grid-switch" role="group" aria-label="{{ 'general.collections.grid' | t }}">
+                <button type="button" data-grid-size="large" aria-label="{{ 'general.collections.large' | t }}" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>
+                </button>
+                <button type="button" data-grid-size="compact" aria-label="{{ 'general.collections.compact' | t }}" aria-pressed="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h4v4H0zM6 0h4v4H6zM12 0h4v4h-4zM0 6h4v4H0zM6 6h4v4H6zM12 6h4v4h-4zM0 12h4v4H0zM6 12h4v4H6zM12 12h4v4h-4z"/></svg>
+                </button>
               </div>
-            </div>
-          {%- endif -%}
-
+            {%- endif -%}
+            {%- if enable_sorting -%}
+              <div class="facets__sort">
+                <label for="SortBy-{{ section.id }}" class="facets__sort-label">{{ 'general.collections.sort_by' | t }}</label>
+                <div class="select-wrap select-wrap--minimal">
+                  <select id="SortBy-{{ section.id }}" name="sort_by" class="facets__sort-select" data-auto-submit>
+                    {%- for option in collection.sort_options -%}
+                      <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+                    {%- endfor -%}
+                  </select>
+                  {% render 'icon', name: 'chevron-down', size: 14 %}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
           <noscript>
             <button type="submit" class="btn btn--secondary btn--small">{{ 'general.collections.apply' | t }}</button>
           </noscript>
@@ -138,7 +149,7 @@
 
         <div class="facets__layout{% if has_filters == false %} facets__layout--no-sidebar{% endif %}">
           {%- if has_filters -%}
-            <aside class="facets__sidebar" data-facets-sidebar aria-label="{{ 'general.collections.filters' | t }}">
+            <aside class="facets__sidebar" id="Filters-{{ section.id }}" data-facets-sidebar aria-label="{{ 'general.collections.filters' | t }}">
               <div class="facets__sidebar-header">
                 <p class="facets__sidebar-title">{{ 'general.collections.filters' | t }}</p>
                 <button type="button" class="facets__close" data-filter-close aria-label="{{ 'general.accessibility.close_filter' | t }}">
@@ -170,7 +181,7 @@
                                   <input
                                     type="checkbox"
                                     name="{{ value.param_name }}"
-                                    value="{{ value.value }}"
+                                    value="{{ value.value | escape }}"
                                     class="filter-option__input"
                                     {% if value.active %}checked{% endif %}
                                     {% if value.count == 0 and value.active == false %}disabled{% endif %}
@@ -196,11 +207,11 @@
                                 <input
                                   id="FilterPriceMin-{{ section.id }}"
                                   class="field__input"
-                                  type="number"
-                                  inputmode="numeric"
+                                  type="number" step="any"
+                                  inputmode="decimal"
                                   name="{{ filter.min_value.param_name }}"
                                   min="0"
-                                  max="{{ filter.range_max | divided_by: 100 | ceil }}"
+                                  max="{{ filter.range_max | divided_by: 100.0 | ceil }}"
                                   placeholder="0"
                                   value="{% if filter.min_value.value != nil %}{{ filter.min_value.value | divided_by: 100.0 }}{% endif %}"
                                   data-auto-submit
@@ -211,12 +222,12 @@
                                 <input
                                   id="FilterPriceMax-{{ section.id }}"
                                   class="field__input"
-                                  type="number"
-                                  inputmode="numeric"
+                                  type="number" step="any"
+                                  inputmode="decimal"
                                   name="{{ filter.max_value.param_name }}"
                                   min="0"
-                                  max="{{ filter.range_max | divided_by: 100 | ceil }}"
-                                  placeholder="{{ filter.range_max | divided_by: 100 | ceil }}"
+                                  max="{{ filter.range_max | divided_by: 100.0 | ceil }}"
+                                  placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}"
                                   value="{% if filter.max_value.value != nil %}{{ filter.max_value.value | divided_by: 100.0 }}{% endif %}"
                                   data-auto-submit
                                 >

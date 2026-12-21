@@ -40,17 +40,13 @@
   >
     <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
-    {%- unless template.suffix == 'checkout' -%}
-      {% sections 'header-group' %}
-    {%- endunless -%}
+    {% sections 'header-group' %}
 
     <main id="MainContent" class="main-content" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
-    {%- unless template.suffix == 'checkout' -%}
-      {% sections 'footer-group' %}
-    {%- endunless -%}
+    {% sections 'footer-group' %}
 
     {% section 'cart-drawer' %}
 
@@ -78,9 +74,7 @@
         "copyLink": {{ 'general.blog.copy_link' | t | json }},
         "noResults": {{ 'general.search.no_results' | t | json }},
         "confirmDelete": {{ 'general.account.confirm_delete' | t | json }},
-        "checkoutError": {{ 'general.checkout.error' | t | json }},
-        "checkoutSaving": {{ 'general.checkout.saving' | t | json }},
-        "checkoutDiscountRequired": {{ 'general.checkout.discount_required' | t | json }}
+        "cartUpdateError": {{ 'general.cart.error_update' | t | json }}
       }
     </script>
   </body>

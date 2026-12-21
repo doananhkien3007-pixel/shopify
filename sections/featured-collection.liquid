@@ -1,5 +1,5 @@
 {%- liquid
-  assign featured_collection = section.settings.collection
+  assign featured_collection = section.settings.collection | default: collections.all
   assign columns = section.settings.columns | default: 4 | plus: 0
   assign layout = section.settings.layout | default: 'grid'
   assign scheme = section.settings.color_scheme | default: 'light'
@@ -24,7 +24,7 @@
         {%- for product in featured_collection.products limit: products_to_show -%}
           {%- liquid
             assign card_loading = 'lazy'
-            if forloop.index <= columns
+            if section.index == 1 and forloop.index <= columns
               assign card_loading = 'eager'
             endif
           -%}
@@ -51,14 +51,14 @@
           {{ product_cards }}
         </div>
       {%- endif -%}
-    {%- elsif featured_collection != blank -%}
-      <p class="empty-state">{{ 'general.collections.empty' | t }}</p>
-    {%- else -%}
+    {%- elsif request.design_mode -%}
       <div class="product-grid product-grid--cols-{{ columns }}" data-reveal>
         {%- for i in (1..4) -%}
           {% render 'product-card-placeholder', index: forloop.index0 %}
         {%- endfor -%}
       </div>
+    {%- else -%}
+      <p class="empty-state">{{ 'general.collections.empty' | t }}</p>
     {%- endif -%}
   </div>
 </section>
@@ -70,7 +70,8 @@
     {
       "type": "collection",
       "id": "collection",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "If empty, products come from the full catalog. Choose a collection sorted by date for New arrivals."
     },
     {
       "type": "range",

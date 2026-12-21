@@ -2,6 +2,7 @@
   assign body_font = settings.type_body_font
   assign body_font_bold = body_font | font_modify: 'weight', 'bold'
   assign heading_font = settings.type_heading_font
+  assign heading_font_italic = heading_font | font_modify: 'style', 'italic'
   assign heading_font_bold = heading_font | font_modify: 'weight', 'bold'
   assign subheading_font = settings.type_subheading_font
   assign subheading_font_bold = subheading_font | font_modify: 'weight', 'bold'
@@ -27,6 +28,7 @@
   {{ body_font | font_face: font_display: 'swap' }}
   {%- if body_font_bold != blank -%}{{ body_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
   {{ heading_font | font_face: font_display: 'swap' }}
+  {%- if heading_font_italic != blank -%}{{ heading_font_italic | font_face: font_display: 'swap' }}{%- endif -%}
   {%- if heading_font_bold != blank -%}{{ heading_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
   {{ subheading_font | font_face: font_display: 'swap' }}
   {%- if subheading_font_bold != blank -%}{{ subheading_font_bold | font_face: font_display: 'swap' }}{%- endif -%}
@@ -73,7 +75,7 @@
     --radius-card: {{ settings.card_radius }}px;
     --radius-button: {{ settings.button_radius }}px;
     --radius-input: {{ settings.input_radius }}px;
-    --header-height: 4.75rem;
+    --header-height: 4rem;
     --announcement-height: 0px;
 
     /* Motion */
@@ -88,7 +90,7 @@
 
   @media screen and (min-width: 990px) {
     :root {
-      --header-height: 5.25rem;
+      --header-height: 4.75rem;
     }
   }
 {% endstyle %}

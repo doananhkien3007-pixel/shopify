@@ -46,6 +46,7 @@
                           height="{{ media.height }}"
                           alt="{{ media.alt | escape }}"
                           class="product-gallery__img"
+                          style="object-position: {{ media.preview_image.presentation.focal_point | default: 'center' }};"
                           loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                           decoding="async"
                         >
@@ -101,6 +102,7 @@
                       src="{{ media.preview_image | image_url: width: 160 }}"
                       width="{{ media.preview_image.width }}"
                       height="{{ media.preview_image.height }}"
+                      style="object-position: {{ media.preview_image.presentation.focal_point | default: 'center' }};"
                       alt=""
                       loading="lazy"
                       decoding="async"
@@ -120,10 +122,10 @@
 
     <div class="quick-view__info">
       {%- if product.vendor != blank -%}
-        <p class="product-info__vendor">{{ product.vendor }}</p>
+        <p class="product-info__vendor">{{ product.vendor | escape }}</p>
       {%- endif -%}
       <h2 class="quick-view__title">
-        <a href="{{ product.url }}">{{ product.title }}</a>
+        <a href="{{ product.url }}">{{ product.title | escape }}</a>
       </h2>
 
       <div class="product-info__price" data-price-target>
@@ -154,7 +156,7 @@
             <button
               type="submit"
               name="add"
-              class="btn btn--primary btn--large product-form__submit"
+              class="btn btn--accent btn--large product-form__submit"
               data-add-to-cart
               {% unless current_variant.available %}disabled{% endunless %}
             >
@@ -220,7 +222,7 @@
       "type": "checkbox",
       "id": "show_price_in_button",
       "label": "Show price in button",
-      "default": true
+      "default": false
     }
   ]
 }

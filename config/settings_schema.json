@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Elan",
-    "theme_version": "1.0.0",
+    "theme_version": "1.1.0",
     "theme_author": "Elan Studio",
     "theme_documentation_url": "https://elan-theme.dev/docs",
     "theme_support_url": "https://elan-theme.dev/support"
@@ -55,37 +55,37 @@
         "type": "color",
         "id": "color_background",
         "label": "Page background",
-        "default": "#FFFFFF"
+        "default": "#FFFDF9"
       },
       {
         "type": "color",
         "id": "color_surface",
-        "label": "Surface / soft grey",
-        "default": "#F7F7F7"
+        "label": "Surface",
+        "default": "#F4EFE9"
       },
       {
         "type": "color",
         "id": "color_text",
         "label": "Primary text",
-        "default": "#000000"
+        "default": "#28201F"
       },
       {
         "type": "color",
         "id": "color_text_muted",
         "label": "Muted text",
-        "default": "#5A5A5A"
+        "default": "#6A605B"
       },
       {
         "type": "color",
         "id": "color_border",
         "label": "Borders and dividers",
-        "default": "#E3E3E3"
+        "default": "#E1DAD2"
       },
       {
         "type": "color",
         "id": "color_accent",
         "label": "Accent",
-        "default": "#000000"
+        "default": "#702534"
       },
       {
         "type": "color",
@@ -97,25 +97,25 @@
         "type": "color",
         "id": "color_dark_background",
         "label": "Dark section background",
-        "default": "#111111"
+        "default": "#331A20"
       },
       {
         "type": "color",
         "id": "color_dark_text",
         "label": "Dark section text",
-        "default": "#FFFFFF"
+        "default": "#FFF9F0"
       },
       {
         "type": "color",
         "id": "color_sale",
         "label": "Sale price",
-        "default": "#B42318"
+        "default": "#962535"
       },
       {
         "type": "color",
         "id": "color_success",
         "label": "Success / in stock",
-        "default": "#2E7D4F"
+        "default": "#406546"
       }
     ]
   },
@@ -158,7 +158,7 @@
         "max": 112,
         "step": 4,
         "unit": "px",
-        "default": 88
+        "default": 96
       },
       {
         "type": "range",
@@ -168,7 +168,7 @@
         "max": 80,
         "step": 2,
         "unit": "px",
-        "default": 56
+        "default": 48
       },
       {
         "type": "range",
@@ -190,7 +190,7 @@
           { "value": "0em", "label": "Normal" },
           { "value": "0.02em", "label": "Wide" }
         ],
-        "default": "-0.01em"
+        "default": "-0.02em"
       },
       {
         "type": "select",
@@ -216,7 +216,7 @@
         "min": 0,
         "max": 20,
         "step": 1,
-        "default": 12
+        "default": 10
       }
     ]
   },
@@ -241,7 +241,7 @@
         "max": 144,
         "step": 8,
         "unit": "px",
-        "default": 104
+        "default": 72
       },
       {
         "type": "range",
@@ -251,7 +251,7 @@
         "max": 40,
         "step": 4,
         "unit": "px",
-        "default": 24
+        "default": 20
       },
       {
         "type": "range",
@@ -298,7 +298,7 @@
           { "value": "medium", "label": "Balanced" },
           { "value": "slow", "label": "Slow & cinematic" }
         ],
-        "default": "slow"
+        "default": "medium"
       }
     ]
   },
@@ -411,7 +411,7 @@
         "type": "text",
         "id": "search_popular_searches",
         "label": "Popular searches (comma separated)",
-        "default": "New arrivals, Dresses, Tailoring, Accessories"
+        "default": "Dresses, Linen, Tops, Trousers"
       }
     ]
   },

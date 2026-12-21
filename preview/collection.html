@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="en" class="js" data-animations="true"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection · Élan preview</title>
+<style>:root {
+    /* Typography */
+    --font-heading--family: Georgia, serif;
+    --font-heading--weight: 400;
+    --font-heading--style: normal;
+    --font-body--family: "Helvetica Neue", Arial, sans-serif;
+    --font-body--weight: 400;
+    --font-body--style: normal;
+    --font-subheading--family: "Helvetica Neue", Arial, sans-serif;
+    --font-subheading--weight: 500;
+    --font-subheading--style: normal;
+    --font-size-base: 16px;
+    --font-size-h1: 96px;
+    --font-size-h2: 48px;
+    --font-size-h3: 32px;
+    --heading-tracking: -0.02em;
+    --body-leading: 1.6;
+    --button-transform: uppercase;
+    --button-tracking: 0.1em;
+    /* Color system */
+    --color-bg: #FFFDF9;
+    --color-surface: #F4EFE9;
+    --color-text: #28201F;
+    --color-muted: #6A605B;
+    --color-border: #E1DAD2;
+    --color-accent: #702534;
+    --color-accent-text: #FFFFFF;
+    --color-dark-bg: #331A20;
+    --color-dark-text: #FFF9F0;
+    --color-sale: #962535;
+    --color-success: #406546;
+    /* Layout */
+    --page-width: 1440px;
+    --section-space: 72px;
+    --grid-gutter: 20px;
+    --gutter: clamp(1rem, 4vw, 3rem);
+    --radius-card: 0px;
+    --radius-button: 0px;
+    --radius-input: 0px;
+    --header-height: 4rem;
+    --announcement-height: 0px;
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --dur-fast: 0.2s;
+    --dur: 0.4s;
+    --dur-slow: 0.65s;
+    --reveal-duration: 0.65s;
+    --reveal-distance: 20px;
+  }
+  @media screen and (min-width: 990px) {
+    :root {
+      --header-height: 4.75rem;
+    }
+  }
+</style>
+
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="store.js" defer></script><script src="preview.js" defer></script><script src="../assets/theme.js" defer></script>
+</head>
+<body class="template-collection" data-cart-type="drawer">
+<div class="shopify-section" id="shopify-section-announcement"><div
+    class="announcement-bar announcement-bar--accent"
+    data-announcement-bar
+    data-rotate-speed="5000"
+  >
+    <div class="container announcement-bar__inner">
+      <div class="announcement-bar__slides" data-announcement-slides aria-live="polite"><div
+            class="announcement-bar__slide is-active"
+            data-announcement-slide
+          >
+            <span>Complimentary shipping on orders over £200</span></div></div></div>
+  </div></div>
+<div class="shopify-section" id="shopify-section-header"><style>
+  #shopify-section-header {
+    z-index: 90;
+      position: sticky;
+      top: 0;
+  }
+  #shopify-section-header .site-header {
+    --header-bg: #FFFDF9;
+    --header-text: #28201F;
+    --header-transparent-text: #FFFFFF;
+    --logo-width: 150px;
+    --logo-width-mobile: 120px;
+    background: var(--header-bg);
+    color: var(--header-text);
+  }
+  #shopify-section-header.is-transparent {
+    position: absolute;
+    top: var(--announcement-height, 0px);
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+    #shopify-section-header.is-transparent.is-scrolled {
+      position: fixed;
+      top: 0;
+    }
+  #shopify-section-header.is-transparent .site-header {
+    background: transparent;
+    color: var(--header-transparent-text);
+    border-bottom-color: transparent;
+  }
+  #shopify-section-header.is-transparent .site-header.has-inverse-logo .site-header__logo-img--default {
+    display: none;
+  }
+  #shopify-section-header.is-transparent .site-header.has-inverse-logo .site-header__logo-img--inverse {
+    display: block;
+  }
+  #shopify-section-header.is-transparent .site-header:not(.has-inverse-logo) .site-header__logo-img--default {
+    filter: brightness(0) invert(1);
+  }
+  #shopify-section-header.is-transparent.is-scrolled .site-header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    border-bottom-color: var(--color-border);
+  }
+  #shopify-section-header.is-transparent.is-scrolled .site-header__logo-img--inverse {
+    display: none !important;
+  }
+  #shopify-section-header.is-transparent.is-scrolled .site-header__logo-img--default {
+    display: block !important;
+    filter: none !important;
+  }
+</style>
+<header
+  class="site-header"
+  data-header
+  data-sticky="true"
+  data-transparent="false"
+>
+  <div class="container site-header__inner">
+    <div class="site-header__left">
+      <button
+        type="button"
+        class="header-icon site-header__menu-toggle"
+        data-menu-open
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+      >
+        <svg
+  class="icon icon--menu "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list" role="list"><li class="site-nav__item">
+                <a
+                  href="collection.html"
+                  class="site-nav__link"
+                >
+                  New in
+                </a></li><li class="site-nav__item">
+                <a
+                  href="collection.html?category=Dresses"
+                  class="site-nav__link"
+                >
+                  Dresses
+                </a></li><li class="site-nav__item">
+                <a
+                  href="collection.html?category=Tops"
+                  class="site-nav__link"
+                >
+                  Tops
+                </a></li><li class="site-nav__item">
+                <a
+                  href="collection.html?category=Trousers"
+                  class="site-nav__link"
+                >
+                  Trousers
+                </a></li><li class="site-nav__item">
+                <a
+                  href="home.html#shopify-section-atelier"
+                  class="site-nav__link"
+                >
+                  Our story
+                </a></li></ul>
+      </nav>
+    </div>
+    <div class="site-header__logo">
+      <a href="home.html" class="site-header__logo-link" aria-label="Élan — Home"><span class="site-header__logo-text">Élan</span></a>
+    </div>
+    <div class="site-header__actions"><div class="site-header__localization">
+        </div><button
+          type="button"
+          class="header-icon"
+          data-search-open
+          aria-label="Search"
+          aria-haspopup="dialog"
+        >
+          <svg
+  class="icon icon--search "
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button><a href="checkout.html" class="header-icon header-icon--cart"
+        data-cart-drawer-open aria-haspopup="dialog"
+        aria-label="Shopping bag">
+        <svg
+  class="icon icon--bag "
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 8h14l1 12.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5L5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+        <span class="cart-count" data-cart-count >1</span>
+      </a>
+    </div>
+  </div>
+</header>
+<dialog class="menu-drawer" id="MenuDrawer-header" data-menu-drawer aria-label="Menu">
+  <div class="menu-drawer__inner">
+    <div class="menu-drawer__header">
+      <a href="home.html" class="menu-drawer__brand">Élan</a>
+      <button type="button" class="header-icon" data-menu-close aria-label="Close menu">
+        <svg
+  class="icon icon--close "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="menu-drawer__scroll"><form action="collection.html" method="get" class="menu-drawer__search" role="search">
+          <label class="visually-hidden" for="MenuSearch-header">Search</label>
+          <input
+            id="MenuSearch-header"
+            type="search"
+            name="q"
+            placeholder="Search for pieces, collections…"
+            autocomplete="off"
+          >
+          <button type="submit" aria-label="Search">
+            <svg
+  class="icon icon--search "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          </button>
+        </form><nav aria-label="Mobile">
+        <ul class="menu-drawer__list" role="list"><li><a href="collection.html" class="menu-drawer__link">New in</a></li><li><a href="collection.html?category=Dresses" class="menu-drawer__link">Dresses</a></li><li><a href="collection.html?category=Tops" class="menu-drawer__link">Tops</a></li><li><a href="collection.html?category=Trousers" class="menu-drawer__link">Trousers</a></li><li><a href="home.html#shopify-section-atelier" class="menu-drawer__link">Our story</a></li></ul>
+      </nav><div class="menu-drawer__footer">
+      </div>
+    </div>
+  </div>
+</dialog>
+</div>
+<main id="MainContent" class="main-content"><div class="shopify-section" id="shopify-section-main"><section class="collection-page collection-page--light">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol class="breadcrumbs__list" role="list">
+      <li class="breadcrumbs__item">
+        <a href="home.html">Home</a>
+      </li><li class="breadcrumbs__item">
+              <a href="collection.html">Collections</a>
+            </li>
+            <li class="breadcrumbs__item" aria-current="page">
+              <span>New arrivals</span>
+            </li></ol>
+  </nav><header class="collection-hero collection-hero--minimal" data-reveal>
+            <div class="collection-hero__content">
+              <p class="eyebrow">Collection</p>
+              <h1 class="collection-hero__title">New arrivals</h1>
+            </div></header><form id="FacetFilterForm" class="facets" data-facets-form>
+        <div class="facets__bar">
+          <div class="facets__bar-left"><button type="button" class="facets__toggle" data-filter-open aria-expanded="false" aria-controls="Filters-main" aria-label="Open filters">
+                <svg
+  class="icon icon--filter "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                <span>Filter</span>
+                <span class="facets__count" data-active-count hidden>0</span>
+              </button><p class="facets__results-count" data-results-count>4 pieces</p></div>
+          <div class="facets__tools"><div class="grid-switch" role="group" aria-label="Grid layout">
+                <button type="button" data-grid-size="large" aria-label="Larger images" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>
+                </button>
+                <button type="button" data-grid-size="compact" aria-label="More products per row" aria-pressed="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h4v4H0zM6 0h4v4H6zM12 0h4v4h-4zM0 6h4v4H0zM6 6h4v4H6zM12 6h4v4h-4zM0 12h4v4H0zM6 12h4v4H6zM12 12h4v4h-4z"/></svg>
+                </button>
+              </div><div class="facets__sort">
+                <label for="SortBy-main" class="facets__sort-label">Sort by</label>
+                <div class="select-wrap select-wrap--minimal">
+                  <select id="SortBy-main" name="sort_by" class="facets__sort-select" data-auto-submit><option value="created-descending" selected>Newest first</option><option value="best-selling" >Best selling</option><option value="price-ascending" >Price, low to high</option><option value="price-descending" >Price, high to low</option></select>
+                  <svg
+  class="icon icon--chevron-down "
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div></div>
+          <noscript>
+            <button type="submit" class="btn btn--secondary btn--small">Apply filters</button>
+          </noscript>
+        </div><div class="facets__layout"><aside class="facets__sidebar" id="Filters-main" data-facets-sidebar aria-label="Filter">
+              <div class="facets__sidebar-header">
+                <p class="facets__sidebar-title">Filter</p>
+                <button type="button" class="facets__close" data-filter-close aria-label="Close filters">
+                  <svg
+  class="icon icon--close "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+                </button>
+              </div>
+              <div class="facets__groups"><details class="filter-group" open>
+                    <summary class="filter-group__summary">
+                      <span>Category</span>
+                      <span class="filter-group__icon" aria-hidden="true"><svg
+  class="icon icon--plus "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+                    </summary>
+                    <div class="filter-group__body"><ul class="filter-list" role="list"><li>
+                                <label class="filter-option">
+                                  <input
+                                    type="checkbox"
+                                    name="category"
+                                    value="Dresses"
+                                    class="filter-option__input"
+                                    data-auto-submit
+                                  >
+                                  <span class="filter-option__box" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span><span class="filter-option__label">Dresses</span>
+                                  <span class="filter-option__count">2</span>
+                                </label>
+                              </li><li>
+                                <label class="filter-option">
+                                  <input
+                                    type="checkbox"
+                                    name="category"
+                                    value="Tops"
+                                    class="filter-option__input"
+                                    data-auto-submit
+                                  >
+                                  <span class="filter-option__box" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span><span class="filter-option__label">Tops</span>
+                                  <span class="filter-option__count">1</span>
+                                </label>
+                              </li><li>
+                                <label class="filter-option">
+                                  <input
+                                    type="checkbox"
+                                    name="category"
+                                    value="Trousers"
+                                    class="filter-option__input"
+                                    data-auto-submit
+                                  >
+                                  <span class="filter-option__box" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span><span class="filter-option__label">Trousers</span>
+                                  <span class="filter-option__count">1</span>
+                                </label>
+                              </li></ul></div>
+                  </details><details class="filter-group" open>
+                    <summary class="filter-group__summary">
+                      <span>Size</span>
+                      <span class="filter-group__icon" aria-hidden="true"><svg
+  class="icon icon--plus "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+                    </summary>
+                    <div class="filter-group__body"><ul class="filter-list" role="list"><li>
+                                <label class="filter-option">
+                                  <input
+                                    type="checkbox"
+                                    name="size"
+                                    value="XS"
+                                    class="filter-option__input"
+                                    data-auto-submit
+                                  >
+                                  <span class="filter-option__box" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span><span class="filter-option__label">XS</span>
+                                  <span class="filter-option__count">4</span>
+                                </label>
+                              </li><li>
+                                <label class="filter-option">
+                                  <input
+                                    type="checkbox"
+                                    name="size"
+                                    value="S"
+                                    class="filter-option__input"
+                                    data-auto-submit
+                                  >
+                                  <span class="filter-option__box" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span><span class="filter-option__label">S</span>
+                                  <span class="filter-option__count">4</span>
+                                </label>
+                              </li><li>
+                                <label class="filter-option">
+                                  <input
+                                    type="checkbox"
+                                    name="size"
+                                    value="M"
+                                    class="filter-option__input"
+                                    data-auto-submit
+                                  >
+                                  <span class="filter-option__box" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span><span class="filter-option__label">M</span>
+                                  <span class="filter-option__count">4</span>
+                                </label>
+                              </li><li>
+                                <label class="filter-option">
+                                  <input
+                                    type="checkbox"
+                                    name="size"
+                                    value="L"
+                                    class="filter-option__input"
+                                    data-auto-submit
+                                  >
+                                  <span class="filter-option__box" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span><span class="filter-option__label">L</span>
+                                  <span class="filter-option__count">4</span>
+                                </label>
+                              </li><li>
+                                <label class="filter-option">
+                                  <input
+                                    type="checkbox"
+                                    name="size"
+                                    value="XL"
+                                    class="filter-option__input"
+                                    data-auto-submit
+                                  >
+                                  <span class="filter-option__box" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span><span class="filter-option__label">XL</span>
+                                  <span class="filter-option__count">0</span>
+                                </label>
+                              </li></ul></div>
+                  </details></div>
+              <div class="facets__sidebar-footer">
+                <a
+                  href="collection.html?sort_by=created-descending"
+                  class="btn btn--secondary btn--small"
+                >
+                  Clear all
+                </a>
+                <button type="submit" class="btn btn--primary btn--small">
+                  Apply filters
+                </button>
+              </div>
+            </aside>
+            <div class="facets__overlay" data-filter-close hidden></div><div class="facets__main"><div class="product-grid product-grid--cols-4" data-reveal><article class="product-card" data-product-card data-product-handle="livia">
+  <div class="product-card__media product-card__media--portrait">
+    <a href="index.html?piece=livia" class="product-card__media-link" aria-label="Livia Halter Dress" tabindex="-1"><img
+          src="../assets/livia.webp"
+          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+          width="1122"
+          height="1402"
+          alt="Livia Halter Dress"
+          style="object-position: 50% 50%;"
+          class="product-card__img product-card__img--primary"
+          loading="eager"
+          decoding="async"
+        ></a><div class="product-card__badges"><span class="badge badge--new">New</span></div><div class="product-card__actions"><button
+              type="button"
+              class="product-card__quick-add"
+              aria-label="Quick add: Livia Halter Dress"
+              data-quick-view
+              data-product-url="index.html?piece=livia"
+            >
+              <span>Quick add</span>
+              <svg
+  class="icon icon--plus "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+            </button></div></div>
+  <div class="product-card__content"><h3 class="product-card__title">
+      <a href="index.html?piece=livia">Livia Halter Dress</a>
+    </h3>
+    <span class="price">
+  <span class="price__current">£168.00</span></span>
+</div>
+</article>
+<article class="product-card" data-product-card data-product-handle="alba">
+  <div class="product-card__media product-card__media--portrait">
+    <a href="index.html?piece=alba" class="product-card__media-link" aria-label="Alba Eyelet Blouse" tabindex="-1"><img
+          src="../assets/alba.webp"
+          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+          width="1122"
+          height="1402"
+          alt="Alba Eyelet Blouse"
+          style="object-position: 50% 50%;"
+          class="product-card__img product-card__img--primary"
+          loading="eager"
+          decoding="async"
+        ></a><div class="product-card__badges"><span class="badge badge--new">New</span></div><div class="product-card__actions"><button
+              type="button"
+              class="product-card__quick-add"
+              aria-label="Quick add: Alba Eyelet Blouse"
+              data-quick-view
+              data-product-url="index.html?piece=alba"
+            >
+              <span>Quick add</span>
+              <svg
+  class="icon icon--plus "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+            </button></div></div>
+  <div class="product-card__content"><h3 class="product-card__title">
+      <a href="index.html?piece=alba">Alba Eyelet Blouse</a>
+    </h3>
+    <span class="price">
+  <span class="price__current">£89.00</span></span>
+</div>
+</article>
+<article class="product-card" data-product-card data-product-handle="sole">
+  <div class="product-card__media product-card__media--portrait">
+    <a href="index.html?piece=sole" class="product-card__media-link" aria-label="Sole Satin Dress" tabindex="-1"><img
+          src="../assets/sole.webp"
+          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+          width="1122"
+          height="1402"
+          alt="Sole Satin Dress"
+          style="object-position: 50% 50%;"
+          class="product-card__img product-card__img--primary"
+          loading="eager"
+          decoding="async"
+        ></a><div class="product-card__badges"></div><div class="product-card__actions"><button
+              type="button"
+              class="product-card__quick-add"
+              aria-label="Quick add: Sole Satin Dress"
+              data-quick-view
+              data-product-url="index.html?piece=sole"
+            >
+              <span>Quick add</span>
+              <svg
+  class="icon icon--plus "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+            </button></div></div>
+  <div class="product-card__content"><h3 class="product-card__title">
+      <a href="index.html?piece=sole">Sole Satin Dress</a>
+    </h3>
+    <span class="price">
+  <span class="price__current">£149.00</span></span>
+</div>
+</article>
+<article class="product-card" data-product-card data-product-handle="mara">
+  <div class="product-card__media product-card__media--portrait">
+    <a href="index.html?piece=mara" class="product-card__media-link" aria-label="Mara Linen Trousers" tabindex="-1"><img
+          src="../assets/mara.webp"
+          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+          width="1122"
+          height="1402"
+          alt="Mara Linen Trousers"
+          style="object-position: 50% 50%;"
+          class="product-card__img product-card__img--primary"
+          loading="eager"
+          decoding="async"
+        ></a><div class="product-card__badges"></div><div class="product-card__actions"><button
+              type="button"
+              class="product-card__quick-add"
+              aria-label="Quick add: Mara Linen Trousers"
+              data-quick-view
+              data-product-url="index.html?piece=mara"
+            >
+              <span>Quick add</span>
+              <svg
+  class="icon icon--plus "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+            </button></div></div>
+  <div class="product-card__content"><h3 class="product-card__title">
+      <a href="index.html?piece=mara">Mara Linen Trousers</a>
+    </h3>
+    <span class="price">
+  <span class="price__current">£119.00</span></span>
+</div>
+</article>
+</div>
+              </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</div></main>
+<div class="shopify-section" id="shopify-section-footer"><footer class="site-footer site-footer--dark" data-footer>
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a href="home.html" class="site-footer__logo" aria-label="Élan — Home"><span class="site-footer__logo-text">Élan</span></a><div class="site-footer__tagline rte">Womenswear for long days by the sea and evenings in the city.</div></div>
+      <div class="site-footer__columns"><div class="site-footer__column" ><h2 class="site-footer__heading">Explore</h2><ul class="site-footer__links" role="list"><li><a href="collection.html">New in</a></li><li><a href="collection.html?category=Dresses">Dresses</a></li><li><a href="collection.html?category=Tops">Tops</a></li><li><a href="collection.html?category=Trousers">Trousers</a></li><li><a href="home.html#shopify-section-atelier">Our story</a></li></ul></div><div class="site-footer__column site-footer__column--newsletter" ><h2 class="site-footer__heading">Letters from Élan</h2><div class="site-footer__text rte"><p>New collections, styling notes and early access to private sales.</p></div><form class="newsletter-form newsletter-form--footer">
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="newsletter-form__field">
+                    <label class="visually-hidden" for="FooterNewsletterEmail-newsletter_3">Email address</label>
+                    <input
+                      id="FooterNewsletterEmail-newsletter_3"
+                      type="email"
+                      name="contact[email]"
+                      class="newsletter-form__input"
+                      value=""
+                      placeholder="Email address"
+                      autocomplete="email"
+                      required
+                    >
+                    <button type="submit" class="newsletter-form__submit" aria-label="Subscribe">
+                      <svg
+  class="icon icon--arrow-right "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+                    </button>
+                  </div></form>
+              </div></div>
+    </div>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">
+        &copy; 2026 Élan. All rights reserved.
+      </p><div class="site-footer__localization">
+        </div></div></div>
+</footer>
+</div>
+<div class="shopify-section" id="shopify-section-cart-drawer"><dialog
+  class="cart-drawer"
+  id="CartDrawer"
+  data-cart-drawer
+  data-cart-item-count="1"
+  aria-label="Your bag"
+>
+  <form class="cart-drawer__inner" action="checkout.html" method="post" data-cart-form>
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your bag (1)</h2>
+      <button type="button" class="header-icon" data-cart-drawer-close aria-label="Close shopping bag">
+        <svg
+  class="icon icon--close "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body" data-cart-drawer-body><div class="shipping-bar" data-free-shipping>
+    <p class="shipping-bar__text"><span>You are £32.00 away from complimentary shipping.</span></p>
+    <div
+      class="shipping-bar__track"
+      role="progressbar"
+      aria-label="Complimentary shipping progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="84"
+    >
+      <span class="shipping-bar__fill" style="width: 84%;"></span>
+    </div>
+  </div>
+        <div class="cart-drawer__items"><div class="cart-item" data-cart-line data-line-key="101:preview">
+  <a href="index.html?piece=livia" class="cart-item__media" tabindex="-1" aria-hidden="true"><img
+        src="../assets/livia.webp"
+        sizes="80px"
+        width="1122"
+        height="1402"
+        alt="Livia Halter Dress"
+        loading="lazy"
+        decoding="async"
+      ></a>
+  <div class="cart-item__info">
+    <div class="cart-item__top">
+      <a href="index.html?piece=livia" class="cart-item__title">Livia Halter Dress</a>
+      <a
+        href=""
+        class="cart-item__remove"
+        data-cart-remove
+        aria-label="Remove: Livia Halter Dress"
+      >
+        <svg
+  class="icon icon--trash "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>
+      </a>
+    </div><p class="cart-item__variant">Cherry / S</p><div class="cart-item__bottom">
+      <div class="quantity quantity--small" data-quantity>
+        <button
+          type="button"
+          class="quantity__btn"
+          data-qty-minus
+          aria-label="Decrease quantity: Livia Halter Dress"
+        >
+          <svg
+  class="icon icon--minus "
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 12h14"/></svg>
+        </button>
+        <input
+          type="number"
+          class="quantity__input"
+          name="updates[]"
+          value="1"
+          min="0"
+          inputmode="numeric"
+          data-cart-qty-input
+          aria-label="Quantity: Livia Halter Dress"
+        >
+        <button
+          type="button"
+          class="quantity__btn"
+          data-qty-plus
+          aria-label="Increase quantity: Livia Halter Dress"
+        >
+          <svg
+  class="icon icon--plus "
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="cart-item__price"><span>£168.00</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div><details class="cart-note">
+            <summary class="cart-note__summary">
+              <span>Add an order note</span>
+              <svg
+  class="icon icon--plus "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <label class="visually-hidden" for="CartDrawerNote">Add an order note</label>
+            <textarea
+              id="CartDrawerNote"
+              class="cart-note__input"
+              name="note"
+              data-cart-note
+              rows="3"
+              placeholder="Gift message, delivery instructions…"
+            ></textarea>
+          </details></div>
+    <div class="cart-drawer__footer" data-cart-drawer-footer><p data-cart-error class="form-message form-message--error" role="alert" hidden></p>
+        <div class="cart-summary__row" aria-live="polite">
+  <span>Estimated total</span>
+  <span data-cart-subtotal>£168.00 GBP</span>
+</div>
+<p class="cart-summary__note">Shipping and taxes confirmed at checkout.</p>
+        <button type="submit" name="checkout" class="btn btn--accent btn--full">
+          Checkout
+          <svg
+  class="icon icon--arrow-right "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </button>
+        <div class="cart-drawer__meta">
+          <a href="checkout.html" class="link-arrow">View bag</a>
+          <span class="cart-drawer__secure"><svg
+  class="icon icon--lock "
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+ Secure checkout with Shopify</span>
+        </div></div>
+  </form>
+</dialog>
+</div>
+<dialog class="search-modal" id="SearchModal" data-search-modal aria-label="Search">
+  <div class="search-modal__inner">
+    <div class="container">
+      <div class="search-modal__header">
+        <form action="collection.html" method="get" class="search-modal__form" role="search">
+          <span class="search-modal__icon"><svg
+  class="icon icon--search "
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+</span>
+          <label class="visually-hidden" for="SearchModalInput">Search</label>
+          <input
+            id="SearchModalInput"
+            type="search"
+            name="q"
+            class="search-modal__input"
+            placeholder="Search for pieces, collections…"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            data-search-input
+            aria-controls="PredictiveSearchResults"
+            aria-expanded="false"
+          >
+          <button type="button" class="search-modal__clear" data-search-clear aria-label="Clear search" hidden>
+            <svg
+  class="icon icon--close "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+          <button type="submit" class="btn btn--primary btn--small search-modal__submit">Search</button>
+        </form>
+        <button type="button" class="header-icon search-modal__close" data-search-close aria-label="Close">
+          <svg
+  class="icon icon--close "
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <div class="search-modal__body">
+        <div class="predictive-search" id="PredictiveSearchResults" data-predictive-results aria-live="polite"></div>
+        <div class="search-modal__initial" data-search-initial><p class="eyebrow">Popular searches</p>
+            <ul class="search-modal__popular" role="list"><li>
+                    <a href="collection.html?q=Dresses">Dresses</a>
+                  </li><li>
+                    <a href="collection.html?q=Linen">Linen</a>
+                  </li><li>
+                    <a href="collection.html?q=Tops">Tops</a>
+                  </li><li>
+                    <a href="collection.html?q=Trousers">Trousers</a>
+                  </li></ul><div class="search-modal__featured">
+            <p class="eyebrow">Collections</p>
+            <ul class="search-modal__collections" role="list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal quick-view-modal" id="QuickViewModal" data-quick-view-modal aria-label="Quick view">
+  <div class="modal__panel quick-view-modal__panel">
+    <button type="button" class="modal__close" data-quick-view-close aria-label="Close">
+      <svg
+  class="icon icon--close "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="quick-view-modal__content" data-quick-view-content></div>
+  </div>
+</dialog>
+
+<dialog class="modal zoom-modal" id="ZoomModal" data-zoom-modal aria-label="Zoom image">
+  <button type="button" class="modal__close zoom-modal__close" data-zoom-close aria-label="Close">
+    <svg
+  class="icon icon--close "
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <div class="zoom-modal__content">
+    <img alt="" data-zoom-image width="1600" height="2000">
+  </div>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite" hidden>
+  <span class="toast__message" data-toast-message></span>
+  <button type="button" class="toast__close" data-toast-close aria-label="Close">
+    <svg
+  class="icon icon--close "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+</div>
+
+</body></html>

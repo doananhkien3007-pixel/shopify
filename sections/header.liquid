@@ -296,22 +296,12 @@
         </a>
       {%- endif -%}
 
-      {%- if settings.cart_type == 'drawer' -%}
-        <button
-          type="button"
-          class="header-icon header-icon--cart"
-          data-cart-drawer-open
-          aria-label="{{ 'general.accessibility.open_cart' | t }}"
-        >
-          {% render 'icon', name: 'bag', size: 21 %}
-          <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
-        </button>
-      {%- else -%}
-        <a href="{{ routes.cart_url }}" class="header-icon header-icon--cart" aria-label="{{ 'general.accessibility.cart' | t }}">
-          {% render 'icon', name: 'bag', size: 21 %}
-          <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
-        </a>
-      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="header-icon header-icon--cart"
+        {% if settings.cart_type == 'drawer' %}data-cart-drawer-open aria-haspopup="dialog"{% endif %}
+        aria-label="{{ 'general.accessibility.cart' | t }}">
+        {% render 'icon', name: 'bag', size: 21 %}
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
     </div>
   </div>
 </header>
@@ -449,7 +439,7 @@
       "type": "checkbox",
       "id": "transparent_on_home",
       "label": "Transparent header on homepage",
-      "default": true,
+      "default": false,
       "info": "Pair with a full-bleed hero image or video. Upload an inverse logo for best contrast."
     },
     {

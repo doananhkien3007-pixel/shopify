@@ -7,14 +7,15 @@
         "show_breadcrumbs": true,
         "show_note": true,
         "show_upsell": true,
-        "upsell_heading": "You may also like"
+        "upsell_heading": "You may also like",
+        "show_express_checkout": true
       }
     },
     "recently_viewed": {
       "type": "recently-viewed",
       "settings": {
-        "eyebrow": "Continue exploring",
-        "heading": "Recently <em>viewed</em>",
+        "eyebrow": "",
+        "heading": "Recently viewed",
         "max_products": 4,
         "columns": "4",
         "alignment": "left",

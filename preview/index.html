@@ -1,293 +1,1236 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product redesign preview</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/theme.css">
-<style>
-  :root {
-    --font-heading--family: "Playfair Display", Georgia, serif;
+<html lang="en" class="js" data-animations="true"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product · Élan preview</title>
+<style>:root {
+    /* Typography */
+    --font-heading--family: Georgia, serif;
     --font-heading--weight: 400;
     --font-heading--style: normal;
-    --font-body--family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body--family: "Helvetica Neue", Arial, sans-serif;
     --font-body--weight: 400;
     --font-body--style: normal;
-    --font-subheading--family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-subheading--family: "Helvetica Neue", Arial, sans-serif;
     --font-subheading--weight: 500;
     --font-subheading--style: normal;
     --font-size-base: 16px;
-    --font-size-h1: 88px;
-    --font-size-h2: 56px;
+    --font-size-h1: 96px;
+    --font-size-h2: 48px;
     --font-size-h3: 32px;
-    --heading-tracking: -0.01em;
+    --heading-tracking: -0.02em;
     --body-leading: 1.6;
     --button-transform: uppercase;
-    --button-tracking: 0.12em;
-    --color-bg: #FFFFFF;
-    --color-surface: #F7F7F7;
-    --color-text: #000000;
-    --color-muted: #5A5A5A;
-    --color-border: #E3E3E3;
-    --color-accent: #000000;
+    --button-tracking: 0.1em;
+    /* Color system */
+    --color-bg: #FFFDF9;
+    --color-surface: #F4EFE9;
+    --color-text: #28201F;
+    --color-muted: #6A605B;
+    --color-border: #E1DAD2;
+    --color-accent: #702534;
     --color-accent-text: #FFFFFF;
-    --color-dark-bg: #111111;
-    --color-dark-text: #FFFFFF;
-    --color-sale: #B42318;
-    --color-success: #2E7D4F;
+    --color-dark-bg: #331A20;
+    --color-dark-text: #FFF9F0;
+    --color-sale: #962535;
+    --color-success: #406546;
+    /* Layout */
     --page-width: 1440px;
-    --section-space: 104px;
-    --grid-gutter: 24px;
+    --section-space: 72px;
+    --grid-gutter: 20px;
     --gutter: clamp(1rem, 4vw, 3rem);
     --radius-card: 0px;
     --radius-button: 0px;
     --radius-input: 0px;
-    --header-height: 5.25rem;
+    --header-height: 4rem;
+    --announcement-height: 0px;
+    /* Motion */
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
     --dur-fast: 0.2s;
     --dur: 0.4s;
     --dur-slow: 0.65s;
+    --reveal-duration: 0.65s;
+    --reveal-distance: 20px;
   }
-  /* mock header for context */
-  .mock-header { height: var(--header-height); display:flex; align-items:center; border-bottom:1px solid var(--color-border); }
-  .mock-header .container { display:flex; align-items:center; justify-content:space-between; }
-  .mock-logo { font-family:var(--font-heading--family); font-size:1.5rem; letter-spacing:.18em; text-transform:uppercase; }
-  .mock-nav { display:flex; gap:2rem; font-family:var(--font-subheading--family); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; }
-  .mock-header .icon { width:20px; height:20px; }
-  .mock-actions { display:flex; gap:.75rem; }
-  @media (max-width: 749px) { .mock-nav { display:none; } }
+  @media screen and (min-width: 990px) {
+    :root {
+      --header-height: 4.75rem;
+    }
+  }
 </style>
+
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="store.js" defer></script><script src="preview.js" defer></script><script src="../assets/theme.js" defer></script>
 </head>
-<body class="template-product">
-<header class="mock-header">
-  <div class="container">
-    <span class="mock-logo">Élan</span>
-    <nav class="mock-nav"><span>New in</span><span>Dresses</span><span>Tailoring</span><span>Accessories</span></nav>
-    <div class="mock-actions">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l1 12.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5L5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+<body class="template-product" data-cart-type="drawer">
+<div class="shopify-section" id="shopify-section-announcement"><div
+    class="announcement-bar announcement-bar--accent"
+    data-announcement-bar
+    data-rotate-speed="5000"
+  >
+    <div class="container announcement-bar__inner">
+      <div class="announcement-bar__slides" data-announcement-slides aria-live="polite"><div
+            class="announcement-bar__slide is-active"
+            data-announcement-slide
+          >
+            <span>Complimentary shipping on orders over £200</span></div></div></div>
+  </div></div>
+<div class="shopify-section" id="shopify-section-header"><style>
+  #shopify-section-header {
+    z-index: 90;
+      position: sticky;
+      top: 0;
+  }
+  #shopify-section-header .site-header {
+    --header-bg: #FFFDF9;
+    --header-text: #28201F;
+    --header-transparent-text: #FFFFFF;
+    --logo-width: 150px;
+    --logo-width-mobile: 120px;
+    background: var(--header-bg);
+    color: var(--header-text);
+  }
+  #shopify-section-header.is-transparent {
+    position: absolute;
+    top: var(--announcement-height, 0px);
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+    #shopify-section-header.is-transparent.is-scrolled {
+      position: fixed;
+      top: 0;
+    }
+  #shopify-section-header.is-transparent .site-header {
+    background: transparent;
+    color: var(--header-transparent-text);
+    border-bottom-color: transparent;
+  }
+  #shopify-section-header.is-transparent .site-header.has-inverse-logo .site-header__logo-img--default {
+    display: none;
+  }
+  #shopify-section-header.is-transparent .site-header.has-inverse-logo .site-header__logo-img--inverse {
+    display: block;
+  }
+  #shopify-section-header.is-transparent .site-header:not(.has-inverse-logo) .site-header__logo-img--default {
+    filter: brightness(0) invert(1);
+  }
+  #shopify-section-header.is-transparent.is-scrolled .site-header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    border-bottom-color: var(--color-border);
+  }
+  #shopify-section-header.is-transparent.is-scrolled .site-header__logo-img--inverse {
+    display: none !important;
+  }
+  #shopify-section-header.is-transparent.is-scrolled .site-header__logo-img--default {
+    display: block !important;
+    filter: none !important;
+  }
+</style>
+<header
+  class="site-header"
+  data-header
+  data-sticky="true"
+  data-transparent="false"
+>
+  <div class="container site-header__inner">
+    <div class="site-header__left">
+      <button
+        type="button"
+        class="header-icon site-header__menu-toggle"
+        data-menu-open
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+      >
+        <svg
+  class="icon icon--menu "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list" role="list"><li class="site-nav__item">
+                <a
+                  href="collection.html"
+                  class="site-nav__link"
+                >
+                  New in
+                </a></li><li class="site-nav__item">
+                <a
+                  href="collection.html?category=Dresses"
+                  class="site-nav__link"
+                >
+                  Dresses
+                </a></li><li class="site-nav__item">
+                <a
+                  href="collection.html?category=Tops"
+                  class="site-nav__link"
+                >
+                  Tops
+                </a></li><li class="site-nav__item">
+                <a
+                  href="collection.html?category=Trousers"
+                  class="site-nav__link"
+                >
+                  Trousers
+                </a></li><li class="site-nav__item">
+                <a
+                  href="home.html#shopify-section-atelier"
+                  class="site-nav__link"
+                >
+                  Our story
+                </a></li></ul>
+      </nav>
+    </div>
+    <div class="site-header__logo">
+      <a href="home.html" class="site-header__logo-link" aria-label="Élan — Home"><span class="site-header__logo-text">Élan</span></a>
+    </div>
+    <div class="site-header__actions"><div class="site-header__localization">
+        </div><button
+          type="button"
+          class="header-icon"
+          data-search-open
+          aria-label="Search"
+          aria-haspopup="dialog"
+        >
+          <svg
+  class="icon icon--search "
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button><a href="checkout.html" class="header-icon header-icon--cart"
+        data-cart-drawer-open aria-haspopup="dialog"
+        aria-label="Shopping bag">
+        <svg
+  class="icon icon--bag "
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 8h14l1 12.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5L5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+        <span class="cart-count" data-cart-count >1</span>
+      </a>
     </div>
   </div>
 </header>
-
-<main>
-<section class="product-page product-page--light">
-  <div class="container">
-    <div class="product-page__breadcrumbs">
-      <nav class="breadcrumbs" aria-label="Breadcrumbs">
-        <ol class="breadcrumbs__list">
-          <li class="breadcrumbs__item"><a href="#">Home</a></li>
-          <li class="breadcrumbs__item"><a href="#">Dresses</a></li>
-          <li class="breadcrumbs__item" aria-current="page"><span>TheSilk Wrap Midi Dress</span></li>
-        </ol>
-      </nav>
+<dialog class="menu-drawer" id="MenuDrawer-header" data-menu-drawer aria-label="Menu">
+  <div class="menu-drawer__inner">
+    <div class="menu-drawer__header">
+      <a href="home.html" class="menu-drawer__brand">Élan</a>
+      <button type="button" class="header-icon" data-menu-close aria-label="Close menu">
+        <svg
+  class="icon icon--close "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
     </div>
-
-    <div class="product-page__grid product-page__grid--media-left product-page__grid--media-medium">
-      <div class="product-gallery product-gallery--thumbs-below product-gallery--fit-cover product-gallery--ratio-portrait product-gallery--multiple" style="--gallery-progress: 0.2;">
-        <div class="product-gallery__stage-wrap">
-          <div class="product-gallery__stage">
-            <div class="product-gallery__slide is-active">
-              <button type="button" class="product-gallery__zoom">
-                <img class="product-gallery__img" src="images/product-camel-01.jpg" alt="Silk wrap midi dress" width="1000" height="1250">
-                <span class="product-gallery__zoom-hint"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M8 11h6M11 8v6"/></svg> Zoom</span>
-              </button>
-            </div>
-            <div class="product-gallery__slide">
-              <button type="button" class="product-gallery__zoom">
-                <img class="product-gallery__img" src="images/product-camel-02.jpg" alt="Silk wrap midi dress detail" width="1000" height="1250">
-                <span class="product-gallery__zoom-hint"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M8 11h6M11 8v6"/></svg> Zoom</span>
-              </button>
-            </div>
-            <div class="product-gallery__slide">
-              <button type="button" class="product-gallery__zoom">
-                <img class="product-gallery__img" src="images/product-camel-03.jpg" alt="Back view" width="1000" height="1250">
-              </button>
-            </div>
-            <div class="product-gallery__slide">
-              <button type="button" class="product-gallery__zoom">
-                <img class="product-gallery__img" src="images/product-camel-04.jpg" alt="Styled" width="1000" height="1250">
-              </button>
-            </div>
-            <div class="product-gallery__slide">
-              <button type="button" class="product-gallery__zoom">
-                <img class="product-gallery__img" src="images/product-camel-05.jpg" alt="Fabric detail" width="1000" height="1250">
-              </button>
-            </div>
-          </div>
-          <div class="product-gallery__nav">
-            <button type="button" class="product-gallery__nav-btn" aria-label="Previous"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 6-6 6 6 6"/></svg></button>
-            <span class="product-gallery__counter">01 / 05</span>
-            <button type="button" class="product-gallery__nav-btn" aria-label="Next"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 6 6 6-6 6"/></svg></button>
-          </div>
-        </div>
-        <div class="product-gallery__thumbs">
-          <button type="button" class="product-gallery__thumb is-active"><img src="images/product-camel-01.jpg" alt=""></button>
-          <button type="button" class="product-gallery__thumb"><img src="images/product-camel-02.jpg" alt=""></button>
-          <button type="button" class="product-gallery__thumb"><img src="images/product-camel-03.jpg" alt=""></button>
-          <button type="button" class="product-gallery__thumb"><img src="images/product-camel-04.jpg" alt=""></button>
-          <button type="button" class="product-gallery__thumb"><img src="images/product-camel-05.jpg" alt=""></button>
-        </div>
+    <div class="menu-drawer__scroll"><form action="collection.html" method="get" class="menu-drawer__search" role="search">
+          <label class="visually-hidden" for="MenuSearch-header">Search</label>
+          <input
+            id="MenuSearch-header"
+            type="search"
+            name="q"
+            placeholder="Search for pieces, collections…"
+            autocomplete="off"
+          >
+          <button type="submit" aria-label="Search">
+            <svg
+  class="icon icon--search "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          </button>
+        </form><nav aria-label="Mobile">
+        <ul class="menu-drawer__list" role="list"><li><a href="collection.html" class="menu-drawer__link">New in</a></li><li><a href="collection.html?category=Dresses" class="menu-drawer__link">Dresses</a></li><li><a href="collection.html?category=Tops" class="menu-drawer__link">Tops</a></li><li><a href="collection.html?category=Trousers" class="menu-drawer__link">Trousers</a></li><li><a href="home.html#shopify-section-atelier" class="menu-drawer__link">Our story</a></li></ul>
+      </nav><div class="menu-drawer__footer">
       </div>
-
-      <div class="product-info">
-        <div class="product-info__inner">
-          <p class="product-info__vendor">Élan Atelier</p>
-          <h1 class="product-info__title">The Silk Wrap Midi Dress</h1>
-          <div class="product-info__price">
-            <div data-price-target>
-              <span class="price price--on-sale">
-                <span class="price__current">£248.00</span>
-                <s class="price__compare"><span class="visually-hidden">Sale:</span>£310.00</s>
-                <span class="price__save">−20%</span>
-              </span>
-            </div>
-            <p class="product-info__sku">SKU: <span>EL-SILK-MIDI-CAM</span></p>
-          </div>
-
-          <div class="product-info__block variant-picker">
-            <fieldset class="variant-option variant-option--swatch">
-              <legend class="variant-option__header">
-                <span class="variant-option__label">Colour</span>
-                <span class="variant-option__selected">Camel</span>
-              </legend>
-              <div class="variant-option__values variant-option__values--swatches">
-                <button type="button" class="swatch" style="background:#efe9dd" aria-label="Ivory"></button>
-                <button type="button" class="swatch" style="background:#141414" aria-label="Black"></button>
-                <button type="button" class="swatch is-selected" style="background:#b88a5a" aria-label="Camel"><span class="swatch__check"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4.5 12.5 5 5 10-11"/></svg></span></button>
-                <button type="button" class="swatch is-unavailable" style="background:#6b6b4a" aria-label="Olive"></button>
-              </div>
-            </fieldset>
-            <fieldset class="variant-option">
-              <legend class="variant-option__header">
-                <span class="variant-option__label">Size</span>
-                <span class="variant-option__selected">S</span>
-              </legend>
-              <div class="variant-option__values">
-                <button type="button" class="option-pill">XS</button>
-                <button type="button" class="option-pill is-selected">S</button>
-                <button type="button" class="option-pill">M</button>
-                <button type="button" class="option-pill">L</button>
-                <button type="button" class="option-pill is-unavailable">XL</button>
-              </div>
-            </fieldset>
-            <p class="variant-status variant-status--in-stock">
-              <span class="variant-status__dot"></span>
-              <span>In stock — ready to ship</span>
-            </p>
-          </div>
-
-          <div class="product-info__block size-guide-trigger-wrap">
-            <button type="button" class="size-guide__trigger link-arrow">
-              <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg>
-              <span>Size guide</span>
-            </button>
-          </div>
-
-          <div class="product-info__block product-buy">
-            <form class="product-form">
-              <div class="product-form__row">
-                <div class="quantity">
-                  <button type="button" class="quantity__btn" aria-label="Decrease"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14"/></svg></button>
-                  <input type="number" class="quantity__input" value="1" aria-label="Quantity">
-                  <button type="button" class="quantity__btn" aria-label="Increase"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></button>
-                </div>
-                <button type="submit" class="btn btn--primary btn--large product-form__submit">
-                  <span>Add to bag</span>
-                  <span class="btn__price">£248.00</span>
+    </div>
+  </div>
+</dialog>
+</div>
+<main id="MainContent" class="main-content"><div class="shopify-section" id="shopify-section-product"><section class="product-page product-page--light" data-product-section>
+  <div class="container"><div class="product-page__breadcrumbs">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol class="breadcrumbs__list" role="list">
+      <li class="breadcrumbs__item">
+        <a href="home.html">Home</a>
+      </li><li class="breadcrumbs__item">
+              <a href="collection.html">New arrivals</a>
+            </li><li class="breadcrumbs__item" aria-current="page">
+            <span>Livia Halter Dress</span>
+          </li></ol>
+  </nav>
+      </div><div
+      class="product-page__grid product-page__grid--media-left product-page__grid--media-large"
+      data-product-root
+      data-product-handle="livia"
+      data-product-id="1"
+      data-add-label="Add to bag"
+    >
+      <div
+        class="product-gallery product-gallery--thumbs-left product-gallery--fit-cover product-gallery--ratio-portrait product-gallery--multiple"
+        data-product-gallery
+        style="--gallery-progress: 0.5;"
+      ><div class="product-gallery__stage-wrap">
+            <div class="product-gallery__stage" data-gallery-stage><div
+                  class="product-gallery__slide is-active"
+                  data-media-id="1"
+                  data-media-type="image"
+                ><button
+                          type="button"
+                          class="product-gallery__zoom"
+                          data-zoom
+                          data-zoom-src="../assets/livia.webp"
+                          data-zoom-alt="Livia Halter Dress"
+                          aria-label="Zoom image: Livia Halter Dress"
+                        >
+                          <img
+                            src="../assets/livia.webp"
+                            sizes="(min-width: 990px) 56vw, 100vw"
+                            width="1122"
+                            height="1402"
+                            alt="Livia Halter Dress"
+                            class="product-gallery__img"
+                            style="object-position: 50% 50%;"
+                            loading="eager"
+                            fetchpriority="high"
+                            decoding="async"
+                          >
+                          <span class="product-gallery__zoom-hint"><svg
+  class="icon icon--zoom "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M8 11h6M11 8v6"/></svg>
+ Zoom</span>
+                        </button></div><div
+                  class="product-gallery__slide"
+                  data-media-id="2"
+                  data-media-type="image"
+                ><button
+                          type="button"
+                          class="product-gallery__zoom"
+                          data-zoom
+                          data-zoom-src="../assets/riviera.webp"
+                          data-zoom-alt="Livia Halter Dress"
+                          aria-label="Zoom image: Livia Halter Dress"
+                        >
+                          <img
+                            src="../assets/riviera.webp"
+                            sizes="(min-width: 990px) 56vw, 100vw"
+                            width="1902"
+                            height="827"
+                            alt="Livia Halter Dress"
+                            class="product-gallery__img"
+                            style="object-position: 76% 50%;"
+                            loading="lazy"
+                            decoding="async"
+                          >
+                          <span class="product-gallery__zoom-hint"><svg
+  class="icon icon--zoom "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M8 11h6M11 8v6"/></svg>
+ Zoom</span>
+                        </button></div></div><div class="product-gallery__nav">
+                <button type="button" class="product-gallery__nav-btn" data-gallery-prev aria-label="Previous">
+                  <svg
+  class="icon icon--chevron-left "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m15 6-6 6 6 6"/></svg>
                 </button>
-              </div>
-              <div class="product-form__dynamic">
-                <button type="button" class="shopify-payment-button__button shopify-payment-button__button--unbranded" style="width:100%;min-height:3.4rem;border:1px solid var(--color-border);background:transparent;font-family:var(--font-subheading--family);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;">Buy it now</button>
-              </div>
-            </form>
+                <span class="product-gallery__counter" data-gallery-counter aria-live="polite">01 / 02</span>
+                <button type="button" class="product-gallery__nav-btn" data-gallery-next aria-label="Next">
+                  <svg
+  class="icon icon--chevron-right "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+              </div></div><div class="product-gallery__thumbs" data-gallery-thumbs><button
+                  type="button"
+                  class="product-gallery__thumb is-active"
+                  data-media-target="1"
+                  aria-label="Page 1"
+                  aria-pressed="true"
+                ><img
+                      src="../assets/livia.webp"
+                      sizes="88px"
+                      width="1122"
+                      height="1402"
+                      style="object-position: 50% 50%;"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    ></button><button
+                  type="button"
+                  class="product-gallery__thumb"
+                  data-media-target="2"
+                  aria-label="Page 2"
+                  aria-pressed="false"
+                ><img
+                      src="../assets/riviera.webp"
+                      sizes="88px"
+                      width="1902"
+                      height="827"
+                      style="object-position: 76% 50%;"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    ></button></div></div>
+      <div class="product-info">
+        <div class="product-info__inner"><p class="product-info__vendor" >Élan</p><h1 class="product-info__title" >Livia Halter Dress</h1><div class="product-info__price" >
+                  <div data-price-target>
+                    <span class="price">
+  <span class="price__current">£168.00</span></span>
+                  </div></div><div class="product-info__block variant-picker" data-variant-picker ><fieldset class="variant-option variant-option--swatch" data-option-index="0">
+        <legend class="variant-option__header">
+          <span class="variant-option__label">Colour</span><span class="variant-option__selected" data-selected-value="0">Cherry</span></legend>
+        <div class="variant-option__values variant-option__values--swatches" role="radiogroup" aria-label="Colour"><button
+                type="button"
+                class="swatch is-selected"
+                role="radio"
+                aria-checked="true"
+                aria-label="Cherry"
+                title="Cherry"
+                data-option-value="Cherry"
+                data-option-position="1"
+                style="background: rgb(108, 22, 32);"
+              >
+                <span class="swatch__check" aria-hidden="true"><svg
+  class="icon icon--check "
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="m4.5 12.5 5 5 10-11"/></svg>
+</span>
+              </button></div>
+      </fieldset><fieldset class="variant-option" data-option-index="1">
+        <legend class="variant-option__header">
+          <span class="variant-option__label">Size</span><span class="variant-option__selected" data-selected-value="1">S</span></legend>
+        <div class="variant-option__values" role="radiogroup" aria-label="Size"><button
+                type="button"
+                class="option-pill"
+                role="radio"
+                aria-checked="false"
+                data-option-value="XS"
+                data-option-position="2"
+              >
+                XS
+              </button><button
+                type="button"
+                class="option-pill is-selected"
+                role="radio"
+                aria-checked="true"
+                data-option-value="S"
+                data-option-position="2"
+              >
+                S
+              </button><button
+                type="button"
+                class="option-pill"
+                role="radio"
+                aria-checked="false"
+                data-option-value="M"
+                data-option-position="2"
+              >
+                M
+              </button><button
+                type="button"
+                class="option-pill"
+                role="radio"
+                aria-checked="false"
+                data-option-value="L"
+                data-option-position="2"
+              >
+                L
+              </button><button
+                type="button"
+                class="option-pill"
+                role="radio"
+                aria-checked="false"
+                data-option-value="XL"
+                data-option-position="2"
+              >
+                XL
+              </button></div>
+      </fieldset><p class="variant-status variant-status--in-stock" data-variant-status aria-live="polite">
+    <span class="variant-status__dot" aria-hidden="true"></span>
+    <span data-variant-status-text>In stock — ready to ship</span>
+  </p>
+</div>
+<div class="product-info__block size-guide-trigger-wrap" >
+                  <button
+                    type="button"
+                    class="size-guide__trigger link-arrow"
+                    data-size-guide-open
+                    data-size-guide-target="SizeGuide-product"
+                    aria-haspopup="dialog"
+                  >
+                    <svg
+  class="icon icon--info "
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/></svg>
+                    <span>Size guide</span>
+                  </button>
+                </div>
+                <dialog class="modal size-guide-modal" id="SizeGuide-product" aria-label="Size guide">
+                  <div class="modal__panel size-guide__panel">
+                    <button type="button" class="modal__close" data-size-guide-close aria-label="Close">
+                      <svg
+  class="icon icon--close "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+                    </button>
+                    <div class="size-guide__content"><p class="eyebrow">Fit &amp; measurements</p><h2 class="size-guide__title">Size guide</h2><div class="size-guide__description rte"><p>Our pieces are cut to a relaxed, true-to-size fit. Compare the garment measurements below with a piece you already own.</p></div><div class="size-guide__table rte"><table><thead><tr><th>Size</th><th>UK</th><th>EU</th><th>US</th><th>Bust (cm)</th><th>Waist (cm)</th><th>Hip (cm)</th></tr></thead><tbody><tr><td>XS</td><td>6</td><td>34</td><td>2</td><td>80–84</td><td>62–66</td><td>88–92</td></tr><tr><td>S</td><td>8</td><td>36</td><td>4</td><td>84–88</td><td>66–70</td><td>92–96</td></tr><tr><td>M</td><td>10</td><td>38</td><td>6</td><td>88–94</td><td>70–76</td><td>96–102</td></tr><tr><td>L</td><td>12</td><td>40</td><td>8</td><td>94–100</td><td>76–82</td><td>102–108</td></tr><tr><td>XL</td><td>14</td><td>42</td><td>10</td><td>100–106</td><td>82–88</td><td>108–114</td></tr></tbody></table></div><div class="size-guide__footnote rte"><p>Between sizes? Size up for a relaxed fit or contact our client care team for personal advice.</p></div></div>
+                  </div>
+                </dialog><div class="product-info__block product-buy" >
+                  <form class="product-form" data-product-form>
+                    <input type="hidden" name="id" value="101" data-variant-id disabled>
+                    <noscript>
+                      <label for="Variant-product">Choose options</label>
+                      <select class="field__input" name="id" id="Variant-product"><option value="100"  >
+                            Cherry / XS — £168.00
+                          </option><option value="101" selected >
+                            Cherry / S — £168.00
+                          </option><option value="102"  >
+                            Cherry / M — £168.00
+                          </option><option value="103"  >
+                            Cherry / L — £168.00
+                          </option><option value="104"  disabled>
+                            Cherry / XL — £168.00
+                          </option></select>
+                    </noscript>
+                    <div class="product-form__row"><div class="quantity" data-quantity>
+                          <button type="button" class="quantity__btn" data-qty-minus aria-label="Decrease quantity">
+                            <svg
+  class="icon icon--minus "
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 12h14"/></svg>
+                          </button>
+                          <label class="visually-hidden" for="Quantity-product">Quantity</label>
+                          <input
+                            id="Quantity-product"
+                            type="number"
+                            class="quantity__input"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            inputmode="numeric"
+                            data-qty-input
+                          >
+                          <button type="button" class="quantity__btn" data-qty-plus aria-label="Increase quantity">
+                            <svg
+  class="icon icon--plus "
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+                          </button>
+                        </div><button
+                        type="submit"
+                        name="add"
+                        class="btn btn--accent btn--large product-form__submit"
+                        data-add-to-cart
+                        data-main-atc
+                      >
+                        <span data-add-to-cart-text>Add to bag</span></button>
+                    </div><div class="product-form__dynamic" data-dynamic-checkout>
+                        <button type="button" data-preview-buy class="btn btn--full btn--secondary">Buy it now</button>
+                      </div><p class="form-message form-message--error product-form__error" data-product-error role="alert" hidden></p>
+                  </form>
+                </div><div class="product-trust" >
+                  <span class="product-trust__icon"><svg
+  class="icon icon--truck "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.5v3h-7z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+</span>
+                  <span class="product-trust__text">
+                    <span class="product-trust__title">Complimentary shipping</span><span class="product-trust__sub">On orders over £200</span></span>
+                </div><div class="product-trust" >
+                  <span class="product-trust__icon"><svg
+  class="icon icon--return "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5 4 9l4 4"/></svg>
+</span>
+                  <span class="product-trust__text">
+                    <span class="product-trust__title">30-day returns</span><span class="product-trust__sub">Complimentary returns within 30 days</span></span>
+                </div><div class="product-info__block product-description" ><h2 class="product-info__heading">Details</h2><div class="product-description__content rte"><p>A softly flared midi dress with a gathered halter neckline, a fitted waist and a fine ivory dot. Tie the neck at the back.</p></div>
+                  </div><details class="product-accordion"  >
+                    <summary class="product-accordion__summary">
+                      <span>Materials &amp; care</span>
+                      <span class="product-accordion__icon" aria-hidden="true"><svg
+  class="icon icon--plus "
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+                    </summary>
+                    <div class="product-accordion__content rte"><p>Dry clean only. Store folded in a cool, dry place and air between wears to keep natural fibres at their best.</p></div>
+                  </details><details class="product-accordion"  >
+                    <summary class="product-accordion__summary">
+                      <span>Shipping &amp; returns</span>
+                      <span class="product-accordion__icon" aria-hidden="true"><svg
+  class="icon icon--plus "
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+                    </summary>
+                    <div class="product-accordion__content rte"><p>Complimentary standard shipping on orders over £200. Express delivery is available at checkout. Returns are complimentary within 30 days — pieces must be unworn with original tags.</p></div>
+                  </details><details class="product-accordion"  >
+                    <summary class="product-accordion__summary">
+                      <span>Size &amp; fit</span>
+                      <span class="product-accordion__icon" aria-hidden="true"><svg
+  class="icon icon--plus "
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+                    </summary>
+                    <div class="product-accordion__content rte"><p>Compare your measurements with the size guide before choosing your size.</p></div>
+                  </details></div>
+      </div>
+    </div>
+  </div><div class="sticky-atc" data-sticky-atc aria-hidden="true">
+      <div class="container sticky-atc__inner">
+        <div class="sticky-atc__product">
+          <div class="sticky-atc__media"><img
+                src="../assets/livia.webp"
+                width="1122"
+                height="1402"
+                alt=""
+                loading="lazy"
+                data-sticky-image
+              ></div>
+          <div class="sticky-atc__meta">
+            <p class="sticky-atc__title">Livia Halter Dress</p><p class="sticky-atc__variant" data-sticky-variant>Cherry / S</p></div>
+        </div>
+        <div class="sticky-atc__price" data-sticky-price>
+          <span class="price">
+  <span class="price__current">£168.00</span></span>
+        </div>
+        <button
+          type="button"
+          class="btn btn--accent sticky-atc__button"
+          data-sticky-atc-submit
+        >
+          <span data-sticky-atc-text>Add to bag</span></button>
+      </div>
+    </div><script type="application/json" data-variants>
+    [{
+          "id": 100,
+          "options": ["Cherry","XS"],
+          "available": true,
+          "price": 168,
+          "compare_at_price": 0,
+          "price_html": "<span class=\"price\">\n  <span class=\"price__current\">£168.00</span></span>\n",
+          "sku": "ELAN-00",
+          "media_id": 0,
+          "image": null,
+          "inventory_quantity": 12,
+          "inventory_management": "shopify",
+          "inventory_policy": "deny"
+        },{
+          "id": 101,
+          "options": ["Cherry","S"],
+          "available": true,
+          "price": 168,
+          "compare_at_price": 0,
+          "price_html": "<span class=\"price\">\n  <span class=\"price__current\">£168.00</span></span>\n",
+          "sku": "ELAN-01",
+          "media_id": 0,
+          "image": null,
+          "inventory_quantity": 12,
+          "inventory_management": "shopify",
+          "inventory_policy": "deny"
+        },{
+          "id": 102,
+          "options": ["Cherry","M"],
+          "available": true,
+          "price": 168,
+          "compare_at_price": 0,
+          "price_html": "<span class=\"price\">\n  <span class=\"price__current\">£168.00</span></span>\n",
+          "sku": "ELAN-02",
+          "media_id": 0,
+          "image": null,
+          "inventory_quantity": 12,
+          "inventory_management": "shopify",
+          "inventory_policy": "deny"
+        },{
+          "id": 103,
+          "options": ["Cherry","L"],
+          "available": true,
+          "price": 168,
+          "compare_at_price": 0,
+          "price_html": "<span class=\"price\">\n  <span class=\"price__current\">£168.00</span></span>\n",
+          "sku": "ELAN-03",
+          "media_id": 0,
+          "image": null,
+          "inventory_quantity": 3,
+          "inventory_management": "shopify",
+          "inventory_policy": "deny"
+        },{
+          "id": 104,
+          "options": ["Cherry","XL"],
+          "available": false,
+          "price": 168,
+          "compare_at_price": 0,
+          "price_html": "<span class=\"price\">\n  <span class=\"price__current\">£168.00</span></span>\n",
+          "sku": "ELAN-04",
+          "media_id": 0,
+          "image": null,
+          "inventory_quantity": 12,
+          "inventory_management": "shopify",
+          "inventory_policy": "deny"
+        }]
+  </script>
+</section>
+</div></main>
+<div class="shopify-section" id="shopify-section-footer"><footer class="site-footer site-footer--dark" data-footer>
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a href="home.html" class="site-footer__logo" aria-label="Élan — Home"><span class="site-footer__logo-text">Élan</span></a><div class="site-footer__tagline rte">Womenswear for long days by the sea and evenings in the city.</div></div>
+      <div class="site-footer__columns"><div class="site-footer__column" ><h2 class="site-footer__heading">Explore</h2><ul class="site-footer__links" role="list"><li><a href="collection.html">New in</a></li><li><a href="collection.html?category=Dresses">Dresses</a></li><li><a href="collection.html?category=Tops">Tops</a></li><li><a href="collection.html?category=Trousers">Trousers</a></li><li><a href="home.html#shopify-section-atelier">Our story</a></li></ul></div><div class="site-footer__column site-footer__column--newsletter" ><h2 class="site-footer__heading">Letters from Élan</h2><div class="site-footer__text rte"><p>New collections, styling notes and early access to private sales.</p></div><form class="newsletter-form newsletter-form--footer">
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="newsletter-form__field">
+                    <label class="visually-hidden" for="FooterNewsletterEmail-newsletter_3">Email address</label>
+                    <input
+                      id="FooterNewsletterEmail-newsletter_3"
+                      type="email"
+                      name="contact[email]"
+                      class="newsletter-form__input"
+                      value=""
+                      placeholder="Email address"
+                      autocomplete="email"
+                      required
+                    >
+                    <button type="submit" class="newsletter-form__submit" aria-label="Subscribe">
+                      <svg
+  class="icon icon--arrow-right "
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+                    </button>
+                  </div></form>
+              </div></div>
+    </div>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">
+        &copy; 2026 Élan. All rights reserved.
+      </p><div class="site-footer__localization">
+        </div></div></div>
+</footer>
+</div>
+<div class="shopify-section" id="shopify-section-cart-drawer"><dialog
+  class="cart-drawer"
+  id="CartDrawer"
+  data-cart-drawer
+  data-cart-item-count="1"
+  aria-label="Your bag"
+>
+  <form class="cart-drawer__inner" action="checkout.html" method="post" data-cart-form>
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your bag (1)</h2>
+      <button type="button" class="header-icon" data-cart-drawer-close aria-label="Close shopping bag">
+        <svg
+  class="icon icon--close "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body" data-cart-drawer-body><div class="shipping-bar" data-free-shipping>
+    <p class="shipping-bar__text"><span>You are £32.00 away from complimentary shipping.</span></p>
+    <div
+      class="shipping-bar__track"
+      role="progressbar"
+      aria-label="Complimentary shipping progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="84"
+    >
+      <span class="shipping-bar__fill" style="width: 84%;"></span>
+    </div>
+  </div>
+        <div class="cart-drawer__items"><div class="cart-item" data-cart-line data-line-key="101:preview">
+  <a href="index.html?piece=livia" class="cart-item__media" tabindex="-1" aria-hidden="true"><img
+        src="../assets/livia.webp"
+        sizes="80px"
+        width="1122"
+        height="1402"
+        alt="Livia Halter Dress"
+        loading="lazy"
+        decoding="async"
+      ></a>
+  <div class="cart-item__info">
+    <div class="cart-item__top">
+      <a href="index.html?piece=livia" class="cart-item__title">Livia Halter Dress</a>
+      <a
+        href=""
+        class="cart-item__remove"
+        data-cart-remove
+        aria-label="Remove: Livia Halter Dress"
+      >
+        <svg
+  class="icon icon--trash "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>
+      </a>
+    </div><p class="cart-item__variant">Cherry / S</p><div class="cart-item__bottom">
+      <div class="quantity quantity--small" data-quantity>
+        <button
+          type="button"
+          class="quantity__btn"
+          data-qty-minus
+          aria-label="Decrease quantity: Livia Halter Dress"
+        >
+          <svg
+  class="icon icon--minus "
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 12h14"/></svg>
+        </button>
+        <input
+          type="number"
+          class="quantity__input"
+          name="updates[]"
+          value="1"
+          min="0"
+          inputmode="numeric"
+          data-cart-qty-input
+          aria-label="Quantity: Livia Halter Dress"
+        >
+        <button
+          type="button"
+          class="quantity__btn"
+          data-qty-plus
+          aria-label="Increase quantity: Livia Halter Dress"
+        >
+          <svg
+  class="icon icon--plus "
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="cart-item__price"><span>£168.00</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div><details class="cart-note">
+            <summary class="cart-note__summary">
+              <span>Add an order note</span>
+              <svg
+  class="icon icon--plus "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <label class="visually-hidden" for="CartDrawerNote">Add an order note</label>
+            <textarea
+              id="CartDrawerNote"
+              class="cart-note__input"
+              name="note"
+              data-cart-note
+              rows="3"
+              placeholder="Gift message, delivery instructions…"
+            ></textarea>
+          </details></div>
+    <div class="cart-drawer__footer" data-cart-drawer-footer><p data-cart-error class="form-message form-message--error" role="alert" hidden></p>
+        <div class="cart-summary__row" aria-live="polite">
+  <span>Estimated total</span>
+  <span data-cart-subtotal>£168.00 GBP</span>
+</div>
+<p class="cart-summary__note">Shipping and taxes confirmed at checkout.</p>
+        <button type="submit" name="checkout" class="btn btn--accent btn--full">
+          Checkout
+          <svg
+  class="icon icon--arrow-right "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </button>
+        <div class="cart-drawer__meta">
+          <a href="checkout.html" class="link-arrow">View bag</a>
+          <span class="cart-drawer__secure"><svg
+  class="icon icon--lock "
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+ Secure checkout with Shopify</span>
+        </div></div>
+  </form>
+</dialog>
+</div>
+<dialog class="search-modal" id="SearchModal" data-search-modal aria-label="Search">
+  <div class="search-modal__inner">
+    <div class="container">
+      <div class="search-modal__header">
+        <form action="collection.html" method="get" class="search-modal__form" role="search">
+          <span class="search-modal__icon"><svg
+  class="icon icon--search "
+  width="26"
+  height="26"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+</span>
+          <label class="visually-hidden" for="SearchModalInput">Search</label>
+          <input
+            id="SearchModalInput"
+            type="search"
+            name="q"
+            class="search-modal__input"
+            placeholder="Search for pieces, collections…"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            data-search-input
+            aria-controls="PredictiveSearchResults"
+            aria-expanded="false"
+          >
+          <button type="button" class="search-modal__clear" data-search-clear aria-label="Clear search" hidden>
+            <svg
+  class="icon icon--close "
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+          <button type="submit" class="btn btn--primary btn--small search-modal__submit">Search</button>
+        </form>
+        <button type="button" class="header-icon search-modal__close" data-search-close aria-label="Close">
+          <svg
+  class="icon icon--close "
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <div class="search-modal__body">
+        <div class="predictive-search" id="PredictiveSearchResults" data-predictive-results aria-live="polite"></div>
+        <div class="search-modal__initial" data-search-initial><p class="eyebrow">Popular searches</p>
+            <ul class="search-modal__popular" role="list"><li>
+                    <a href="collection.html?q=Dresses">Dresses</a>
+                  </li><li>
+                    <a href="collection.html?q=Linen">Linen</a>
+                  </li><li>
+                    <a href="collection.html?q=Tops">Tops</a>
+                  </li><li>
+                    <a href="collection.html?q=Trousers">Trousers</a>
+                  </li></ul><div class="search-modal__featured">
+            <p class="eyebrow">Collections</p>
+            <ul class="search-modal__collections" role="list"></ul>
           </div>
-
-          <div class="product-trusts">
-            <div class="product-trust">
-              <span class="product-trust__icon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.5v3h-7z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
-              <span class="product-trust__text"><span class="product-trust__title">Complimentary shipping</span><span class="product-trust__sub">On orders over £200</span></span>
-            </div>
-            <div class="product-trust">
-              <span class="product-trust__icon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5 4 9l4 4"/></svg></span>
-              <span class="product-trust__text"><span class="product-trust__title">30-day returns</span><span class="product-trust__sub">Complimentary returns within 30 days</span></span>
-            </div>
-            <div class="product-trust">
-              <span class="product-trust__icon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
-              <span class="product-trust__text"><span class="product-trust__title">Secure checkout</span><span class="product-trust__sub">Visa, Mastercard, Amex, Apple Pay</span></span>
-            </div>
-          </div>
-
-          <div class="product-info__block product-description">
-            <h2 class="product-info__heading">Details</h2>
-            <div class="product-description__content rte"><p>Cut from fluid mulberry silk with a softly draped wrap front, this midi dress is finished with a bias-cut skirt and a self-tie waist. A considered piece for day-to-evening dressing.</p></div>
-          </div>
-
-          <details class="product-accordion">
-            <summary class="product-accordion__summary"><span>Materials &amp; care</span><span class="product-accordion__icon"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="product-accordion__content rte"><p>100% mulberry silk. Dry clean only. Store folded in a cool, dry place and air between wears to keep natural fibres at their best.</p></div>
-          </details>
-          <details class="product-accordion">
-            <summary class="product-accordion__summary"><span>Shipping &amp; returns</span><span class="product-accordion__icon"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="product-accordion__content rte"><p>Complimentary standard shipping on orders over £200. Express delivery is available at checkout. Returns are complimentary within 30 days.</p></div>
-          </details>
-          <details class="product-accordion">
-            <summary class="product-accordion__summary"><span>Size &amp; fit</span><span class="product-accordion__icon"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-            <div class="product-accordion__content rte"><p>Cut to a relaxed, true-to-size fit. Model is 178 cm and wears a size S.</p></div>
-          </details>
-
-          <div class="product-info__block product-info__text rte"><p>Model is 178 cm and wears a size S. For personal sizing advice, contact our client care team.</p></div>
         </div>
       </div>
     </div>
   </div>
-</section>
-</main>
+</dialog>
 
-<script>
-  (function () {
-    var slides = Array.prototype.slice.call(document.querySelectorAll(".product-gallery__slide"));
-    var thumbs = Array.prototype.slice.call(document.querySelectorAll(".product-gallery__thumb"));
-    var counter = document.querySelector(".product-gallery__counter");
-    var gallery = document.querySelector("[data-product-gallery]");
-    var active = 0;
-    function pad(n) { return n < 10 ? "0" + n : String(n); }
-    function show(index) {
-      active = (index + slides.length) % slides.length;
-      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === active); });
-      thumbs.forEach(function (t, i) {
-        var on = i === active;
-        t.classList.toggle("is-active", on);
-        t.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      if (counter) counter.textContent = pad(active + 1) + " / " + pad(slides.length);
-      if (gallery) gallery.style.setProperty("--gallery-progress", String((active + 1) / slides.length));
-    }
-    thumbs.forEach(function (t, i) { t.addEventListener("click", function () { show(i); }); });
-    var prev = document.querySelector("[data-gallery-prev], .product-gallery__nav-btn[aria-label=Previous]");
-    var next = document.querySelector("[data-gallery-next], .product-gallery__nav-btn[aria-label=Next]");
-    if (prev) prev.addEventListener("click", function () { show(active - 1); });
-    if (next) next.addEventListener("click", function () { show(active + 1); });
-    var labels = { "Colour": ["Ivory", "Black", "Camel", "Olive"], "Size": ["XS", "S", "M", "L", "XL"] };
-    document.querySelectorAll(".variant-option").forEach(function (fieldset) {
-      var label = fieldset.querySelector(".variant-option__label");
-      var selected = fieldset.querySelector(".variant-option__selected");
-      var buttons = fieldset.querySelectorAll(".swatch, .option-pill");
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          if (btn.classList.contains("is-unavailable")) return;
-          buttons.forEach(function (b) { b.classList.remove("is-selected"); b.setAttribute("aria-checked", "false"); });
-          btn.classList.add("is-selected");
-          btn.setAttribute("aria-checked", "true");
-          if (selected) selected.textContent = btn.getAttribute("aria-label") || btn.textContent.trim();
-        });
-      });
-    });
-  })();
-</script>
-</body>
-</html>
+<dialog class="modal quick-view-modal" id="QuickViewModal" data-quick-view-modal aria-label="Quick view">
+  <div class="modal__panel quick-view-modal__panel">
+    <button type="button" class="modal__close" data-quick-view-close aria-label="Close">
+      <svg
+  class="icon icon--close "
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="quick-view-modal__content" data-quick-view-content></div>
+  </div>
+</dialog>
+
+<dialog class="modal zoom-modal" id="ZoomModal" data-zoom-modal aria-label="Zoom image">
+  <button type="button" class="modal__close zoom-modal__close" data-zoom-close aria-label="Close">
+    <svg
+  class="icon icon--close "
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <div class="zoom-modal__content">
+    <img alt="" data-zoom-image width="1600" height="2000">
+  </div>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite" hidden>
+  <span class="toast__message" data-toast-message></span>
+  <button type="button" class="toast__close" data-toast-close aria-label="Close">
+    <svg
+  class="icon icon--close "
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+</div>
+
+</body></html>

@@ -6,36 +6,19 @@
       "type": "announcement-bar",
       "settings": {
         "show_announcement": true,
-        "color_scheme": "surface",
+        "color_scheme": "accent",
         "rotate_speed": 5
       },
       "blocks": {
         "message_1": {
           "type": "message",
           "settings": {
-            "text": "Complimentary shipping on orders over £200",
-            "link_label": "Discover"
-          }
-        },
-        "message_2": {
-          "type": "message",
-          "settings": {
-            "text": "The new season has arrived — quiet forms in natural fibres",
-            "link_label": "Shop new in"
-          }
-        },
-        "message_3": {
-          "type": "message",
-          "settings": {
-            "text": "Private styling appointments at our London atelier",
-            "link_label": "Book yours"
+            "text": "Complimentary shipping on orders over £200"
           }
         }
       },
       "block_order": [
-        "message_1",
-        "message_2",
-        "message_3"
+        "message_1"
       ]
     },
     "header": {
@@ -43,45 +26,19 @@
       "settings": {
         "menu": "main-menu",
         "sticky_header": true,
-        "transparent_on_home": true,
+        "transparent_on_home": false,
         "show_search": true,
         "show_account": true,
         "show_localization": true,
         "show_language": true,
         "show_country": true,
-        "background_color": "#FFFFFF",
-        "text_color": "#000000",
-        "transparent_text_color": "#14110D",
+        "background_color": "#FFFDF9",
+        "text_color": "#28201F",
+        "transparent_text_color": "#FFFFFF",
         "secondary_menu": ""
       },
-      "blocks": {
-        "mega_promo_1": {
-          "type": "mega_promo",
-          "settings": {
-            "eyebrow": "New season",
-            "title": "The Spring Edit",
-            "text": "Quiet silhouettes in natural fibres, made in limited runs.",
-            "link_label": "Discover",
-            "menu_item": "",
-            "link": "/collections/all"
-          }
-        },
-        "mega_promo_2": {
-          "type": "mega_promo",
-          "settings": {
-            "eyebrow": "Lookbook",
-            "title": "Styled by the atelier",
-            "text": "Layer the season's key pieces with intention.",
-            "link_label": "View the edit",
-            "menu_item": "",
-            "link": "/collections/all"
-          }
-        }
-      },
-      "block_order": [
-        "mega_promo_1",
-        "mega_promo_2"
-      ]
+      "blocks": {},
+      "block_order": []
     }
   },
   "order": [

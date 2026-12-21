@@ -1,5 +1,6 @@
 {%- liquid
   assign scheme = section.settings.color_scheme | default: 'light'
+  assign photos = 'terrace.webp,alba.webp,portico.webp,livia.webp' | split: ','
   assign layout = section.settings.layout | default: 'editorial'
   assign image_ratio = section.settings.image_ratio | default: 'portrait'
   assign products_per_look = section.settings.products_per_look | default: 3
@@ -26,7 +27,7 @@
           if look_title == blank
             assign look_title = 'general.navigation.lookbook' | t
           endif
-          assign look_link = block.settings.link | default: look_col.url
+          assign look_link = block.settings.link | default: look_col.url | default: routes.all_products_collection_url
           assign look_link_label = block.settings.link_label | default: 'Discover'
           assign mod = forloop.index0 | modulo: 4
           assign span_class = 'look-card--wide'
@@ -61,7 +62,7 @@
                   decoding="async"
                 >
               {%- else -%}
-                {{ 'hero-apparel-1' | placeholder_svg_tag: 'look-card__placeholder' }}
+                <img src="{{ photos[mod] | asset_url }}" width="1122" height="1402" class="look-card__img" alt="" loading="{{ loading }}">
               {%- endif -%}
               <span class="look-card__veil" aria-hidden="true"></span>
               <div class="look-card__caption">

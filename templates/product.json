@@ -6,10 +6,10 @@
         "color_scheme": "light",
         "show_breadcrumbs": true,
         "media_position": "left",
-        "media_size": "medium",
+        "media_size": "large",
         "media_ratio": "portrait",
         "media_fit": "cover",
-        "thumbnails_position": "below",
+        "thumbnails_position": "left",
         "enable_zoom": true,
         "enable_video_loop": false,
         "enable_sticky_atc": true
@@ -27,7 +27,7 @@
           "type": "price",
           "settings": {
             "show_save": true,
-            "show_sku": true
+            "show_sku": false
           }
         },
         "variant_picker_4": {
@@ -52,10 +52,10 @@
           "type": "buy_buttons",
           "settings": {
             "button_label": "Add to bag",
-            "show_price_in_button": true,
+            "show_price_in_button": false,
             "show_quantity": true,
             "show_dynamic_checkout": true,
-            "button_style": "primary"
+            "button_style": "accent"
           }
         },
         "trust_7": {
@@ -72,14 +72,6 @@
             "icon": "return",
             "title": "30-day returns",
             "text": "Complimentary returns within 30 days"
-          }
-        },
-        "trust_9": {
-          "type": "trust",
-          "settings": {
-            "icon": "lock",
-            "title": "Secure checkout",
-            "text": "Visa, Mastercard, Amex, Apple Pay"
           }
         },
         "description_10": {
@@ -120,13 +112,7 @@
             "use_metafield": true,
             "metafield_namespace": "custom",
             "metafield_key": "size_fit",
-            "content": "<p>Cut to a relaxed, true-to-size fit. Model is 178 cm and wears a size S. Consult the size guide above for garment measurements.</p>"
-          }
-        },
-        "text_14": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Model is 178 cm and wears a size S. For personal sizing advice, contact our client care team.</p>"
+            "content": "<p>Compare your measurements with the size guide before choosing your size.</p>"
           }
         }
       },
@@ -139,12 +125,10 @@
         "buy_buttons_6",
         "trust_7",
         "trust_8",
-        "trust_9",
         "description_10",
         "accordion_11",
         "accordion_12",
-        "accordion_13",
-        "text_14"
+        "accordion_13"
       ]
     },
     "shop_the_look": {
@@ -172,8 +156,8 @@
       "type": "product-recommendations",
       "settings": {
         "intent": "complementary",
-        "eyebrow": "Styled with",
-        "heading": "Complete the <em>look</em>",
+        "eyebrow": "",
+        "heading": "Complete the look",
         "products_to_show": 4,
         "columns": "4",
         "alignment": "left",
@@ -185,8 +169,8 @@
       "type": "product-recommendations",
       "settings": {
         "intent": "related",
-        "eyebrow": "Curated for you",
-        "heading": "You may also <em>like</em>",
+        "eyebrow": "",
+        "heading": "You may also like",
         "products_to_show": 4,
         "columns": "4",
         "alignment": "left",
@@ -197,8 +181,8 @@
     "recently_viewed": {
       "type": "recently-viewed",
       "settings": {
-        "eyebrow": "Continue exploring",
-        "heading": "Recently <em>viewed</em>",
+        "eyebrow": "",
+        "heading": "Recently viewed",
         "max_products": 4,
         "columns": "4",
         "alignment": "left",

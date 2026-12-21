@@ -72,6 +72,7 @@
                             height="{{ media.height }}"
                             alt="{{ media.alt | escape }}"
                             class="product-gallery__img"
+                            style="object-position: {{ media.preview_image.presentation.focal_point | default: 'center' }};"
                             loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                             {% if forloop.first %}fetchpriority="high"{% endif %}
                             decoding="async"
@@ -87,6 +88,7 @@
                           height="{{ media.height }}"
                           alt="{{ media.alt | escape }}"
                           class="product-gallery__img"
+                          style="object-position: {{ media.preview_image.presentation.focal_point | default: 'center' }};"
                           loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                           {% if forloop.first %}fetchpriority="high"{% endif %}
                           decoding="async"
@@ -156,6 +158,7 @@
                       sizes="88px"
                       width="{{ media.preview_image.width }}"
                       height="{{ media.preview_image.height }}"
+                      style="object-position: {{ media.preview_image.presentation.focal_point | default: 'center' }};"
                       alt=""
                       loading="lazy"
                       decoding="async"
@@ -177,41 +180,27 @@
 
       <div class="product-info">
         <div class="product-info__inner">
-          {%- assign trust_open = false -%}
           {%- for block in section.blocks -%}
-            {%- if block.type == 'trust' -%}
-              {%- unless trust_open -%}
-                <div class="product-trusts">
-                {%- assign trust_open = true -%}
-              {%- endunless -%}
-              {%- assign trust_icon = block.settings.icon | default: 'truck' -%}
-              <div class="product-trust" {{ block.shopify_attributes }}>
-                <span class="product-trust__icon">{% render 'icon', name: trust_icon, size: 18 %}</span>
-                <span class="product-trust__text">
-                  <span class="product-trust__title">{{ block.settings.title | escape }}</span>
-                  {%- if block.settings.text != blank -%}
-                    <span class="product-trust__sub">{{ block.settings.text | escape }}</span>
-                  {%- endif -%}
-                </span>
-              </div>
-              {%- assign next_block = section.blocks[forloop.index] -%}
-              {%- if next_block == nil or next_block.type != 'trust' -%}
+            {%- case block.type -%}
+              {%- when 'trust' -%}
+                {%- assign trust_icon = block.settings.icon | default: 'truck' -%}
+                <div class="product-trust" {{ block.shopify_attributes }}>
+                  <span class="product-trust__icon">{% render 'icon', name: trust_icon, size: 18 %}</span>
+                  <span class="product-trust__text">
+                    <span class="product-trust__title">{{ block.settings.title | escape }}</span>
+                    {%- if block.settings.text != blank -%}
+                      <span class="product-trust__sub">{{ block.settings.text | escape }}</span>
+                    {%- endif -%}
+                  </span>
                 </div>
-                {%- assign trust_open = false -%}
-              {%- endif -%}
-            {%- else -%}
-              {%- if trust_open -%}
-                </div>
-                {%- assign trust_open = false -%}
-              {%- endif -%}
-              {%- case block.type -%}
+
               {%- when 'vendor' -%}
                 {%- if product.vendor != blank -%}
-                  <p class="product-info__vendor" {{ block.shopify_attributes }}>{{ product.vendor }}</p>
+                  <p class="product-info__vendor" {{ block.shopify_attributes }}>{{ product.vendor | escape }}</p>
                 {%- endif -%}
 
               {%- when 'title' -%}
-                <h1 class="product-info__title" {{ block.shopify_attributes }}>{{ product.title }}</h1>
+                <h1 class="product-info__title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
 
               {%- when 'price' -%}
                 <div class="product-info__price" {{ block.shopify_attributes }}>
@@ -280,7 +269,17 @@
               {%- when 'buy_buttons' -%}
                 <div class="product-info__block product-buy" {{ block.shopify_attributes }}>
                   {%- form 'product', product, id: product_form_id, class: 'product-form', novalidate: 'novalidate', data-product-form: '' -%}
-                    <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+                    <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id disabled>
+                    <noscript>
+                      <label for="Variant-{{ section.id }}">{{ 'general.products.choose_options' | t }}</label>
+                      <select class="field__input" name="id" id="Variant-{{ section.id }}">
+                        {%- for variant in product.variants -%}
+                          <option value="{{ variant.id }}" {% if variant.id == current_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                            {{ variant.title | escape }} — {{ variant.price | money }}
+                          </option>
+                        {%- endfor -%}
+                      </select>
+                    </noscript>
                     <div class="product-form__row{% unless block.settings.show_quantity %} product-form__row--no-quantity{% endunless %}">
                       {%- if block.settings.show_quantity -%}
                         <div class="quantity" data-quantity>
@@ -387,8 +386,7 @@
 
               {%- when '@app' -%}
                 {% render block %}
-              {%- endcase -%}
-            {%- endif -%}
+            {%- endcase -%}
           {%- endfor -%}
         </div>
       </div>
@@ -412,7 +410,7 @@
             {%- endif -%}
           </div>
           <div class="sticky-atc__meta">
-            <p class="sticky-atc__title">{{ product.title }}</p>
+            <p class="sticky-atc__title">{{ product.title | escape }}</p>
             {%- unless product.has_only_default_variant -%}
               <p class="sticky-atc__variant" data-sticky-variant>{{ current_variant.title }}</p>
             {%- else -%}

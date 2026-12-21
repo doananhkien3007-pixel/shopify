@@ -25,9 +25,6 @@
   endfor
 
   assign custom_badge = product.metafields.custom.badge.value | strip
-  assign fallback_frames = 'video-frame-03-meadow-walk-portrait.jpg,video-frame-02-over-shoulder-portrait.jpg,video-frame-04-lace-bow-detail-portrait.jpg,video-frame-07-golden-hour-portrait.jpg' | split: ','
-  assign fallback_frame_index = product.id | modulo: fallback_frames.size
-  assign fallback_frame = fallback_frames[fallback_frame_index]
   assign is_new = false
   assign tags_down = product.tags | join: ',' | downcase | split: ','
   if tags_down contains 'new' or tags_down contains 'new in' or tags_down contains 'new-in'
@@ -45,6 +42,7 @@
           width="{{ card_image.width }}"
           height="{{ card_image.height }}"
           alt="{{ card_image.alt | escape }}"
+          style="object-position: {{ card_image.presentation.focal_point | default: 'center' }};"
           class="product-card__img product-card__img--primary"
           loading="{{ image_loading }}"
           decoding="async"
@@ -57,21 +55,14 @@
             width="{{ second_image.width }}"
             height="{{ second_image.height }}"
             alt=""
+            style="object-position: {{ second_image.presentation.focal_point | default: 'center' }};"
             class="product-card__img product-card__img--secondary"
             loading="lazy"
             decoding="async"
           >
         {%- endif -%}
       {%- else -%}
-        <img
-          src="{{ fallback_frame | asset_url }}"
-          width="720"
-          height="900"
-          alt="{{ product.title | escape }}"
-          class="product-card__img product-card__img--primary"
-          loading="{{ image_loading }}"
-          decoding="async"
-        >
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'product-card__placeholder' }}
       {%- endif -%}
     </a>
 
@@ -90,37 +81,36 @@
     {%- endif -%}
 
     {%- if settings.show_quick_add -%}
-      <button
-        type="button"
-        class="product-card__quick-view"
-        data-quick-view
-        data-product-url="{{ product.url }}"
-        aria-label="{{ 'general.products.quick_view' | t }}: {{ product.title | escape }}"
-      >
-        {{ 'general.products.quick_view' | t }}
-      </button>
-
+      {%- if product.has_only_default_variant and product.available -%}
+        <button type="button" class="product-card__quick-view" data-quick-view
+          data-product-url="{{ product.url | escape }}"
+          aria-label="{{ 'general.products.quick_view' | t }}: {{ product.title | escape }}">
+          {{ 'general.products.quick_view' | t }}
+        </button>
+      {%- endif -%}
       <div class="product-card__actions">
         {%- if product.available -%}
           {%- if product.has_only_default_variant -%}
             <button
               type="button"
               class="product-card__quick-add"
+              aria-label="{{ 'general.products.quick_add' | t }}: {{ product.title | escape }}"
               data-quick-add="{{ product.first_available_variant.id }}"
               data-quick-add-label="{{ 'general.products.add_to_bag' | t }}"
             >
               <span>{{ 'general.products.quick_add' | t }}</span>
-              {% render 'icon', name: 'plus', size: 14 %}
+              {% render 'icon', name: 'plus', size: 20 %}
             </button>
           {%- else -%}
             <button
               type="button"
               class="product-card__quick-add"
+              aria-label="{{ 'general.products.quick_add' | t }}: {{ product.title | escape }}"
               data-quick-view
               data-product-url="{{ product.url }}"
             >
               <span>{{ 'general.products.quick_add' | t }}</span>
-              {% render 'icon', name: 'plus', size: 14 %}
+              {% render 'icon', name: 'plus', size: 20 %}
             </button>
           {%- endif -%}
         {%- else -%}
@@ -134,10 +124,10 @@
 
   <div class="product-card__content">
     {%- if settings.show_vendor and product.vendor != blank -%}
-      <p class="product-card__vendor">{{ product.vendor }}</p>
+      <p class="product-card__vendor">{{ product.vendor | escape }}</p>
     {%- endif -%}
     <h3 class="product-card__title">
-      <a href="{{ product.url }}">{{ product.title }}</a>
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
     </h3>
     {% render 'price', product: product %}
     {%- if settings.show_card_swatches and color_option != nil and color_option.values.size > 1 -%}

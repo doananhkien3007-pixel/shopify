@@ -2,9 +2,8 @@
   Renders one cart line item. Used by the cart drawer and the cart page.
   Accepts:
   - item: {Object} line_item
-  - index: {Number} zero-based line index (for /cart/change.js)
 {%- endcomment -%}
-<div class="cart-item" data-cart-line data-line="{{ index }}">
+<div class="cart-item" data-cart-line data-line-key="{{ item.key | escape }}">
   <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
     {%- if item.image != blank -%}
       <img
@@ -24,30 +23,30 @@
 
   <div class="cart-item__info">
     <div class="cart-item__top">
-      <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
-      <button
-        type="button"
+      <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+      <a
+        href="{{ item.url_to_remove }}"
         class="cart-item__remove"
         data-cart-remove
         aria-label="{{ 'general.cart.remove' | t }}: {{ item.product.title | escape }}"
       >
         {% render 'icon', name: 'trash', size: 16 %}
-      </button>
+      </a>
     </div>
 
     {%- unless item.product.has_only_default_variant -%}
-      <p class="cart-item__variant">{{ item.variant.title }}</p>
+      <p class="cart-item__variant">{{ item.variant.title | escape }}</p>
     {%- endunless -%}
 
     {%- if item.selling_plan_allocation -%}
-      <p class="cart-item__variant">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+      <p class="cart-item__variant">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
     {%- endif -%}
 
     {%- for property in item.properties -%}
       {%- assign property_first_char = property.first | slice: 0 -%}
       {%- if property.last != blank and property_first_char != '_' -%}
         <p class="cart-item__property">
-          {{ property.first }}: {{ property.last }}
+          {{ property.first | escape }}: {{ property.last | escape }}
         </p>
       {%- endif -%}
     {%- endfor -%}
@@ -56,7 +55,7 @@
       <ul class="cart-item__discounts" role="list">
         {%- for allocation in item.line_level_discount_allocations -%}
           <li>
-            {{ allocation.discount_application.title }} (−{{ allocation.amount | money }})
+            {{ allocation.discount_application.title | escape }} (−{{ allocation.amount | money }})
           </li>
         {%- endfor -%}
       </ul>

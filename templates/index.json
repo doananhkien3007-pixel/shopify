@@ -1,78 +1,71 @@
 {
   "sections": {
     "hero": {
-      "type": "hero",
+      "type": "campaign",
       "settings": {
-        "layout": "atelier",
-        "show_video_mobile": false,
-        "media_aspect": "portrait",
-        "overlay_opacity": 35,
-        "text_color": "dark",
-        "height": "full",
-        "content_position": "bottom-left",
-        "heading_tag": "h1",
-        "show_badge": true,
-        "badge_text": "Élan Atelier • Spring Summer 2026 • ",
-        "badge_center": "SS26",
-        "caption": "Look 01 — The Silk Edit",
-        "tags": "Limited run of 120, 100% mulberry silk, Made in London",
-        "ticker_text": "The Silk Edit — Spring / Summer 2026",
-        "ticker_separator": "✦",
-        "ticker_speed": 38,
-        "scroll_label": "Scroll to explore",
-        "use_banner_fallback": true,
-        "eyebrow": "Spring / Summer 2026 — The Silk Edit",
-        "heading": "Quiet forms, <em>enduring</em> presence.",
-        "text": "<p>Considered silhouettes in natural fibres — the new season, cut in mulberry silk and made in limited runs.</p>",
-        "button_label": "Shop the collection",
-        "button_style": "light",
-        "button2_label": "Explore the lookbook",
-        "button2_style": "outline-light"
-      }
-    },
-    "service": {
-      "type": "usp-bar",
-      "settings": {
-        "color_scheme": "surface"
+        "main_heading": true,
+        "height": 65,
+        "shade": 30,
+        "label": "Seasonal collections"
       },
       "blocks": {
-        "item_1": {
-          "type": "item",
+        "coast": {
+          "type": "slide",
           "settings": {
-            "icon": "truck",
-            "title": "Complimentary shipping",
-            "text": "On all orders over £200"
+            "kicker": "The summer collection",
+            "heading": "Riviera <em>Days</em>",
+            "button_label": "Shop new arrivals",
+            "artwork": "riviera",
+            "newest_first": true
           }
         },
-        "item_2": {
-          "type": "item",
+        "lake": {
+          "type": "slide",
           "settings": {
-            "icon": "return",
-            "title": "30-day returns",
-            "text": "Complimentary returns within 30 days"
+            "kicker": "Occasionwear",
+            "heading": "Golden <em>Hour</em>",
+            "button_label": "Shop the collection",
+            "artwork": "garden"
           }
         },
-        "item_3": {
-          "type": "item",
+        "floral": {
+          "type": "slide",
           "settings": {
-            "icon": "leaf",
-            "title": "Considered craft",
-            "text": "Natural fibres, made in limited runs"
+            "kicker": "A closer look",
+            "heading": "In <em>Bloom</em>",
+            "button_label": "Explore all pieces",
+            "artwork": "detail"
           }
         }
       },
       "block_order": [
-        "item_1",
-        "item_2",
-        "item_3"
+        "coast",
+        "lake",
+        "floral"
       ]
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "products_to_show": 4,
+        "columns": "4",
+        "layout": "grid",
+        "color_scheme": "light",
+        "eyebrow": "",
+        "heading": "New arrivals",
+        "text": "",
+        "button_label": "Shop all",
+        "alignment": "left",
+        "heading_tag": "h2",
+        "collection": "all"
+      }
     },
     "collections": {
       "type": "collection-list",
       "settings": {
-        "eyebrow": "Explore",
-        "heading": "Shop by <em>edit</em>",
-        "text": "<p>Three considered edits, curated by the atelier.</p>",
+        "eyebrow": "",
+        "heading": "Shop by collection",
+        "text": "",
         "alignment": "left",
         "heading_tag": "h2",
         "columns": "3",
@@ -84,28 +77,31 @@
         "collection_1": {
           "type": "collection",
           "settings": {
-            "link_label": "Discover",
             "collection": "",
             "title_override": "New arrivals",
-            "subtitle": "The latest pieces"
+            "subtitle": "",
+            "link_label": "Shop now",
+            "fallback_sort": "created-descending"
           }
         },
         "collection_2": {
           "type": "collection",
           "settings": {
-            "link_label": "Discover",
             "collection": "",
-            "title_override": "Ready-to-wear",
-            "subtitle": "Tailoring, dresses & knitwear"
+            "title_override": "Bestsellers",
+            "subtitle": "",
+            "link_label": "Shop now",
+            "fallback_sort": "best-selling"
           }
         },
         "collection_3": {
           "type": "collection",
           "settings": {
-            "link_label": "Discover",
-            "collection": "all",
-            "title_override": "The full collection",
-            "subtitle": "Explore every piece"
+            "collection": "",
+            "title_override": "Shop all",
+            "subtitle": "",
+            "link_label": "Shop now",
+            "fallback_sort": "default"
           }
         }
       },
@@ -115,75 +111,22 @@
         "collection_3"
       ]
     },
-    "featured": {
-      "type": "featured-collection",
-      "settings": {
-        "products_to_show": 8,
-        "columns": "4",
-        "layout": "grid",
-        "color_scheme": "light",
-        "eyebrow": "New arrivals",
-        "heading": "The latest <em>arrivals</em>",
-        "text": "<p>Fluid silks, soft tailoring and pieces made to be worn on repeat.</p>",
-        "button_label": "View all pieces",
-        "alignment": "left",
-        "heading_tag": "h2",
-        "collection": "all"
-      }
-    },
     "atelier": {
       "type": "image-with-text",
       "settings": {
         "media_position": "left",
-        "image_ratio": "tall",
-        "color_scheme": "light",
+        "image_ratio": "square",
+        "color_scheme": "surface",
         "eyebrow": "The atelier",
-        "heading": "Made slowly, <em>worn endlessly</em>.",
-        "text": "<p>Every piece begins with the cloth. We work with a small circle of family-run mills and ateliers across Europe, choosing natural fibres that soften with time and silhouettes that live beyond a single season.</p>",
+        "heading": "In the <em>details</em>",
+        "text": "<p>Scalloped edges, a narrow ribbon, a row of covered buttons. Look closer at the finishing touches on our summer pieces.</p>",
         "heading_tag": "h2",
-        "button_label": "Explore the collection",
+        "button_label": "Discover the collection",
         "button_style": "secondary",
         "button2_style": "secondary"
       },
-      "blocks": {
-        "stat_1": {
-          "type": "stat",
-          "settings": {
-            "value": "12",
-            "label": "Family-run ateliers"
-          }
-        },
-        "stat_2": {
-          "type": "stat",
-          "settings": {
-            "value": "100%",
-            "label": "Natural fibres"
-          }
-        },
-        "stat_3": {
-          "type": "stat",
-          "settings": {
-            "value": "120",
-            "label": "Pieces per limited run"
-          }
-        }
-      },
-      "block_order": [
-        "stat_1",
-        "stat_2",
-        "stat_3"
-      ]
-    },
-    "marquee": {
-      "type": "marquee",
-      "settings": {
-        "text": "New season — crafted in limited runs",
-        "separator": "✦",
-        "speed": 30,
-        "direction": "left",
-        "color_scheme": "surface",
-        "pause_on_hover": true
-      }
+      "blocks": {},
+      "block_order": []
     },
     "look": {
       "type": "shop-the-look",
@@ -205,7 +148,8 @@
         "hide_if_empty": true,
         "collection": "all",
         "button_label": "Explore the collection"
-      }
+      },
+      "disabled": true
     },
     "journal": {
       "type": "featured-blog",
@@ -221,7 +165,57 @@
         "heading_tag": "h2",
         "color_scheme": "light",
         "blog": "news"
-      }
+      },
+      "disabled": true
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "text": "New season — crafted in limited runs",
+        "separator": "✦",
+        "speed": 30,
+        "direction": "left",
+        "color_scheme": "surface",
+        "pause_on_hover": true
+      },
+      "disabled": true
+    },
+    "service": {
+      "type": "usp-bar",
+      "settings": {
+        "color_scheme": "light"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Complimentary shipping",
+            "text": "On all orders over £200"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "Return your order within 30 days"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Powered by Shopify"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
     },
     "newsletter": {
       "type": "newsletter",
@@ -235,18 +229,19 @@
         "button_label": "Subscribe",
         "note": "<p>By subscribing you agree to our Privacy Policy. Unsubscribe at any time.</p>",
         "heading_tag": "h2"
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
     "hero",
-    "service",
-    "collections",
     "featured",
+    "collections",
     "atelier",
-    "marquee",
     "look",
     "journal",
+    "marquee",
+    "service",
     "newsletter"
   ]
 }

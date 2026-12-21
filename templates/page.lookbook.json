@@ -23,8 +23,8 @@
         "image_ratio": "portrait",
         "color_scheme": "light",
         "eyebrow": "Look 01",
-        "heading": "The everyday <em>uniform</em>",
-        "text": "<p>Relaxed tailoring and soft knitwear, styled for long days and late evenings. Select a marker to shop each piece.</p>",
+        "heading": "The summer <em>wardrobe</em>",
+        "text": "<p>Select a marker to explore each piece.</p>",
         "heading_tag": "h2",
         "button_style": "secondary",
         "source": "collection",
@@ -61,7 +61,7 @@
         "show_products": true,
         "products_per_look": 3,
         "color_scheme": "surface",
-        "text": "<p>Four moods, one considered wardrobe. Choose a collection for each look and its pieces will appear here automatically.</p>"
+        "text": "<p>From crisp linen in the morning to satin after sunset.</p>"
       },
       "blocks": {
         "look_1": {

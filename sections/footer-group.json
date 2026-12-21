@@ -5,8 +5,8 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "color_scheme": "surface",
-        "brand_text": "Considered pieces for a modern wardrobe — crafted in limited runs with natural fibres and timeless lines.",
+        "color_scheme": "dark",
+        "brand_text": "Womenswear for long days by the sea and evenings in the city.",
         "show_social": true,
         "show_localization": true,
         "show_payment_icons": true
@@ -19,24 +19,16 @@
             "menu": "footer"
           }
         },
-        "text_2": {
-          "type": "text",
-          "settings": {
-            "heading": "Client care",
-            "text": "<p>Monday–Friday, 9am–6pm GMT<br>hello@example.com</p>"
-          }
-        },
         "newsletter_3": {
           "type": "newsletter",
           "settings": {
-            "heading": "The Elan letter",
-            "text": "<p>Private previews, new arrivals and styling notes — delivered occasionally.</p>"
+            "heading": "Letters from Élan",
+            "text": "<p>New collections, styling notes and early access to private sales.</p>"
           }
         }
       },
       "block_order": [
         "menu_1",
-        "text_2",
         "newsletter_3"
       ]
     }

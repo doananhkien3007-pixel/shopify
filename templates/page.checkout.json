@@ -1,105 +1,13 @@
 {
   "sections": {
     "main": {
-      "type": "main-checkout",
+      "type": "main-cart",
       "settings": {
-        "eyebrow": "Secure checkout",
-        "heading": "Checkout",
-        "text": "<p>Complete your details below. Payment is completed securely on Shopify's checkout.</p>",
-        "show_discount": true,
-        "show_size_advisor": true,
-        "fit_eyebrow": "Recommended size",
-        "show_reviews": true,
-        "reviews_eyebrow": "Loved by creators",
-        "reviews_heading": "Influencer <em>reviews</em>",
-        "reviews_summary": "4.9 / 5 from 2,400+ verified reviews"
-      },
-      "blocks": {
-        "delivery_standard": {
-          "type": "delivery_option",
-          "settings": {
-            "title": "Standard delivery",
-            "text": "3–5 business days",
-            "price": "Complimentary"
-          }
-        },
-        "delivery_express": {
-          "type": "delivery_option",
-          "settings": {
-            "title": "Express delivery",
-            "text": "1–2 business days",
-            "price": "£12.00",
-            "badge": "Fastest"
-          }
-        },
-        "trust_secure": {
-          "type": "trust",
-          "settings": {
-            "icon": "lock",
-            "text": "Secure encrypted checkout"
-          }
-        },
-        "trust_returns": {
-          "type": "trust",
-          "settings": {
-            "icon": "return",
-            "text": "Complimentary 30-day returns"
-          }
-        },
-        "trust_shipping": {
-          "type": "trust",
-          "settings": {
-            "icon": "truck",
-            "text": "Complimentary shipping over £200"
-          }
-        },
-        "review_camille": {
-          "type": "review",
-          "settings": {
-            "quote": "The silk wrap dress has become the piece I reach for most. The weight of the fabric, the way it falls — it feels considered in every detail.",
-            "name": "Camille Moreau",
-            "role": "Fashion editor · @camillemoreau",
-            "initials": "CM",
-            "rating": 5,
-            "verified": true,
-            "product_title": "The Silk Wrap Midi Dress"
-          }
-        },
-        "review_aisha": {
-          "type": "review",
-          "settings": {
-            "quote": "Quiet luxury done properly. I ordered on a Tuesday and wore it to a launch on Thursday — the fit was exactly as described.",
-            "name": "Aisha Laurent",
-            "role": "Creative consultant · @aishalaurent",
-            "initials": "AL",
-            "rating": 5,
-            "verified": true,
-            "product_title": "The Silk Slip Skirt"
-          }
-        },
-        "review_sofia": {
-          "type": "review",
-          "settings": {
-            "quote": "My clients always ask where my pieces are from. Élan has become my go-to for pieces that look beautiful and last.",
-            "name": "Sofia Bennett",
-            "role": "Stylist · @sofiabennett",
-            "initials": "SB",
-            "rating": 5,
-            "verified": true,
-            "product_title": "The Silk Neck Scarf"
-          }
-        }
-      },
-      "block_order": [
-        "delivery_standard",
-        "delivery_express",
-        "trust_secure",
-        "trust_returns",
-        "trust_shipping",
-        "review_camille",
-        "review_aisha",
-        "review_sofia"
-      ]
+        "show_breadcrumbs": false,
+        "show_note": true,
+        "show_upsell": false,
+        "show_express_checkout": false
+      }
     }
   },
   "order": [

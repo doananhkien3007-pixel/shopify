@@ -3,7 +3,7 @@
   assign image_ratio = section.settings.image_ratio | default: 'portrait'
   assign scheme = section.settings.color_scheme | default: 'light'
   assign heading_tag = section.settings.heading_tag | default: 'h2'
-  assign fallback_frames = 'video-frame-03-meadow-walk-portrait.jpg,video-frame-02-over-shoulder-portrait.jpg,video-frame-06-lakeside-wings-portrait.jpg,video-frame-07-golden-hour-portrait.jpg' | split: ','
+  assign fallback_frames = 'terrace.webp,portico.webp,video-frame-03-meadow-walk-portrait.jpg,video-frame-06-lakeside-wings-portrait.jpg' | split: ','
 -%}
 <section class="section collection-list collection-list--{{ scheme }}">
   <div class="container">
@@ -27,10 +27,16 @@
             assign col_title = 'general.navigation.collections' | t
           endif
           assign col_url = col.url | default: routes.collections_url
+          if col == blank and block.settings.fallback_sort != blank
+            assign col_url = routes.all_products_collection_url
+            if block.settings.fallback_sort != 'default'
+              assign col_url = col_url | append: '?sort_by=' | append: block.settings.fallback_sort
+            endif
+          endif
           assign col_subtitle = block.settings.subtitle
           assign col_link_label = block.settings.link_label | default: 'Discover'
           assign loading = 'lazy'
-          if forloop.index <= columns
+          if section.index == 1 and forloop.index <= columns
             assign loading = 'eager'
           endif
           assign frame_index = forloop.index0 | modulo: fallback_frames.size
@@ -59,8 +65,8 @@
               {%- elsif request.page_type == 'index' -%}
                 <img
                   src="{{ fallback_frame | asset_url }}"
-                  width="720"
-                  height="900"
+                  width="{% if frame_index < 2 %}1122{% else %}720{% endif %}"
+                  height="{% if frame_index < 2 %}1402{% else %}900{% endif %}"
                   alt="{{ col_title | escape }}"
                   class="collection-card__img"
                   loading="{{ loading }}"
@@ -70,7 +76,6 @@
                 {{ 'hero-apparel-3' | placeholder_svg_tag: 'collection-card__placeholder' }}
               {%- endif -%}
               <span class="collection-card__veil" aria-hidden="true"></span>
-              <span class="collection-card__index" aria-hidden="true">0{{ forloop.index }}</span>
               <div class="collection-card__content">
                 <h3 class="collection-card__title">{{ col_title | escape }}</h3>
                 {%- if col_subtitle != blank -%}
@@ -189,6 +194,17 @@
       "type": "collection",
       "name": "Collection",
       "settings": [
+        {
+          "type": "select",
+          "id": "fallback_sort",
+          "label": "When no collection is chosen",
+          "options": [
+            { "value": "default", "label": "All products" },
+            { "value": "best-selling", "label": "Bestsellers" },
+            { "value": "created-descending", "label": "Newest first" }
+          ],
+          "default": "default"
+        },
         {
           "type": "collection",
           "id": "collection",

@@ -1,0 +1,124 @@
+{%- if section.blocks.size > 0 -%}
+  <section class="campaign" data-campaign aria-label="{{ section.settings.label | escape }}"
+    style="--campaign-shade: {{ section.settings.shade | times: 0.01 }}; --campaign-height: {{ section.settings.height }}svh;">
+    <div class="campaign__slides" aria-live="polite">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign photo = block.settings.image | default: block.settings.image_mobile
+          assign mobile = block.settings.image_mobile
+          assign piece = block.settings.product
+          assign cta_url = block.settings.link | default: routes.all_products_collection_url
+          if block.settings.link == blank and block.settings.newest_first
+            assign cta_url = cta_url | append: '?sort_by=created-descending'
+          endif
+          assign title_tag = 'h2'
+          if forloop.first and section.settings.main_heading
+            assign title_tag = 'h1'
+          endif
+          assign loading = 'lazy'
+          assign priority = 'auto'
+          if forloop.first and section.index == 1
+            assign loading = 'eager'
+            assign priority = 'high'
+          endif
+        -%}
+        <div class="campaign__slide" data-campaign-slide {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+          <picture class="campaign__media">
+            {%- if photo != blank -%}
+              {%- if mobile != blank -%}
+                <source media="(max-width: 749px)" sizes="100vw"
+                  srcset="{{ mobile | image_url: width: 500 }} 500w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1200 }} 1200w">
+              {%- endif -%}
+              <img src="{{ photo | image_url: width: 1800 }}" width="{{ photo.width }}" height="{{ photo.height }}"
+                srcset="{{ photo | image_url: width: 750 }} 750w, {{ photo | image_url: width: 1200 }} 1200w, {{ photo | image_url: width: 1800 }} 1800w, {{ photo | image_url: width: 2400 }} 2400w, {{ photo | image_url: width: 3000 }} 3000w"
+                sizes="100vw" alt="{{ photo.alt | escape }}" loading="{{ loading }}" fetchpriority="{{ priority }}"
+                style="--focal: {{ photo.presentation.focal_point | default: 'center' }}; --mobile-focal: {{ mobile.presentation.focal_point | default: photo.presentation.focal_point | default: 'center' }};">
+            {%- else -%}
+              {%- case block.settings.artwork -%}
+                {%- when 'garden' -%}
+                  <source media="(max-width: 749px)" srcset="{{ 'video-frame-06-lakeside-wings-portrait.jpg' | asset_url }}">
+                  <img src="{{ 'video-frame-06-lakeside-wings.jpg' | asset_url }}" width="1600" height="900" alt="" loading="{{ loading }}" fetchpriority="{{ priority }}">
+                {%- when 'detail' -%}
+                  <source media="(max-width: 749px)" srcset="{{ 'video-frame-04-lace-bow-detail-portrait.jpg' | asset_url }}">
+                  <img src="{{ 'video-frame-04-lace-bow-detail.jpg' | asset_url }}" width="1600" height="900" alt="" loading="{{ loading }}" fetchpriority="{{ priority }}">
+                {%- else -%}
+                  <img src="{{ 'riviera.webp' | asset_url }}" width="1902" height="827" alt="" loading="{{ loading }}" fetchpriority="{{ priority }}" style="--focal: 70% 0%; --mobile-focal: 76% 50%;">
+              {%- endcase -%}
+            {%- endif -%}
+          </picture>
+          <div class="container campaign__inner">
+            <div class="campaign__copy">
+              {%- if block.settings.kicker != blank -%}
+                <p class="eyebrow">{{ block.settings.kicker | escape }}</p>
+              {%- endif -%}
+              <{{ title_tag }} class="campaign__heading">{{ block.settings.heading }}</{{ title_tag }}>
+              {%- if block.settings.description != blank -%}
+                <p class="campaign__description">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+                <a class="btn btn--light campaign__button" href="{{ cta_url }}">{{ block.settings.button_label | escape }}{% render 'icon', name: 'arrow-right', size: 18 %}</a>
+              {%- endif -%}
+            </div>
+            {%- if piece != blank -%}
+              <a href="{{ piece.url }}" class="campaign__piece" {% if settings.show_quick_add %}data-quick-view data-product-url="{{ piece.url }}"{% endif %}>
+                {% render 'icon', name: 'plus', size: 18 %}
+                <span>{{ piece.title | escape }}</span>
+                {% render 'price', product: piece %}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.blocks.size > 1 -%}
+      <div class="container campaign__controls">
+        <div class="campaign__pages" aria-hidden="true">
+          <span data-campaign-current>01</span>
+          <span class="campaign__track" style="--pages: {{ section.blocks.size }}"></span>
+          <span>0{{ section.blocks.size }}</span>
+        </div>
+        <div class="campaign__arrows">
+          <button type="button" data-campaign-back aria-label="{{ 'general.accessibility.previous' | t }}">{% render 'icon', name: 'chevron-left', size: 20 %}</button>
+          <button type="button" data-campaign-forward aria-label="{{ 'general.accessibility.next' | t }}">{% render 'icon', name: 'chevron-right', size: 20 %}</button>
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection slideshow",
+  "max_blocks": 5,
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessibility label", "default": "Seasonal collections" },
+    { "type": "checkbox", "id": "main_heading", "label": "Use first title as page heading", "default": false },
+    { "type": "range", "id": "height", "min": 45, "max": 90, "step": 5, "unit": "%", "label": "Desktop viewport height", "default": 65 },
+    { "type": "range", "id": "shade", "min": 0, "max": 80, "step": 5, "unit": "%", "label": "Image shading behind text", "default": 30 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        { "type": "select", "id": "artwork", "label": "Photo when no image is selected", "default": "riviera", "options": [
+          { "value": "riviera", "label": "Riviera" },
+          { "value": "garden", "label": "Lakeside" },
+          { "value": "detail", "label": "Floral detail" }
+        ] },
+        { "type": "text", "id": "kicker", "label": "Eyebrow", "default": "The summer collection" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Riviera <em>Days</em>" },
+        { "type": "text", "id": "description", "label": "Description" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop new arrivals" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Defaults to all products." },
+        { "type": "checkbox", "id": "newest_first", "label": "Show newest first when using all products", "default": false },
+        { "type": "product", "id": "product", "label": "Shop this look", "info": "Optional. Select the product shown in this slide." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection slideshow", "blocks": [{ "type": "slide" }] }]
+}
+{% endschema %}

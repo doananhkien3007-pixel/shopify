@@ -14,14 +14,13 @@
     {%- endif -%}
 
     <header class="cart-page__header" data-reveal>
-      <p class="eyebrow">{{ 'general.cart.title' | t }}</p>
       <h1 class="cart-page__title">
         {{ 'general.cart.title' | t }}
         <span class="cart-page__count" data-cart-page-count>({{ cart.item_count }})</span>
       </h1>
     </header>
 
-    {%- if cart.empty? -%}
+    {%- if cart.item_count == 0 -%}
       <div class="cart-empty" data-reveal>
         <span class="cart-empty__icon">{% render 'icon', name: 'bag', size: 38 %}</span>
         <h2 class="cart-empty__title">{{ 'general.cart.empty' | t }}</h2>
@@ -30,9 +29,9 @@
       </div>
     {%- else -%}
       <div class="cart-page__layout">
-        <div class="cart-page__items">
+        <form action="{{ routes.cart_url }}" method="post" class="cart-page__items" data-cart-form id="CartForm-{{ section.id }}">
           {%- for item in cart.items -%}
-            {% render 'cart-item', item: item, index: forloop.index0 %}
+            {% render 'cart-item', item: item %}
           {%- endfor -%}
 
           {%- if settings.show_cart_note and show_note -%}
@@ -45,30 +44,27 @@
               <textarea
                 id="CartPageNote"
                 class="cart-note__input"
+                name="note"
                 data-cart-note
                 rows="3"
                 placeholder="{{ 'general.cart.note_placeholder' | t }}"
-              >{{ cart.note }}</textarea>
+              >{{ cart.note | escape }}</textarea>
             </details>
           {%- endif -%}
-        </div>
+        </form>
 
         <aside class="cart-summary" aria-label="{{ 'general.cart.summary' | t }}">
           <h2 class="cart-summary__title">{{ 'general.cart.summary' | t }}</h2>
           {% render 'free-shipping-bar' %}
 
-          <div class="cart-summary__row">
-            <span>{{ 'general.cart.subtotal' | t }}</span>
-            <span data-cart-subtotal>{{ cart.total_price | money }}</span>
-          </div>
-          <p class="cart-summary__note">{{ 'general.cart.taxes_shipping' | t }}</p>
-
-          <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-summary__checkout">
-            <button type="submit" name="checkout" class="btn btn--primary btn--large btn--full">
-              <span>{{ 'general.cart.checkout' | t }}</span>
-              <span class="btn__price">{{ cart.total_price | money }}</span>
-            </button>
-          </form>
+          {% render 'cart-totals' %}
+          <noscript>
+            <button type="submit" name="update" form="CartForm-{{ section.id }}" class="btn btn--secondary btn--full">{{ 'general.cart.update' | t }}</button>
+          </noscript>
+          <button type="submit" name="checkout" form="CartForm-{{ section.id }}" class="btn btn--accent btn--large btn--full">
+            {{ 'general.cart.checkout' | t }}
+            {% render 'icon', name: 'arrow-right', size: 18 %}
+          </button>
 
           <p class="cart-summary__secure">
             {% render 'icon', name: 'lock', size: 14 %}
@@ -87,6 +83,9 @@
             <span>{{ 'general.cart.continue_shopping' | t }}</span>
             {% render 'icon', name: 'arrow-right', size: 17 %}
           </a>
+          {%- if section.settings.show_express_checkout and additional_checkout_buttons -%}
+            <div class="cart-page__express">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
         </aside>
       </div>
 
@@ -147,6 +146,12 @@
       "type": "checkbox",
       "id": "show_note",
       "label": "Show order note field",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_express_checkout",
+      "label": "Show accelerated checkout buttons",
       "default": true
     },
     {

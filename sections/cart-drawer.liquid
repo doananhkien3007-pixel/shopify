@@ -1,14 +1,14 @@
 <dialog
-  class="cart-drawer{% if cart.empty? %} is-empty{% endif %}"
+  class="cart-drawer{% if cart.item_count == 0 %} is-empty{% endif %}"
   id="CartDrawer"
   data-cart-drawer
   data-cart-item-count="{{ cart.item_count }}"
   aria-label="{{ 'general.cart.title' | t }}"
 >
-  <div class="cart-drawer__inner">
+  <form class="cart-drawer__inner" action="{{ routes.cart_url }}" method="post" data-cart-form>
     <div class="cart-drawer__header">
       <h2 class="cart-drawer__title">
-        {%- if cart.empty? -%}
+        {%- if cart.item_count == 0 -%}
           {{ 'general.cart.title' | t }}
         {%- else -%}
           {{ 'general.cart.title_with_count' | t: count: cart.item_count }}
@@ -20,7 +20,7 @@
     </div>
 
     <div class="cart-drawer__body" data-cart-drawer-body>
-      {%- if cart.empty? -%}
+      {%- if cart.item_count == 0 -%}
         <div class="cart-drawer__empty">
           <span class="cart-drawer__empty-icon">{% render 'icon', name: 'bag', size: 34 %}</span>
           <p class="cart-drawer__empty-title">{{ 'general.cart.empty' | t }}</p>
@@ -30,7 +30,7 @@
         {% render 'free-shipping-bar' %}
         <div class="cart-drawer__items">
           {%- for item in cart.items -%}
-            {% render 'cart-item', item: item, index: forloop.index0 %}
+            {% render 'cart-item', item: item %}
           {%- endfor -%}
         </div>
         {%- if settings.cart_upsell_collection != blank -%}
@@ -48,39 +48,35 @@
             <textarea
               id="CartDrawerNote"
               class="cart-note__input"
+              name="note"
               data-cart-note
               rows="3"
               placeholder="{{ 'general.cart.note_placeholder' | t }}"
-            >{{ cart.note }}</textarea>
+            >{{ cart.note | escape }}</textarea>
           </details>
         {%- endif -%}
       {%- endif -%}
     </div>
 
     <div class="cart-drawer__footer" data-cart-drawer-footer>
-      {%- if cart.empty? -%}
+      {%- if cart.item_count == 0 -%}
         <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary btn--full" data-cart-drawer-close>
           {{ 'general.cart.continue_shopping' | t }}
         </a>
       {%- else -%}
-        <div class="cart-drawer__subtotal">
-          <span>{{ 'general.cart.subtotal' | t }}</span>
-          <span data-cart-subtotal>{{ cart.total_price | money }}</span>
-        </div>
-        <p class="cart-drawer__note">{{ 'general.cart.taxes_shipping' | t }}</p>
-        <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-drawer__checkout">
-          <button type="submit" name="checkout" class="btn btn--primary btn--full">
-            <span>{{ 'general.cart.checkout' | t }}</span>
-            <span class="btn__price">{{ cart.total_price | money }}</span>
-          </button>
-        </form>
+        <p data-cart-error class="form-message form-message--error" role="alert" hidden></p>
+        {% render 'cart-totals' %}
+        <button type="submit" name="checkout" class="btn btn--accent btn--full">
+          {{ 'general.cart.checkout' | t }}
+          {% render 'icon', name: 'arrow-right', size: 18 %}
+        </button>
         <div class="cart-drawer__meta">
           <a href="{{ routes.cart_url }}" class="link-arrow">{{ 'general.cart.view_cart' | t }}</a>
           <span class="cart-drawer__secure">{% render 'icon', name: 'lock', size: 14 %} {{ 'general.cart.secure_checkout' | t }}</span>
         </div>
       {%- endif -%}
     </div>
-  </div>
+  </form>
 </dialog>
 
 {% schema %}
